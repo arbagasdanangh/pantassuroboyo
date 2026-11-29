@@ -47,6 +47,12 @@
 
   <section id="v-dash">
    <div class="row g-3 mb-3" id="ds"></div>
+   <div class="row g-3 mb-3"><div class="col-12"><div class="card p-3">
+    <div class="d-flex align-items-center mb-2"><div class="fw-bold me-auto"><i class="bi bi-people"></i> Pengunjung Situs Publik</div><button class="btn btn-sm btn-outline-secondary" id="vr" aria-label="Muat ulang pengunjung"><i class="bi bi-arrow-clockwise"></i></button></div>
+    <div class="row g-2 text-center" id="vs"></div>
+    <div class="small text-muted mt-3 mb-1">Pengunjung unik per hari, 14 hari terakhir (WIB)</div><div id="vb" class="vbars"></div>
+    <div class="small text-muted mt-2">Pengunjung dihitung per peramban. “Online” = aktif dalam 2 menit terakhir. Kunjungan ke halaman admin tidak dihitung.</div>
+   </div></div></div>
    <div class="row g-3">
     <div class="col-lg-4"><div class="card p-3 h-100 text-center"><div class="fw-bold mb-3 text-start">Progres Keseluruhan</div><div class="donut" id="dn"></div>
      <div class="row mt-3 small"><div class="col"><div class="text-muted">Rencana</div><b id="pr"></b></div><div class="col"><div class="text-muted">Aktual</div><b id="pa"></b></div><div class="col"><div class="text-muted">Deviasi</div><b id="pd"></b></div></div></div></div>
@@ -113,7 +119,11 @@
   <div class="col-md-6"><label class="form-label">Latitude</label><input name="lat" type="number" step="any" class="form-control" required></div>
   <div class="col-md-6"><label class="form-label">Longitude</label><input name="lng" type="number" step="any" class="form-control" required></div>
   <div class="col-12"><button type="button" class="btn btn-outline-primary btn-sm" id="pick"><i class="bi bi-geo-alt"></i> Pilih lokasi di peta</button><div id="pm" class="mt-2 d-none"></div></div>
-  <div class="col-12"><label class="form-label">Foto lokasi <small class="text-muted">(tautan gambar https, opsional)</small></label><input name="foto" type="url" pattern="https://.*" class="form-control" placeholder="https://..."></div>
+  <div class="col-12"><label class="form-label">Foto lokasi <small class="text-muted">(maks. 8 foto, dikompres otomatis; tampil di halaman publik)</small></label>
+   <div id="gf" class="gf"></div>
+   <button type="button" class="btn btn-outline-primary btn-sm" id="gadd"><i class="bi bi-camera"></i> Tambah foto</button><input type="file" id="gfile" accept="image/*" multiple hidden>
+   <div class="small text-muted mt-1" id="gst"></div></div>
+  <div class="col-12"><label class="form-label">Tautan foto eksternal <small class="text-muted">(https, opsional — tampil setelah foto unggahan)</small></label><input name="foto" type="url" pattern="https://.*" class="form-control" placeholder="https://..."></div>
   <div class="col-12"><label class="form-label">Catatan lapangan <small class="text-muted">(tampil di halaman publik, maks. 300 karakter)</small></label><textarea name="catatan" maxlength="300" rows="2" class="form-control"></textarea></div>
  </div></div>
  <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary">Simpan</button></div>
@@ -143,7 +153,7 @@ const kecList=()=>[...new Set([...D.map(p=>p.kecamatan),...ADM.flatMap(a=>a.wila
 async function enter(){$('#login').classList.add('d-none');$('#app').classList.remove('d-none');applyRole();
  D=(await getData()).filter(inScope);$('#kl').innerHTML=kecList().map(k=>`<option value="${esc(k)}">`).join('');
  if(!isSU()&&!D.length)toast('Belum ada proyek di wilayah Anda. Tambahkan lewat Daftar Proyek.');
- setDirty(false);render();goto('dash')}
+ setDirty(false);render();goto('dash');loadVisit()}
 async function init(){try{const r=await (await api('/api/auth')).json();r.authed?(SES=r,enter()):showLogin()}catch(e){showLogin();$('#le').textContent='API tidak tersedia. Jalankan dengan "vercel dev" atau deploy ke Vercel.';$('#le').classList.remove('d-none')}}
 $('#lf').onsubmit=async e=>{e.preventDefault();$('#lb').disabled=true;$('#le').classList.add('d-none');
  try{const r=await api('/api/auth',{method:'POST',body:JSON.stringify({username:$('#lu').value,password:$('#lp').value})});const j=await r.json();
@@ -155,7 +165,7 @@ $('#burger').onclick=()=>$('#side').classList.toggle('open');
 function goto(v){document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('active',x.dataset.v==v));
  ['dash','list','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
  $('#ttl').textContent=document.querySelector(`[data-v="${v}"]`).textContent.trim();$('#side').classList.remove('open');
- if(v=='admins')loadAdmins();if(v=='log')loadLog()}
+ if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
 document.querySelectorAll('[data-v]').forEach(a=>a.onclick=()=>goto(a.dataset.v));
 $('#save').onclick=async()=>{const b=$('#save');b.disabled=true;
  try{const r=await api('/api/proyek',{method:'PUT',body:JSON.stringify(D)});const j=await r.json();
@@ -174,27 +184,27 @@ function rows(){const q=$('#aq').value.toLowerCase(),s=$('#as').value,r=D.filter
  if(SK)r.sort((a,b)=>{const x=val(a,SK),y=val(b,SK);return(typeof x=='string'?x.localeCompare(y):x-y)*SD});return r}
 function table(){
  $('#tbl').innerHTML='<thead class="table-light"><tr>'+TH.map(([k,l])=>`<th data-s="${k}" style="cursor:pointer;white-space:nowrap">${l}${SK==k?(SD>0?' ▲':' ▼'):''}</th>`).join('')+'<th></th></tr></thead><tbody>'+
- rows().map(p=>`<tr><td><b>${esc(p.nama)}</b><div class="small text-muted">${esc(p.kecamatan)} · ${esc(p.pelaksana)}</div></td><td data-label="Jenis">${esc(p.jenis)}</td><td data-label="Progres (%)"><div class="input-group input-group-sm qp"><input type="number" min="0" max="100" class="form-control" data-q="${p.id}" value="${p.progres}" aria-label="Progres ${esc(p.nama)}"><span class="input-group-text">%</span></div></td><td data-label="Rencana">${p.rencana}%</td><td data-label="Deviasi" class="${dev(p)<0?'text-danger':'text-success'} fw-bold">${dev(p)>0?'+':''}${dev(p)}%</td><td data-label="Nilai">${rp(p.nilai)}</td><td data-label="Target">${tgl(p.target)}</td><td data-label="Status">${pill(p)}</td><td class="text-nowrap"><button class="btn btn-sm btn-light" data-e="${p.id}" title="Edit"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light" data-c="${p.id}" title="Duplikat"><i class="bi bi-copy"></i></button> <button class="btn btn-sm btn-light text-danger" data-d="${p.id}"><i class="bi bi-trash"></i></button></td></tr>`).join('')+'</tbody>';
+ rows().map(p=>`<tr><td><b>${esc(p.nama)}</b>${(p.galeri||[]).length?` <span class="badge text-bg-light" title="Foto lokasi"><i class="bi bi-camera"></i> ${p.galeri.length}</span>`:''}<div class="small text-muted">${esc(p.kecamatan)} · ${esc(p.pelaksana)}</div></td><td data-label="Jenis">${esc(p.jenis)}</td><td data-label="Progres (%)"><div class="input-group input-group-sm qp"><input type="number" min="0" max="100" class="form-control" data-q="${p.id}" value="${p.progres}" aria-label="Progres ${esc(p.nama)}"><span class="input-group-text">%</span></div></td><td data-label="Rencana">${p.rencana}%</td><td data-label="Deviasi" class="${dev(p)<0?'text-danger':'text-success'} fw-bold">${dev(p)>0?'+':''}${dev(p)}%</td><td data-label="Nilai">${rp(p.nilai)}</td><td data-label="Target">${tgl(p.target)}</td><td data-label="Status">${pill(p)}</td><td class="text-nowrap"><button class="btn btn-sm btn-light" data-e="${p.id}" title="Edit"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light" data-c="${p.id}" title="Duplikat"><i class="bi bi-copy"></i></button> <button class="btn btn-sm btn-light text-danger" data-d="${p.id}"><i class="bi bi-trash"></i></button></td></tr>`).join('')+'</tbody>';
  document.querySelectorAll('#tbl th[data-s]').forEach(h=>h.onclick=()=>{SK==h.dataset.s?SD=-SD:(SK=h.dataset.s,SD=1);table()});
  document.querySelectorAll('[data-q]').forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,+i.value||0));D=D.map(p=>p.id==i.dataset.q?{...p,progres:v,riwayat:catat(p.riwayat,v)}:p);setDirty(true);dash();lapor();const tr=i.closest('tr'),p=D.find(x=>x.id==i.dataset.q);tr.children[4].className=(dev(p)<0?'text-danger':'text-success')+' fw-bold';tr.children[4].textContent=(dev(p)>0?'+':'')+dev(p)+'%';tr.children[7].innerHTML=pill(p);toast('Progres diperbarui. Klik "Simpan ke Server" untuk menerapkan.')});
- document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const {id,riwayat,...c}=D.find(p=>p.id==b.dataset.c);openForm({...c,nama:c.nama+' (salinan)',progres:0});editId=null;$('#mt').textContent='Duplikat Proyek'});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const {id,riwayat,galeri,...c}=D.find(p=>p.id==b.dataset.c);openForm({...c,nama:c.nama+' (salinan)',progres:0});editId=null;$('#mt').textContent='Duplikat Proyek'});
  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>openForm(D.find(p=>p.id==b.dataset.e)));
  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const p=D.find(x=>x.id==b.dataset.d);if(confirm('Hapus "'+p.nama+'"?')){D=D.filter(x=>x!==p);setDirty(true);render()}})}
 function lapor(){$('#lap').textContent=laporan(D);$('#lwa').href='https://wa.me/?text='+encodeURIComponent(laporan(D));$('#trend').innerHTML=tren(D)}
 function render(){dash();table();lapor()}
 $('#lcp').onclick=()=>navigator.clipboard?.writeText(laporan(D)).then(()=>toast('Laporan disalin.'));
-function openForm(p){editId=p?p.id:null;$('#mt').textContent=p?'Edit Proyek':'Tambah Proyek';const f=$('#mf');f.reset();
+function openForm(p){editId=p?p.id:null;GF=((p&&p.galeri)||[]).map(g=>({...g}));GNEW=new Set();gKept=false;gDraw();$('#mt').textContent=p?'Edit Proyek':'Tambah Proyek';const f=$('#mf');f.reset();
  $('#pm').classList.add('d-none');if(p)Object.keys(p).forEach(k=>f.elements[k]&&(f.elements[k].value=p[k]));else{f.elements.lat.value=-7.2756;f.elements.lng.value=112.7378;f.elements.progres.value=0;f.elements.rencana.value=0}modal().show()}
 $('#add').onclick=()=>openForm();
 $('#mf').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));
  if(scope().length&&!scope().includes(String(o.kecamatan||'').trim()))return toast('Kecamatan harus salah satu wilayah Anda: '+scope().join(', '),1);
- ['progres','rencana','nilai','lat','lng'].forEach(k=>o[k]=+o[k]||0);o.progres=Math.min(100,o.progres);o.rencana=Math.min(100,o.rencana);
+ ['progres','rencana','nilai','lat','lng'].forEach(k=>o[k]=+o[k]||0);o.galeri=GF.map(g=>({...g}));gKept=true;o.progres=Math.min(100,o.progres);o.rencana=Math.min(100,o.rencana);
  if(editId!=null)D=D.map(p=>p.id==editId?{...p,...o,riwayat:(p.progres!=o.progres||!(p.riwayat||[]).length)?catat(p.riwayat,o.progres):p.riwayat}:p);else D.push({id:Math.max(0,...D.map(p=>+p.id))+1,...o,riwayat:catat([],o.progres)});
  modal().hide();setDirty(true);render()};
 $('#aq').oninput=$('#as').onchange=table;
 const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()};
 $('#ej').onclick=()=>dl(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}),'proyek.json');
-$('#ex').onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.map(({riwayat,...p})=>p)),'proyek');XLSX.writeFile(wb,'proyek.xlsx')};
+$('#ex').onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.map(({riwayat,galeri,...p})=>({...p,jumlahFoto:(galeri||[]).length}))),'proyek');XLSX.writeFile(wb,'proyek.xlsx')};
 $('#imp').onclick=()=>$('#file').click();
 $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{
@@ -213,7 +223,8 @@ $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   const missing=required.filter(k=>!(k in rows[0]));
   if(missing.length)throw new Error('Kolom tidak lengkap: '+missing.join(', '));
   const toNum=v=>{const n=Number(String(v??'').replace(/[^0-9eE+\-.]/g,''));return Number.isFinite(n)?n:0};
-  D=rows.map((r,i)=>({id:toNum(r.id)||i+1,nama:String(r.nama||'').trim(),jenis:String(r.jenis||'').toLowerCase().includes('drain')?'Drainase':'Rumah Pompa',kecamatan:String(r.kecamatan||'').trim(),lat:toNum(r.lat),lng:toNum(r.lng),progres:Math.max(0,Math.min(100,toNum(r.progres))),rencana:Math.max(0,Math.min(100,toNum(r.rencana))),nilai:Math.max(0,toNum(r.nilai)),pelaksana:String(r.pelaksana||'-').trim(),target:String(r.target||'').trim().slice(0,10),catatan:String(r.catatan||'').trim().slice(0,300),foto:/^https:\/\//.test(String(r.foto||''))?String(r.foto):'',riwayat:Array.isArray(r.riwayat)?r.riwayat:[]})).map(p=>({...p,riwayat:p.riwayat.length?p.riwayat:catat([],p.progres)})).filter(p=>p.nama);
+  const old=new Map(D.map(p=>[+p.id,p]));
+  D=rows.map((r,i)=>({id:toNum(r.id)||i+1,galeri:Array.isArray(r.galeri)?r.galeri:((old.get(toNum(r.id)||i+1)||{}).galeri||[]),nama:String(r.nama||'').trim(),jenis:String(r.jenis||'').toLowerCase().includes('drain')?'Drainase':'Rumah Pompa',kecamatan:String(r.kecamatan||'').trim(),lat:toNum(r.lat),lng:toNum(r.lng),progres:Math.max(0,Math.min(100,toNum(r.progres))),rencana:Math.max(0,Math.min(100,toNum(r.rencana))),nilai:Math.max(0,toNum(r.nilai)),pelaksana:String(r.pelaksana||'-').trim(),target:String(r.target||'').trim().slice(0,10),catatan:String(r.catatan||'').trim().slice(0,300),foto:/^https:\/\//.test(String(r.foto||''))?String(r.foto):'',riwayat:Array.isArray(r.riwayat)?r.riwayat:[]})).map(p=>({...p,riwayat:p.riwayat.length?p.riwayat:catat([],p.progres)})).filter(p=>p.nama);
   if(!D.length)throw new Error('Tidak ada proyek yang memiliki nama.');
   setDirty(true);render();toast(D.length+' proyek diimpor. Klik "Simpan ke Server" untuk menerapkan.');
  }catch(x){console.error('IMPORT ERROR:',x);toast('File tidak valid: '+(x.message||x),1)}e.target.value=''};
@@ -262,6 +273,39 @@ function drawLog(){const u=$('#lgu').value,L=LOG.filter(l=>!u||l.u==u);
  $('#lgl').innerHTML=L.map(l=>`<div class="feed" style="align-items:flex-start"><span class="dl" style="min-width:34px"><i class="bi ${l.aksi=='akun'?'bi-person-gear':'bi-pencil-square'}"></i></span><div class="flex-grow-1"><div class="small"><b>${esc(l.u)}</b> <span class="badge ${l.r=='superuser'?'bg-warning text-dark':'bg-light text-dark'}">${l.r=='superuser'?'Superuser':'Admin'}</span> · ${esc(l.ringkas)}</div>
  ${(l.detail||[]).length?`<details class="small text-muted"><summary>Rincian (${l.detail.length}${l.lebih?'+'+l.lebih:''})</summary><ul class="mb-0 ps-3">${l.detail.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></details>`:''}</div><small class="text-muted text-nowrap">${fmtW(l.t)}</small></div>`).join('')||'<div class="text-muted">Belum ada aktivitas tercatat.</div>'}
 $('#lgu').onchange=drawLog;$('#lgr').onclick=loadLog;
+
+/* ===== Pengunjung situs ===== */
+const nf=n=>Number(n||0).toLocaleString('id-ID');
+async function loadVisit(){try{const r=await fetch('/api/visit',{cache:'no-store'});if(!r.ok)throw 0;const v=await r.json(),h=v.hari||[],mx=Math.max(1,...h.map(x=>x.n)),w=h.slice(-7).reduce((a,x)=>a+x.n,0);
+ $('#vs').innerHTML=[['Online sekarang',v.online,'#16a34a'],['Hari ini',v.hariIni,'#2563eb'],['7 hari terakhir',w,'#0891b2'],['Total pengunjung',v.total,'#0a2463']].map(([l,n,c])=>`<div class="col-6 col-md-3"><div class="rounded-3 p-2" style="background:${c}14"><div class="fs-4 fw-bold" style="color:${c}">${nf(n)}</div><div class="small text-muted">${l}</div></div></div>`).join('');
+ $('#vb').innerHTML=h.map(x=>`<div class="vb" title="${tgl(x.t)}: ${nf(x.n)} pengunjung"><span>${x.n||''}</span><i style="height:${Math.round(x.n/mx*100)}%"></i><small>${x.t.slice(8)}</small></div>`).join('')}
+ catch(e){$('#vs').innerHTML='<div class="col-12 text-muted small">Data pengunjung belum tersedia.</div>';$('#vb').innerHTML=''}}
+$('#vr').onclick=loadVisit;
+
+/* ===== Foto lokasi (unggah) ===== */
+let GF=[],GNEW=new Set(),gKept=false;const MAXF=8;
+function gDraw(){$('#gf').innerHTML=GF.map((g,i)=>`<div class="gi"><img src="/api/foto?f=${esc(g.f)}" alt="Foto ${i+1}"><input class="form-control form-control-sm" maxlength="80" placeholder="Keterangan foto (opsional)" value="${esc(g.k||'')}" data-gk="${i}" aria-label="Keterangan foto ${i+1}"><button type="button" class="btn btn-sm btn-light text-danger" data-gd="${i}" title="Hapus foto"><i class="bi bi-trash"></i></button></div>`).join('');
+ $('#gf').querySelectorAll('[data-gk]').forEach(e=>e.oninput=()=>{GF[+e.dataset.gk].k=e.value});
+ $('#gf').querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>{const g=GF.splice(+b.dataset.gd,1)[0];if(g&&GNEW.has(g.f)){GNEW.delete(g.f);api('/api/foto?f='+g.f,{method:'DELETE'}).catch(()=>{})}gDraw()});
+ $('#gadd').disabled=GF.length>=MAXF;$('#gst').textContent=GF.length?GF.length+' / '+MAXF+' foto':''}
+async function loadImg(f){try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}
+ return await new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('Gambar tidak dapat dibaca (format tidak didukung peramban).'))};i.src=u})}
+async function kompres(f){const im=await loadImg(f),W=im.width||im.naturalWidth,H=im.height||im.naturalHeight,k=Math.min(1,1600/Math.max(W,H)),c=document.createElement('canvas');
+ c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+ let q=.82,b;do{b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));q-=.1}while(b&&b.size>1.8e6&&q>.3);
+ if(!b)throw new Error('Gagal memproses gambar.');
+ return await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)})}
+$('#gadd').onclick=()=>$('#gfile').click();
+$('#gfile').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let n=0;
+ for(const f of fs){if(GF.length>=MAXF){toast('Maksimal '+MAXF+' foto per proyek.',1);break}
+  $('#gst').textContent='Mengunggah '+(++n)+' dari '+fs.length+'…';
+  try{const data=await kompres(f),r=await api('/api/foto',{method:'POST',body:JSON.stringify({data})}),j=await r.json();
+   if(r.status==401){toast('Sesi berakhir, login ulang.',1);break}if(!r.ok)throw new Error(j.error||'Gagal mengunggah');
+   GF.push({f:j.f,k:'',t:new Date().toISOString()});GNEW.add(j.f);gDraw()}
+  catch(x){toast((f.name||'Foto')+': '+(x.message||x),1)}}
+ gDraw()};
+/* tutup tanpa menyimpan: buang foto yang baru diunggah di formulir ini */
+$('#md').addEventListener('hidden.bs.modal',()=>{if(!gKept)GNEW.forEach(f=>api('/api/foto?f='+f,{method:'DELETE'}).catch(()=>{}));GNEW=new Set()});
 
 /* ===== Ganti password sendiri ===== */
 $('#pwf').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/auth',{method:'PATCH',body:JSON.stringify({lama:$('#pw0').value,baru:$('#pw1').value})}),j=await r.json();

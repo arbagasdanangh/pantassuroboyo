@@ -30,3 +30,35 @@ exports.writeJson = async (name, data) => {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, name), body);
 };
+
+/* ---- berkas biner (foto lokasi) ---- */
+exports.writeBin = async (name, buf, contentType) => {
+  if (useBlob()) {
+    const { put } = require('@vercel/blob');
+    await put(name, buf, { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType, cacheControlMaxAge: 31536000 });
+    return;
+  }
+  const p = path.join(dir, name);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, buf);
+};
+exports.readBin = async name => {
+  try {
+    if (useBlob()) {
+      const { get } = require('@vercel/blob');
+      const r = await get(name, { access: 'private' });
+      if (!r || r.statusCode !== 200) return null;
+      return Buffer.from(await new Response(r.stream).arrayBuffer());
+    }
+    return fs.readFileSync(path.join(dir, name));
+  } catch (e) {
+    if ((e && e.code === 'ENOENT') || notFound(e)) return null;
+    throw e;
+  }
+};
+exports.delBin = async name => {
+  try {
+    if (useBlob()) { const { del } = require('@vercel/blob'); await del(name); return; }
+    fs.unlinkSync(path.join(dir, name));
+  } catch (e) { if (!((e && e.code === 'ENOENT') || notFound(e))) console.error('hapus berkas gagal', name, e && e.message); }
+};

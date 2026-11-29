@@ -82,3 +82,12 @@ th[data-s]:hover{color:var(--blue)}
  #v-list .d-flex.flex-wrap>*{flex:1 1 100%}
 }
 @media(pointer:coarse){.btn:not(.btn-sm){min-height:44px}.side .nav-link{min-height:44px;display:flex;align-items:center}}
+
+/* v3.7 */
+.vbars{display:flex;align-items:stretch;gap:4px;height:110px}
+.vb{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.vb i{display:block;width:100%;background:#2563eb;border-radius:4px 4px 0 0;min-height:2px}
+.vb span{font-size:.62rem;color:var(--bs-secondary-color)}.vb small{font-size:.6rem;color:var(--bs-secondary-color)}
+.gf{display:grid;gap:8px;margin-bottom:8px}
+.gi{display:grid;grid-template-columns:64px 1fr auto;gap:8px;align-items:center}
+.gi img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:#e8f0ff}

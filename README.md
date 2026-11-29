@@ -69,3 +69,12 @@ Basemap jalanan diganti dari CARTO ke OpenStreetMap standar karena endpoint CART
 - **Mode Layar Besar** (ikon layar penuh di header, desktop): presentasi otomatis untuk ruang monitoring — memutar proyek yang belum selesai tiap 9 detik di layar penuh. Keluar dengan Esc atau tombol ✕.
 - **Bandingkan proyek:** pilih 2–3 proyek (tombol *Bandingkan* di detail), lalu lihat tabel perbandingan berdampingan.
 - **Beranda ponsel:** aksi cepat ("Buka peta", "N proyek terlambat") dan daftar proyek paling tertinggal.
+
+## Versi 3.7 — Pengunjung, pasang aplikasi, foto lokasi
+**Penghitung pengunjung** (`api/visit.js`) — footer halaman publik menampilkan *online* (aktif ≤ 2 menit), *pengunjung hari ini* (WIB), dan *total pengunjung*. Pengunjung dihitung per peramban (ID acak di localStorage); bot/crawler diabaikan. Admin melihat ringkasan + grafik 14 hari di Dashboard. Data di `visits.json` (Blob privat). Catatan: tiap pengunjung aktif mengirim satu denyut per ±60 detik, yang berarti satu tulis ke Blob; untuk trafik sangat tinggi pertimbangkan Redis/KV.
+
+**Pasang sebagai aplikasi (PWA)** — banner “Pasang … di layar utama” + tombol ⬇ di header. Android/Chrome/Edge: tombol *Pasang* membuka dialog pemasangan. iPhone/iPad: banner menampilkan petunjuk *Bagikan → Tambah ke Layar Utama*. Banner tidak muncul bila sudah terpasang; bila ditutup, muncul lagi setelah 7 hari. Ditambahkan ikon PNG (`icons/`), manifest lengkap, dan cache service worker `pantas-v3-7`. Situs harus diakses lewat HTTPS (otomatis di Vercel).
+
+**Foto lokasi unggahan admin** (`api/foto.js`) — di Admin → Edit Proyek → *Tambah foto* (maks. 8/proyek, bisa langsung dari kamera ponsel). Foto dikompres di peramban (maks. 1600 px, JPEG), diberi keterangan opsional, dan disimpan di Vercel Blob privat; publik melihatnya lewat `/api/foto?f=…`. Di detail proyek tampil galeri + thumbnail, ketuk untuk layar penuh (geser / panah keyboard). Foto yang dihapus dari proyek otomatis dibuang dari Blob saat *Simpan ke Server*. Admin berwilayah tetap hanya bisa mengubah proyek di kecamatannya. Tautan foto eksternal (`foto`) tetap didukung.
+
+**Setelah deploy:** tidak ada Environment Variable baru. Muat ulang situs dua kali agar service worker baru aktif.

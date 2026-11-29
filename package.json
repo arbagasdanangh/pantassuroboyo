@@ -1,6 +1,8 @@
 {
-  "name":"proyek-rumah-pompa-surabaya",
-  "version":"3.6.0",
-  "private":true,
-  "dependencies":{"@vercel/blob":"^2.9.0"}
+ "name": "proyek-rumah-pompa-surabaya",
+ "version": "3.7.0",
+ "private": true,
+ "dependencies": {
+  "@vercel/blob": "^2.9.0"
+ }
 }

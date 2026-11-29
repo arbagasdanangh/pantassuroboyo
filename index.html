@@ -4,7 +4,7 @@
 <title>Progres Proyek Rumah Pompa & Drainase – Kota Surabaya</title>
 <meta name="description" content="Pantau progres pembangunan rumah pompa dan saluran drainase di Kota Surabaya secara terbuka: peta, status, dan target tiap proyek.">
 <script>try{var t=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}</script>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2463"><link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2463"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pantas Suroboyo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
@@ -16,6 +16,7 @@
 <header class="top"><div class="wrap top-in">
  <a class="brand" href="/"><i class="bi bi-droplet-half"></i><span><b>Pemerintah Kota Surabaya</b><small>Monitoring Proyek</small></span></a>
  <div class="top-act">
+  <button class="ib" id="instBtn" hidden aria-label="Pasang aplikasi" title="Pasang aplikasi di layar utama"><i class="bi bi-download"></i></button>
   <button class="ib" id="kiosk" aria-label="Mode layar besar" title="Mode layar besar (presentasi otomatis)"><i class="bi bi-fullscreen"></i></button>
   <button class="ib" data-tema aria-label="Ganti tema terang/gelap"><i class="bi bi-moon-stars-fill"></i></button>
   <a class="btn-gold" href="/admin" aria-label="Login Admin"><i class="bi bi-shield-lock"></i><span>Login Admin</span></a>
@@ -72,7 +73,7 @@
  </div></section>
 </main>
 
-<footer>© Pemerintah Kota Surabaya · Surabaya Lebih Tangguh Tanpa Banjir</footer>
+<footer><div class="vis" id="vis" aria-label="Statistik pengunjung"><span class="on"><i class="dot"></i><b id="v-on">0</b> online</span><span><b id="v-day">0</b> pengunjung hari ini</span><span><b id="v-tot">0</b> total pengunjung</span></div>© Pemerintah Kota Surabaya · Surabaya Lebih Tangguh Tanpa Banjir</footer>
 <div class="scrim" id="scrim"></div>
 <nav class="bnav" aria-label="Navigasi utama">
  <button data-t="home" class="on"><i class="bi bi-house-door"></i>Beranda</button><button data-t="map"><i class="bi bi-map"></i>Peta</button><button data-t="list"><i class="bi bi-list-ul"></i>Daftar</button><button data-t="stat"><i class="bi bi-bar-chart-line"></i>Statistik</button>
@@ -81,6 +82,13 @@
 <dialog class="cmp" id="cmp" aria-label="Perbandingan proyek"><div class="cmp-h"><b>Bandingkan Proyek</b><button class="xbtn" id="cmpx" aria-label="Tutup"><i class="bi bi-x-lg"></i></button></div><div class="cmp-t" id="cmpt"></div></dialog>
 <button class="kexit" id="kexit" aria-label="Keluar dari mode layar besar"><i class="bi bi-x-lg"></i></button>
 <section id="cetak"></section>
+<div class="inst" id="inst" role="dialog" aria-label="Pasang aplikasi" hidden>
+ <img src="/icons/icon-192.png" alt="" width="44" height="44">
+ <div class="inst-t"><b>Pasang Pantas Suroboyo di layar utama</b><small id="insts">Buka lebih cepat, tanpa mengetik alamat.</small></div>
+ <button class="inst-go" id="instGo">Pasang</button><button class="inst-x" id="instX" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+</div>
+<dialog class="lb" id="lb" aria-label="Foto lokasi proyek"><button class="lb-x" id="lbx" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+ <button class="lb-n lb-p" id="lbp" aria-label="Foto sebelumnya"><i class="bi bi-chevron-left"></i></button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button class="lb-n lb-f" id="lbn" aria-label="Foto berikutnya"><i class="bi bi-chevron-right"></i></button></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
@@ -124,13 +132,32 @@ function readUrl(){const p=new URLSearchParams(location.search);Q=p.get('q')||''
 
 /* ---------- detail ---------- */
 function setPane(p){$('#panel').dataset.pane=p;$$('.panel-h button').forEach(b=>b.classList.toggle('on',b.dataset.p==p))}
+/* ---------- foto lokasi (galeri + lightbox) ---------- */
+const fotoList=p=>[...(p.galeri||[]).map(g=>({u:'/api/foto?f='+g.f,k:g.k||'',t:g.t||''})),...(p.foto?[{u:p.foto,k:'',t:''}]:[])];
+let GAL=[],GI=0;
+const galeri=p=>{GAL=fotoList(p);if(!GAL.length)return'';
+ const im=(f,i)=>`<img loading="${i?'lazy':'eager'}" decoding="async" src="${esc(f.u)}" alt="Foto lokasi ${esc(p.nama)}${GAL.length>1?' ('+(i+1)+')':''}" onerror="this.parentNode.classList.add('bad')">`;
+ return `<div class="gal"><div class="gal-h small b"><i class="bi bi-camera"></i> Foto lokasi <span class="muted">(${GAL.length})</span></div>
+ <button class="gal-main" data-ph="0" aria-label="Perbesar foto lokasi">${im(GAL[0],0)}<span class="gal-z"><i class="bi bi-arrows-fullscreen"></i></span></button>
+ ${GAL[0].k?`<div class="small muted mt-s">${esc(GAL[0].k)}</div>`:''}
+ ${GAL.length>1?`<div class="gal-th">${GAL.map((f,i)=>`<button data-ph="${i}" aria-label="Lihat foto ${i+1}">${im(f,i)}</button>`).join('')}</div>`:''}</div>`};
+function lbShow(i){if(!GAL.length)return;GI=(i+GAL.length)%GAL.length;const f=GAL[GI];$('#lbi').src=f.u;$('#lbi').alt=f.k||'Foto lokasi';
+ $('#lbc').textContent=(GAL.length>1?`${GI+1}/${GAL.length}`:'')+(f.k?(GAL.length>1?' · ':'')+f.k:'')+(f.t?` · ${tgl(f.t.slice(0,10))}`:'');
+ $('#lb').classList.toggle('one',GAL.length<2)}
+function lbOpen(i){lbShow(i);const d=$('#lb');d.showModal?d.showModal():d.setAttribute('open','')}
+function lbClose(){const d=$('#lb');d.close?d.close():d.removeAttribute('open')}
+$('#lbx').onclick=lbClose;$('#lbp').onclick=()=>lbShow(GI-1);$('#lbn').onclick=()=>lbShow(GI+1);
+$('#lb').addEventListener('click',e=>{if(e.target.id=='lb')lbClose()});
+$('#lb').addEventListener('keydown',e=>{if(e.key=='ArrowLeft')lbShow(GI-1);if(e.key=='ArrowRight')lbShow(GI+1)});
+{let x0=null;$('#lb').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ $('#lb').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)lbShow(GI+(dx<0?1:-1))},{passive:true})}
 const favTxt=id=>FAV.has(id)?'<i class="bi bi-star-fill"></i> Dipantau':'<i class="bi bi-star"></i> Pantau';
 function show(p){sel=p.id;const d=dev(p),sx=sisa(p),wa='https://wa.me/?text='+encodeURIComponent(`${p.nama} – progres ${p.progres}% (${LBL[st(p)]}). `+location.origin+location.pathname+'#p'+p.id);
  try{history.replaceState(null,'',location.pathname+location.search+'#p'+p.id)}catch(e){}
  $('#detail').innerHTML=`<div class="grab"></div><div class="d-top"><div class="grow"><h3>${esc(p.nama)}</h3><div class="small muted mt-s"><i class="bi bi-geo-alt-fill"></i> Kec. ${esc(p.kecamatan)} · ${esc(p.jenis)}</div></div>${pill(p)}<button class="xbtn" data-back aria-label="Tutup detail"><i class="bi bi-x-lg"></i></button></div>
  <div class="fx fx-e fx-b mt"><div class="big">${p.progres}%</div><div class="tr small"><div class="muted">Rencana ${p.rencana}%</div><b class="${d<0?'late':'good'}"><i class="bi bi-arrow-${d<0?'down':'up'}"></i> Deviasi ${d>0?'+':''}${d}%</b></div></div>
  <div class="bar"><i style="width:${p.progres}%"></i></div>
- ${p.foto?`<img class="foto" loading="lazy" src="${esc(p.foto)}" alt="Foto lokasi ${esc(p.nama)}" onerror="this.remove()">`:''}
+ ${galeri(p)}
  <div class="small b mt mb" style="margin-bottom:4px">Riwayat progres</div>${spark(p)}
  ${p.catatan?`<div class="catatan"><i class="bi bi-chat-left-text"></i> ${esc(p.catatan)}</div>`:''}
  <ul class="d-kv"><li><span>Nilai kontrak</span><b>${rp(p.nilai)}</b></li><li><span>Pelaksana</span><b>${esc(p.pelaksana)}</b></li><li><span>Target selesai</span><b>${tgl(p.target)}${sx!=null?` <span class="${sx<0?'late':'muted'}" style="font-weight:500">(${sisaTxt(p)})</span>`:''}</b></li></ul>
@@ -148,6 +175,7 @@ function fav(id){FAV.has(id)?FAV.delete(id):FAV.add(id);try{localStorage.setItem
  $('#fn').textContent=FAV.size||'';const b=$(`#detail [data-fav="${id}"]`);if(b)b.innerHTML=favTxt(id);render(true)}
 $('#detail').onclick=e=>{const t=e.target;
  if(t.closest('[data-back]'))return closeDetail();
+ const ph=t.closest('[data-ph]');if(ph)return lbOpen(+ph.dataset.ph);
  if(t.closest('[data-tomap]')){if(!wide())setPane('list');tab('map');const p=D.find(x=>x.id==sel);if(p&&map)setTimeout(()=>map.flyTo([p.lat,p.lng],15,{duration:.5}),120);return}
  const fv=t.closest('[data-fav]');if(fv)return fav(+fv.dataset.fav);
  const c=t.closest('[data-cmp]');if(c)return cmpToggle(+c.dataset.cmp);
@@ -161,7 +189,7 @@ function render(keep){const f=filt();if(layer)layer.clearLayers();
  $$('button.stat').forEach(e=>e.setAttribute('aria-pressed',S==e.dataset.s));
  if(layer)try{f.forEach(p=>L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,30],html:`<div class="mk" style="background:${COL[st(p)]}"><i class="bi ${p.jenis=='Drainase'?'bi-water':'bi-building'}"></i></div>`})}).addTo(layer).on('click',()=>show(p)).bindTooltip(esc(p.nama)))}catch(e){console.warn('marker',e)}
  $('#n').textContent=f.length;
- $('#list').innerHTML=f.map(p=>{const sx=sisa(p);return `<div class="pitem ${p.id==sel?'on':''}" data-id="${p.id}" role="button" tabindex="0"><div class="pi-h"><b>${esc(p.nama)}</b><span class="pi-r">${pill(p)}<button class="fav" data-fav="${p.id}" aria-label="Pantau ${esc(p.nama)}" aria-pressed="${FAV.has(p.id)}"><i class="bi bi-star${FAV.has(p.id)?'-fill':''}"></i></button></span></div><div class="bar"><i style="width:${p.progres}%"></i></div><div class="pi-f"><span class="${sx!=null&&sx<0?'late':''}">${p.progres}% · ${sx!=null?sisaTxt(p):'target '+tgl(p.target)}</span>${ME?`<span class="jrk"><i class="bi bi-cursor"></i> ${jarak(ME[0],ME[1],p.lat,p.lng).toFixed(1).replace('.',',')} km</span>`:`<span>Kec. ${esc(p.kecamatan)}</span>`}</div></div>`}).join('')||`<div class="empty"><i class="bi bi-inbox"></i>${D.length?'Tidak ada proyek yang cocok dengan filter.':'Belum ada data proyek.'}</div>`;
+ $('#list').innerHTML=f.map(p=>{const sx=sisa(p);return `<div class="pitem ${p.id==sel?'on':''}" data-id="${p.id}" role="button" tabindex="0"><div class="pi-h"><b>${esc(p.nama)}</b><span class="pi-r">${pill(p)}<button class="fav" data-fav="${p.id}" aria-label="Pantau ${esc(p.nama)}" aria-pressed="${FAV.has(p.id)}"><i class="bi bi-star${FAV.has(p.id)?'-fill':''}"></i></button></span></div><div class="bar"><i style="width:${p.progres}%"></i></div><div class="pi-f"><span class="${sx!=null&&sx<0?'late':''}">${p.progres}% · ${sx!=null?sisaTxt(p):'target '+tgl(p.target)}${fotoList(p).length?' · <i class="bi bi-camera" title="Ada foto lokasi"></i>':''}</span>${ME?`<span class="jrk"><i class="bi bi-cursor"></i> ${jarak(ME[0],ME[1],p.lat,p.lng).toFixed(1).replace('.',',')} km</span>`:`<span>Kec. ${esc(p.kecamatan)}</span>`}</div></div>`}).join('')||`<div class="empty"><i class="bi bi-inbox"></i>${D.length?'Tidak ada proyek yang cocok dengan filter.':'Belum ada data proyek.'}</div>`;
  $$('#list .pitem').forEach(e=>{const go=()=>show(D.find(p=>p.id==e.dataset.id));e.onclick=go;e.onkeydown=ev=>{if(ev.key=='Enter'&&ev.target==e)go()}});
  $$('#list .fav').forEach(i=>i.onclick=ev=>{ev.stopPropagation();fav(+i.dataset.fav)});
  if(map&&!keep&&f.length)try{map.fitBounds(f.map(p=>[p.lat,p.lng]),{padding:[40,40],maxZoom:14})}catch(e){}}
@@ -251,7 +279,37 @@ $('#prt').onclick=()=>{const f=filt();$('#cetak').innerHTML=`<h3>Progres Proyek 
 $('#loc').onclick=()=>{tab('map');if(!map)return alert('Peta belum termuat.');navigator.geolocation?navigator.geolocation.getCurrentPosition(g=>{ME=[g.coords.latitude,g.coords.longitude];$('#so option[value=dekat]').disabled=false;$('#so').value='dekat';O='dekat';render();map.flyTo(ME,14);L.circleMarker(ME,{radius:8,color:'#fff',weight:3,fillColor:'#2563eb',fillOpacity:1}).addTo(map).bindTooltip('Anda di sini')},()=>alert('Izin lokasi ditolak.')):alert('Peramban tidak mendukung lokasi.')};
 document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName;
  if(e.key=='/'&&!/INPUT|SELECT|TEXTAREA/.test(tag)){e.preventDefault();if(!wide())tab('list');$('#q').focus()}
- if(e.key=='Escape'&&sel&&!document.body.classList.contains('kiosk')&&!$('#cmp').open)closeDetail()});
+ if(e.key=='Escape'&&sel&&!document.body.classList.contains('kiosk')&&!$('#cmp').open&&!$('#lb').open)closeDetail()});
+
+/* ---------- penghitung pengunjung ---------- */
+const nf=n=>Number(n||0).toLocaleString('id-ID');
+function visDraw(v){if(!v||v.online==null)return;$('#v-on').textContent=nf(v.online);$('#v-day').textContent=nf(v.hariIni);$('#v-tot').textContent=nf(v.total)}
+let VID='';
+async function beat(){
+ try{
+  if(!VID){VID=localStorage.getItem('vid')||'';if(!/^[a-z0-9]{8,24}$/.test(VID)){const a=new Uint8Array(12);crypto.getRandomValues(a);VID=[...a].map(x=>(x%36).toString(36)).join('');localStorage.setItem('vid',VID);localStorage.removeItem('vc')}}
+ }catch(e){VID=VID||Math.random().toString(36).slice(2,14).padEnd(12,'0')}
+ let baru=false;try{baru=!localStorage.getItem('vc')}catch(e){baru=!beat.once}
+ try{const r=await fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vid:VID,baru}),keepalive:true});
+  if(r.ok){visDraw(await r.json());beat.once=1;if(baru)try{localStorage.setItem('vc','1')}catch(e){}}}catch(e){}}
+beat();setInterval(()=>{if(!document.hidden)beat()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat()});
+
+/* ---------- pasang sebagai aplikasi (PWA) ---------- */
+let DEFER=null;
+const standalone=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const instDismissed=()=>{try{return Date.now()-(+localStorage.getItem('instX')||0)<7*864e5}catch(e){return false}};
+function instBanner(){if(standalone()||instDismissed()||(!DEFER&&!isIOS))return;$('#inst').hidden=false;document.body.classList.add('has-inst')}
+function instHide(){$('#inst').hidden=true;document.body.classList.remove('has-inst')}
+async function instGo(){
+ if(DEFER){DEFER.prompt();try{const c=await DEFER.userChoice;if(c.outcome=='accepted'){$('#instBtn').hidden=true}}catch(e){}DEFER=null;instHide();return}
+ if(isIOS){$('#insts').innerHTML='Ketuk <b>Bagikan</b> <i class="bi bi-box-arrow-up"></i> di Safari, lalu pilih <b>Tambah ke Layar Utama</b>.';$('#inst').hidden=false;document.body.classList.add('has-inst');$('#instGo').hidden=true}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(!standalone()){$('#instBtn').hidden=false;setTimeout(instBanner,2500)}});
+addEventListener('appinstalled',()=>{DEFER=null;instHide();$('#instBtn').hidden=true;try{localStorage.setItem('instX',Date.now()+3650*864e5)}catch(e){}});
+if(isIOS&&!standalone()){$('#instBtn').hidden=false;setTimeout(instBanner,3000)}
+$('#instGo').onclick=instGo;$('#instBtn').onclick=instGo;
+$('#instX').onclick=()=>{instHide();try{localStorage.setItem('instX',Date.now())}catch(e){}};
 
 /* ---------- peta dari CDN cadangan bila CDN utama gagal ---------- */
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
