@@ -59,7 +59,7 @@
 
   <section id="v-admins" class="d-none"><div class="card p-3">
    <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Akun Admin <span class="badge bg-primary rounded-pill" id="adn"></span></div><button class="btn btn-primary" id="adadd"><i class="bi bi-person-plus"></i> Tambah Admin</button></div>
-   <div class="table-responsive"><table class="table table-hover align-middle mb-0" id="adt"></table></div>
+   <div class="table-responsive"><table class="table table-hover align-middle mb-0 table-cards" id="adt"></table></div>
    <div class="small text-muted mt-3"><i class="bi bi-info-circle"></i> Admin dengan <b>wilayah</b> hanya dapat mengubah proyek di kecamatan yang ditetapkan; kosongkan wilayah untuk akses ke semua kecamatan. Akun nonaktif atau terhapus kehilangan akses dalam hitungan detik.</div>
   </div></section>
   <section id="v-log" class="d-none"><div class="card p-3">
@@ -79,13 +79,13 @@
     <button class="btn btn-outline-primary" id="ex"><i class="bi bi-file-earmark-excel"></i> XLSX</button>
     <button class="btn btn-outline-primary" id="ej"><i class="bi bi-filetype-json"></i> JSON</button>
    </div>
-   <div class="table-responsive"><table class="table table-hover align-middle mb-0" id="tbl"></table></div>
+   <div class="table-responsive"><table class="table table-hover align-middle mb-0 table-cards" id="tbl"></table></div>
   </div></section>
  </div>
 </div>
 
 <!-- MODAL -->
-<div class="modal fade" id="ma" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="maf">
+<div class="modal fade" id="ma" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-scrollable"><form class="modal-content" id="maf">
  <div class="modal-header"><h5 class="modal-title fw-bold" id="mat">Tambah Admin</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
  <div class="modal-body"><div class="row g-3">
   <div class="col-md-6"><label class="form-label">Username</label><input name="username" class="form-control" pattern="[a-z0-9._-]{3,30}" title="3–30 karakter: huruf kecil, angka, titik, strip, garis bawah" autocapitalize="none" required></div>
@@ -99,7 +99,7 @@
  <div class="modal-header"><h5 class="modal-title fw-bold">Kredensial Admin</h5></div>
  <div class="modal-body"><div class="alert alert-warning py-2 small"><i class="bi bi-exclamation-triangle"></i> Password hanya ditampilkan <b>sekali</b>. Salin dan berikan ke admin yang bersangkutan.</div><pre id="mrt" class="border rounded p-3 mb-0" style="white-space:pre-wrap"></pre></div>
  <div class="modal-footer"><button class="btn btn-outline-primary" id="mrc"><i class="bi bi-clipboard"></i> Salin</button><button class="btn btn-primary" data-bs-dismiss="modal">Selesai</button></div></div></div></div>
-<div class="modal fade" id="md" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><form class="modal-content" id="mf">
+<div class="modal fade" id="md" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down modal-dialog-scrollable"><form class="modal-content" id="mf">
  <div class="modal-header"><h5 class="modal-title fw-bold" id="mt">Proyek</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
  <div class="modal-body"><div class="row g-3">
   <div class="col-md-8"><label class="form-label">Nama Proyek</label><input name="nama" class="form-control" required></div>
@@ -174,7 +174,7 @@ function rows(){const q=$('#aq').value.toLowerCase(),s=$('#as').value,r=D.filter
  if(SK)r.sort((a,b)=>{const x=val(a,SK),y=val(b,SK);return(typeof x=='string'?x.localeCompare(y):x-y)*SD});return r}
 function table(){
  $('#tbl').innerHTML='<thead class="table-light"><tr>'+TH.map(([k,l])=>`<th data-s="${k}" style="cursor:pointer;white-space:nowrap">${l}${SK==k?(SD>0?' ▲':' ▼'):''}</th>`).join('')+'<th></th></tr></thead><tbody>'+
- rows().map(p=>`<tr><td><b>${esc(p.nama)}</b><div class="small text-muted">${esc(p.kecamatan)} · ${esc(p.pelaksana)}</div></td><td>${esc(p.jenis)}</td><td><div class="input-group input-group-sm qp"><input type="number" min="0" max="100" class="form-control" data-q="${p.id}" value="${p.progres}" aria-label="Progres ${esc(p.nama)}"><span class="input-group-text">%</span></div></td><td>${p.rencana}%</td><td class="${dev(p)<0?'text-danger':'text-success'} fw-bold">${dev(p)>0?'+':''}${dev(p)}%</td><td>${rp(p.nilai)}</td><td>${tgl(p.target)}</td><td>${pill(p)}</td><td class="text-nowrap"><button class="btn btn-sm btn-light" data-e="${p.id}" title="Edit"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light" data-c="${p.id}" title="Duplikat"><i class="bi bi-copy"></i></button> <button class="btn btn-sm btn-light text-danger" data-d="${p.id}"><i class="bi bi-trash"></i></button></td></tr>`).join('')+'</tbody>';
+ rows().map(p=>`<tr><td><b>${esc(p.nama)}</b><div class="small text-muted">${esc(p.kecamatan)} · ${esc(p.pelaksana)}</div></td><td data-label="Jenis">${esc(p.jenis)}</td><td data-label="Progres (%)"><div class="input-group input-group-sm qp"><input type="number" min="0" max="100" class="form-control" data-q="${p.id}" value="${p.progres}" aria-label="Progres ${esc(p.nama)}"><span class="input-group-text">%</span></div></td><td data-label="Rencana">${p.rencana}%</td><td data-label="Deviasi" class="${dev(p)<0?'text-danger':'text-success'} fw-bold">${dev(p)>0?'+':''}${dev(p)}%</td><td data-label="Nilai">${rp(p.nilai)}</td><td data-label="Target">${tgl(p.target)}</td><td data-label="Status">${pill(p)}</td><td class="text-nowrap"><button class="btn btn-sm btn-light" data-e="${p.id}" title="Edit"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light" data-c="${p.id}" title="Duplikat"><i class="bi bi-copy"></i></button> <button class="btn btn-sm btn-light text-danger" data-d="${p.id}"><i class="bi bi-trash"></i></button></td></tr>`).join('')+'</tbody>';
  document.querySelectorAll('#tbl th[data-s]').forEach(h=>h.onclick=()=>{SK==h.dataset.s?SD=-SD:(SK=h.dataset.s,SD=1);table()});
  document.querySelectorAll('[data-q]').forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,+i.value||0));D=D.map(p=>p.id==i.dataset.q?{...p,progres:v,riwayat:catat(p.riwayat,v)}:p);setDirty(true);dash();lapor();const tr=i.closest('tr'),p=D.find(x=>x.id==i.dataset.q);tr.children[4].className=(dev(p)<0?'text-danger':'text-success')+' fw-bold';tr.children[4].textContent=(dev(p)>0?'+':'')+dev(p)+'%';tr.children[7].innerHTML=pill(p);toast('Progres diperbarui. Klik "Simpan ke Server" untuk menerapkan.')});
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const {id,riwayat,...c}=D.find(p=>p.id==b.dataset.c);openForm({...c,nama:c.nama+' (salinan)',progres:0});editId=null;$('#mt').textContent='Duplikat Proyek'});
@@ -229,8 +229,8 @@ const fmtW=t=>t?new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',
 async function loadAdmins(){try{const r=await api('/api/admins'),j=await r.json();if(!r.ok)return toast(j.error||'Gagal memuat akun',1);ADM=j;drawAdmins()}catch(e){toast('Gagal terhubung ke server.',1)}}
 function drawAdmins(){$('#adn').textContent=ADM.length;
  $('#adt').innerHTML='<thead class="table-light"><tr><th>Akun</th><th>Wilayah</th><th>Status</th><th>Login terakhir</th><th></th></tr></thead><tbody>'+(ADM.map(a=>`<tr><td><b>${esc(a.username)}</b><div class="small text-muted">${esc(a.nama)||'—'}</div></td>
- <td>${a.wilayah.length?a.wilayah.map(w=>`<span class="badge bg-primary-subtle text-primary-emphasis me-1">${esc(w)}</span>`).join(''):'<span class="text-muted small">Semua kecamatan</span>'}</td>
- <td><span class="pill ${a.aktif?'st-berjalan':'st-terlambat'}">${a.aktif?'Aktif':'Nonaktif'}</span></td><td class="small">${fmtW(a.terakhirLogin)}</td>
+ <td data-label="Wilayah">${a.wilayah.length?a.wilayah.map(w=>`<span class="badge bg-primary-subtle text-primary-emphasis me-1">${esc(w)}</span>`).join(''):'<span class="text-muted small">Semua kecamatan</span>'}</td>
+ <td data-label="Status"><span class="pill ${a.aktif?'st-berjalan':'st-terlambat'}">${a.aktif?'Aktif':'Nonaktif'}</span></td><td data-label="Login terakhir" class="small">${fmtW(a.terakhirLogin)}</td>
  <td class="text-nowrap"><button class="btn btn-sm btn-light" data-ae="${esc(a.username)}" title="Edit"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light" data-ar="${esc(a.username)}" title="Reset password"><i class="bi bi-key"></i></button> <button class="btn btn-sm btn-light text-danger" data-ad="${esc(a.username)}" title="Hapus"><i class="bi bi-trash"></i></button></td></tr>`).join('')||'<tr><td colspan="5" class="text-center text-muted py-4">Belum ada akun admin. Klik “Tambah Admin”.</td></tr>')+'</tbody>';
  document.querySelectorAll('[data-ae]').forEach(b=>b.onclick=()=>openAdm(ADM.find(a=>a.username==b.dataset.ae)));
  document.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>resetPw(b.dataset.ar));

@@ -55,3 +55,17 @@ Basemap jalanan diganti dari CARTO ke OpenStreetMap standar karena endpoint CART
 **Penyimpanan** — akun di `admins.json` dan log di `log.json` pada Vercel Blob (privat), sama seperti `proyek.json`. Secara lokal tanpa Blob, disimpan di `data/_runtime/` (diabaikan git).
 
 **Setelah deploy:** tidak ada Environment Variable baru. Login superuser seperti biasa, buka **Kelola Admin → Tambah Admin**.
+
+## Versi 3.6 — Tampilan responsif & fitur baru
+**Tampilan publik dibangun ulang tanpa Bootstrap** (`assets/pub.css`, lebih ringan & cocok offline). Admin tetap memakai Bootstrap.
+- **Ponsel (<900px):** navigasi bawah (Beranda · Peta · Daftar · Statistik), peta layar penuh, panel filter yang bisa dibuka-tutup, detail proyek sebagai *lembar geser* dari bawah, kartu statistik yang bisa digeser.
+- **Tablet:** statistik grid 3 kolom, aksi cepat berdampingan.
+- **Desktop:** peta dan panel Daftar/Detail setinggi sama; toolbar dua baris; hero lebih padat agar peta langsung terlihat.
+- **Mode gelap** juga untuk peta (tile OSM digelapkan; mode satelit tidak berubah). Target sentuh ≥ 40px, fokus keyboard terlihat, `prefers-reduced-motion` dihormati, skeleton saat memuat.
+- **Admin:** tabel proyek & akun menjadi kartu di ponsel, modal penuh layar di ponsel.
+
+**Fitur baru**
+- **Filter yang bisa dibagikan:** seluruh pencarian/filter/urutan tersimpan di URL (`/?s=terlambat&j=Drainase&k=Gubeng`); tombol *Bagikan* menyalinnya. Klik chip status yang aktif untuk menghapus filter.
+- **Mode Layar Besar** (ikon layar penuh di header, desktop): presentasi otomatis untuk ruang monitoring — memutar proyek yang belum selesai tiap 9 detik di layar penuh. Keluar dengan Esc atau tombol ✕.
+- **Bandingkan proyek:** pilih 2–3 proyek (tombol *Bandingkan* di detail), lalu lihat tabel perbandingan berdampingan.
+- **Beranda ponsel:** aksi cepat ("Buka peta", "N proyek terlambat") dan daftar proyek paling tertinggal.
