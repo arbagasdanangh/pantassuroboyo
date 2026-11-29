@@ -64,3 +64,21 @@ body{background:var(--page)}
 
 .fav{cursor:pointer;color:#d99a00;font-size:1.05rem}.fav:hover{transform:scale(1.15)}
 th[data-s]:hover{color:var(--blue)}
+
+/* ===== admin responsif ===== */
+@media(max-width:767px){
+ .table-cards thead{display:none}
+ .table-cards,.table-cards tbody,.table-cards tr,.table-cards td{display:block;width:100%}
+ .table-cards tr{background:var(--bs-body-bg);border:1px solid var(--bs-border-color);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+ .table-cards>:not(caption)>*>*{border:0;padding:5px 0;background:transparent;box-shadow:none}
+ .table-cards td{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}
+ .table-cards td::before{content:attr(data-label);font-weight:600;font-size:.8rem;color:var(--bs-secondary-color);text-align:left;flex:none}
+ .table-cards td:first-child{display:block;text-align:left;padding-bottom:8px}.table-cards td:first-child::before{content:none}
+ .table-cards td:last-child{justify-content:flex-end;gap:6px;padding-top:8px}.table-cards td:last-child::before{content:none}
+ .table-cards td .qp{width:110px}
+ .table-cards td[data-label="Wilayah"]{flex-wrap:wrap}
+ main,.content,#app>div:last-child{min-width:0}
+ .card{border-radius:14px}
+ #v-list .d-flex.flex-wrap>*{flex:1 1 100%}
+}
+@media(pointer:coarse){.btn:not(.btn-sm){min-height:44px}.side .nav-link{min-height:44px;display:flex;align-items:center}}
