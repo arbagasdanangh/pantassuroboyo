@@ -32,6 +32,7 @@
    <a class="nav-link d-none" data-v="admins" data-su><i class="bi bi-people me-2"></i>Kelola Admin</a>
    <a class="nav-link d-none" data-v="log" data-su><i class="bi bi-clock-history me-2"></i>Log Aktivitas</a>
    <a class="nav-link" data-v="akun"><i class="bi bi-person-gear me-2"></i>Akun Saya</a>
+   <a class="nav-link" id="tur" role="button" tabindex="0"><i class="bi bi-signpost-split me-2"></i>Tur Panduan</a>
    <a class="nav-link" href="/" target="_blank"><i class="bi bi-box-arrow-up-right me-2"></i>Lihat Situs Publik</a>
   </nav>
   <button class="btn btn-outline-light rounded-pill mt-auto mb-2" data-tema><i class="bi bi-moon-stars-fill"></i> Ganti tema</button>
@@ -135,6 +136,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="assets/common.js"></script>
+<script src="assets/tour.js"></script>
 <script>
 const $=s=>document.querySelector(s);let D=[],dirty=false,editId=null;
 const modal=()=>bootstrap.Modal.getOrCreateInstance($('#md'));
@@ -153,7 +155,8 @@ const kecList=()=>[...new Set([...D.map(p=>p.kecamatan),...ADM.flatMap(a=>a.wila
 async function enter(){$('#login').classList.add('d-none');$('#app').classList.remove('d-none');applyRole();
  D=(await getData()).filter(inScope);$('#kl').innerHTML=kecList().map(k=>`<option value="${esc(k)}">`).join('');
  if(!isSU()&&!D.length)toast('Belum ada proyek di wilayah Anda. Tambahkan lewat Daftar Proyek.');
- setDirty(false);render();goto('dash');loadVisit()}
+ setDirty(false);render();goto('dash');loadVisit();
+ setTimeout(()=>Tour.start(admTour(),{key:'adm_'+SES.user,auto:true}),900)}
 async function init(){try{const r=await (await api('/api/auth')).json();r.authed?(SES=r,enter()):showLogin()}catch(e){showLogin();$('#le').textContent='API tidak tersedia. Jalankan dengan "vercel dev" atau deploy ke Vercel.';$('#le').classList.remove('d-none')}}
 $('#lf').onsubmit=async e=>{e.preventDefault();$('#lb').disabled=true;$('#le').classList.add('d-none');
  try{const r=await api('/api/auth',{method:'POST',body:JSON.stringify({username:$('#lu').value,password:$('#lp').value})});const j=await r.json();
@@ -273,6 +276,24 @@ function drawLog(){const u=$('#lgu').value,L=LOG.filter(l=>!u||l.u==u);
  $('#lgl').innerHTML=L.map(l=>`<div class="feed" style="align-items:flex-start"><span class="dl" style="min-width:34px"><i class="bi ${l.aksi=='akun'?'bi-person-gear':'bi-pencil-square'}"></i></span><div class="flex-grow-1"><div class="small"><b>${esc(l.u)}</b> <span class="badge ${l.r=='superuser'?'bg-warning text-dark':'bg-light text-dark'}">${l.r=='superuser'?'Superuser':'Admin'}</span> · ${esc(l.ringkas)}</div>
  ${(l.detail||[]).length?`<details class="small text-muted"><summary>Rincian (${l.detail.length}${l.lebih?'+'+l.lebih:''})</summary><ul class="mb-0 ps-3">${l.detail.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></details>`:''}</div><small class="text-muted text-nowrap">${fmtW(l.t)}</small></div>`).join('')||'<div class="text-muted">Belum ada aktivitas tercatat.</div>'}
 $('#lgu').onchange=drawLog;$('#lgr').onclick=loadLog;
+
+/* ===== Tur panduan ===== */
+const narrow=()=>innerWidth<992,openSide=()=>{if(narrow())$('#side').classList.add('open')},closeSide=()=>$('#side').classList.remove('open');
+const admTour=()=>[
+ {welcome:true,title:'Tur Panduan Admin',text:'Kenali menu dan alur kerja admin dalam ±1 menit: memantau, memperbarui progres, mengunggah foto lokasi, lalu menyimpan.'},
+ {sel:'#side nav',before:openSide,after:closeSide,wait:350,title:'Menu utama',text:'<b>Dashboard</b> untuk ringkasan, <b>Daftar Proyek</b> untuk mengubah data, dan <b>Akun Saya</b> untuk ganti password.'},
+ {sel:'#ds',before:()=>goto('dash'),title:'Ringkasan proyek',text:'Total proyek, berjalan, selesai, terlambat, dan total nilai kontrak — sesuai wilayah kerja Anda.'},
+ {sel:'#vs',title:'Pengunjung situs',text:'Jumlah pengunjung online, hari ini, 7 hari, dan total, beserta grafik 14 hari terakhir.'},
+ {sel:'#worst',title:'Proyek tertinggal',text:'Lima proyek dengan deviasi terburuk — prioritas tindak lanjut. Pengingat jatuh tempo ada di bawahnya.'},
+ {sel:'#lcp',title:'Laporan ringkas',text:'Teks laporan siap <b>salin</b> atau <b>kirim lewat WhatsApp</b>, otomatis mengikuti data terbaru.'},
+ {sel:'#add',before:()=>goto('list'),title:'Tambah & edit proyek',text:'Isi data, <b>pilih lokasi di peta</b>, lalu <b>unggah foto lokasi</b> (maks. 8, dikompres otomatis) dan catatan lapangan. Semua tampil di halaman publik.'},
+ {sel:'.qp',skip:()=>!document.querySelector('.qp'),title:'Ubah progres cepat',text:'Ketik progres baru langsung di tabel. Riwayat dan grafik tercatat otomatis.'},
+ {sel:'#imp',title:'Impor & ekspor',text:'Impor data dari <b>Excel/JSON</b>, atau unduh sebagai XLSX/JSON untuk cadangan.'},
+ {sel:'#save',title:'Simpan ke Server',text:'Perubahan baru <b>tampil di publik setelah disimpan</b>. Lencana “Belum disimpan” mengingatkan bila masih ada perubahan.'},
+ {sel:'[data-v=admins]',skip:()=>!isSU(),before:openSide,after:closeSide,wait:350,title:'Kelola admin (superuser)',text:'Buat akun admin, batasi wilayah kecamatan, nonaktifkan, atau reset password. Semua perubahan tercatat di <b>Log Aktivitas</b>.'},
+ {sel:'#tur',before:openSide,after:closeSide,wait:350,title:'Selesai! 🎉',text:'Ulangi tur ini kapan saja lewat menu <b>Tur Panduan</b>.'}];
+$('#tur').onclick=()=>{closeSide();Tour.start(admTour(),{key:'adm_'+(SES?SES.user:'')})};
+$('#tur').onkeydown=e=>{if(e.key=='Enter')$('#tur').click()};
 
 /* ===== Pengunjung situs ===== */
 const nf=n=>Number(n||0).toLocaleString('id-ID');

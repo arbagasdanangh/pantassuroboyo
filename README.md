@@ -78,3 +78,9 @@ Basemap jalanan diganti dari CARTO ke OpenStreetMap standar karena endpoint CART
 **Foto lokasi unggahan admin** (`api/foto.js`) — di Admin → Edit Proyek → *Tambah foto* (maks. 8/proyek, bisa langsung dari kamera ponsel). Foto dikompres di peramban (maks. 1600 px, JPEG), diberi keterangan opsional, dan disimpan di Vercel Blob privat; publik melihatnya lewat `/api/foto?f=…`. Di detail proyek tampil galeri + thumbnail, ketuk untuk layar penuh (geser / panah keyboard). Foto yang dihapus dari proyek otomatis dibuang dari Blob saat *Simpan ke Server*. Admin berwilayah tetap hanya bisa mengubah proyek di kecamatannya. Tautan foto eksternal (`foto`) tetap didukung.
 
 **Setelah deploy:** tidak ada Environment Variable baru. Muat ulang situs dua kali agar service worker baru aktif.
+
+## Versi 3.8 — Tur demo & panduan
+- **Tur demo interaktif** (`assets/tour.js`): sorotan + kartu penjelasan 11 langkah di halaman publik (beranda, status, cari, filter, peta, daftar, detail & foto, statistik) dan 12 langkah di admin (menu, dashboard, pengunjung, tambah/edit + foto, impor/ekspor, simpan, kelola admin). Tampil otomatis sekali pada kunjungan pertama (tidak mengganggu tautan bersama/filter), bisa diulang lewat tombol **?** (publik) atau menu **Tur Panduan** (admin). Navigasi: tombol, ← →, Esc.
+- **Panduan (tombol ?)**: tentang aplikasi, arti status (aturan sama dengan perhitungan sistem: terlambat bila tertinggal ≥ 5 poin), istilah rumah pompa/drainase, tanya jawab, pintasan keyboard.
+- **Mode demo** (`/?demo=1`): memakai `data/contoh-proyek.json`, tidak menghitung pengunjung dan tidak mengubah data asli. Berguna untuk presentasi atau saat data proyek masih kosong.
+- **Legenda warna penanda** di peta.
