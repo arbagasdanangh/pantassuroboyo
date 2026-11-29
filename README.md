@@ -84,3 +84,9 @@ Basemap jalanan diganti dari CARTO ke OpenStreetMap standar karena endpoint CART
 - **Panduan (tombol ?)**: tentang aplikasi, arti status (aturan sama dengan perhitungan sistem: terlambat bila tertinggal ≥ 5 poin), istilah rumah pompa/drainase, tanya jawab, pintasan keyboard.
 - **Mode demo** (`/?demo=1`): memakai `data/contoh-proyek.json`, tidak menghitung pengunjung dan tidak mengubah data asli. Berguna untuk presentasi atau saat data proyek masih kosong.
 - **Legenda warna penanda** di peta.
+
+## Versi 3.9 — Datatable & hapus data
+**Admin → Daftar Proyek** kini berupa datatable: pencarian, filter status/jenis/kecamatan, urut kolom, **paginasi** dengan pilihan 10/25/50/100 baris (diingat di peramban), info "Menampilkan x–y dari z", serta **kotak centang** untuk memilih beberapa proyek (*Pilih semua hasil filter*).
+- **Hapus terpilih** — menghapus proyek yang dicentang dari daftar; berlaku setelah *Simpan ke Server*.
+- **Hapus Semua Data** — untuk salah entri massal. Wajib mengetik `HAPUS`, mengunduh **cadangan JSON** otomatis, lalu menghapus langsung di server (termasuk foto lokasi). Bila gagal, data dikembalikan di layar. Admin berwilayah hanya menghapus data di wilayahnya. Cadangan dapat dipulihkan lewat **Impor**.
+- Pengaman server: permintaan simpan dengan daftar kosong ditolak kecuali dari tombol Hapus Semua, sehingga data tidak terhapus tak sengaja (mis. saat gagal memuat data).

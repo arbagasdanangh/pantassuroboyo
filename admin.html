@@ -81,12 +81,25 @@
    <div class="d-flex flex-wrap gap-2 mb-3">
     <input id="aq" class="form-control w-auto flex-grow-1" placeholder="Cari proyek...">
     <select id="as" class="form-select w-auto" aria-label="Filter status"><option value="">Semua status</option><option value="terlambat">Terlambat</option><option value="perhatian">Perlu perhatian</option><option value="berjalan">Berjalan</option><option value="selesai">Selesai</option></select>
+    <select id="aj" class="form-select w-auto" aria-label="Filter jenis"><option value="">Semua jenis</option><option>Rumah Pompa</option><option>Drainase</option></select>
+    <select id="ak" class="form-select w-auto" aria-label="Filter kecamatan"><option value="">Semua kecamatan</option></select>
     <button class="btn btn-primary" id="add"><i class="bi bi-plus-lg"></i> Tambah</button>
     <button class="btn btn-outline-primary" id="imp"><i class="bi bi-upload"></i> Impor</button><input type="file" id="file" accept=".xlsx,.xls,.json" hidden>
     <button class="btn btn-outline-primary" id="ex"><i class="bi bi-file-earmark-excel"></i> XLSX</button>
     <button class="btn btn-outline-primary" id="ej"><i class="bi bi-filetype-json"></i> JSON</button>
    </div>
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="asel"><label class="form-check-label small" for="asel">Pilih semua hasil filter</label></div>
+    <button class="btn btn-sm btn-outline-danger d-none" id="adel"><i class="bi bi-trash"></i> Hapus terpilih (<span id="adn2">0</span>)</button>
+    <button class="btn btn-sm btn-outline-secondary d-none" id="aclr">Batal pilih</button>
+    <button class="btn btn-sm btn-danger ms-auto" id="adall"><i class="bi bi-exclamation-octagon"></i> Hapus Semua Data</button>
+   </div>
    <div class="table-responsive"><table class="table table-hover align-middle mb-0 table-cards" id="tbl"></table></div>
+   <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+    <div class="small text-muted me-auto" id="pginfo"></div>
+    <label class="small text-muted d-flex align-items-center gap-2 mb-0">Baris per halaman <select id="aps" class="form-select form-select-sm w-auto"><option>10</option><option>25</option><option>50</option><option>100</option></select></label>
+    <nav aria-label="Halaman"><ul class="pagination pagination-sm mb-0" id="pgn"></ul></nav>
+   </div>
   </div></section>
  </div>
 </div>
@@ -130,6 +143,10 @@
  <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary">Simpan</button></div>
 </form></div></div>
 
+<div class="modal fade" id="mx" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+ <div class="modal-header"><h5 class="modal-title fw-bold text-danger" id="mxt">Hapus</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body"><p id="mxp" class="mb-3"></p><div id="mxk"><label class="form-label small" for="mxi">Ketik <b>HAPUS</b> untuk melanjutkan</label><input id="mxi" class="form-control" autocomplete="off" autocapitalize="characters"></div></div>
+ <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-danger" id="mxok">Hapus</button></div></div></div></div>
 <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="toast" class="toast align-items-center text-bg-dark border-0"><div class="d-flex"><div class="toast-body" id="tb"></div></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -170,10 +187,11 @@ function goto(v){document.querySelectorAll('[data-v]').forEach(x=>x.classList.to
  $('#ttl').textContent=document.querySelector(`[data-v="${v}"]`).textContent.trim();$('#side').classList.remove('open');
  if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
 document.querySelectorAll('[data-v]').forEach(a=>a.onclick=()=>goto(a.dataset.v));
-$('#save').onclick=async()=>{const b=$('#save');b.disabled=true;
- try{const r=await api('/api/proyek',{method:'PUT',body:JSON.stringify(D)});const j=await r.json();
+async function simpan(konfirmasi){const b=$('#save');b.disabled=true;
+ try{const r=await api('/api/proyek'+(konfirmasi?'?hapusSemua=1':''),{method:'PUT',body:JSON.stringify(D)});const j=await r.json();
   if(r.status==401){toast('Sesi berakhir, login ulang.',1);showLogin()}else if(r.ok){setDirty(false);toast('Tersimpan: '+j.count+' proyek.'+(j.dropped?` ${j.dropped} proyek di luar wilayah Anda diabaikan.`:''),j.dropped?1:0);if(j.dropped)D=(await getData()).filter(inScope),render()}else toast(j.error||'Gagal menyimpan',1)}
- catch(e){toast('Gagal terhubung ke server.',1)}b.disabled=false};
+ catch(e){toast('Gagal terhubung ke server.',1)}b.disabled=false}
+$('#save').onclick=()=>simpan();
 function dash(){const c=k=>cnt(D,k),a=avg(D,'progres'),r=avg(D,'rencana'),d=a-r,tot=D.reduce((x,p)=>x+ +p.nilai,0);
  const it=[['bi-collection-fill','#1d4ed8','Total Proyek',D.length],['bi-play-fill','#16a34a','Berjalan',c('berjalan')],['bi-check2-circle','#2563eb','Selesai',c('selesai')],['bi-alarm-fill','#dc2626','Terlambat',c('terlambat')],['bi-cash-stack','#0a2463','Total Nilai Kontrak',rp(tot)]];
  $('#ds').innerHTML=it.map(([i,c,l,v])=>`<div class="col-6 col-xl"><div class="card p-3 stat"><div class="ic" style="background:${c}"><i class="bi ${i}"></i></div><div><b>${v}</b><span>${l}</span></div></div></div>`).join('');
@@ -183,18 +201,31 @@ function dash(){const c=k=>cnt(D,k),a=avg(D,'progres'),r=avg(D,'rencana'),d=a-r,
  $('#soon').innerHTML=D.filter(p=>{const x=sisa(p);return x!=null&&x<=30}).sort((x,y)=>sisa(x)-sisa(y)).map(p=>`<div class="d-flex align-items-center gap-3 py-2 border-bottom"><div class="flex-grow-1"><div class="fw-semibold">${esc(p.nama)}</div><small class="text-muted">Kec. ${esc(p.kecamatan)} · ${esc(p.pelaksana)}</small></div><div class="text-end small"><b class="${sisa(p)<0?'late':''}">${sisaTxt(p)}</b><div class="text-muted">${p.progres}% dari target ${tgl(p.target)}</div></div>${pill(p)}</div>`).join('')||'<div class="text-muted">Tidak ada proyek yang mendekati jatuh tempo.</div>'}
 let SK='',SD=1;const TH=[['nama','Proyek'],['jenis','Jenis'],['progres','Progres'],['rencana','Rencana'],['dev','Deviasi'],['nilai','Nilai'],['target','Target'],['st','Status']];
 const val=(p,k)=>k=='dev'?dev(p):k=='st'?['terlambat','perhatian','berjalan','selesai'].indexOf(st(p)):p[k];
-function rows(){const q=$('#aq').value.toLowerCase(),s=$('#as').value,r=D.filter(p=>(!q||(p.nama+p.kecamatan+p.pelaksana).toLowerCase().includes(q))&&(!s||st(p)==s));
+let PG=1,PS=+(()=>{try{return localStorage.getItem('ps')}catch(e){return 0}})()||10;const SEL=new Set();
+function rows(){const q=$('#aq').value.toLowerCase(),s=$('#as').value,j=$('#aj').value,k=$('#ak').value,r=D.filter(p=>(!q||(p.nama+p.kecamatan+p.pelaksana).toLowerCase().includes(q))&&(!s||st(p)==s)&&(!j||p.jenis==j)&&(!k||p.kecamatan==k));
  if(SK)r.sort((a,b)=>{const x=val(a,SK),y=val(b,SK);return(typeof x=='string'?x.localeCompare(y):x-y)*SD});return r}
+function pageRows(){const all=rows(),n=all.length,pages=Math.max(1,Math.ceil(n/PS));PG=Math.min(Math.max(1,PG),pages);
+ const a=(PG-1)*PS,b=Math.min(n,a+PS);
+ $('#pginfo').textContent=n?`Menampilkan ${a+1}–${b} dari ${n} proyek`+(n!=D.length?` (disaring dari ${D.length})`:''):(D.length?'Tidak ada proyek yang cocok dengan filter.':'Belum ada proyek.');
+ const pg=[],add=(l,t,o={})=>pg.push(`<li class="page-item ${o.on?'active':''} ${o.off?'disabled':''}"><button class="page-link" ${o.off?'disabled':''} data-pg="${t}" ${o.on?'aria-current="page"':''}>${l}</button></li>`);
+ add('‹',PG-1,{off:PG<=1});let last=0;
+ for(let i=1;i<=pages;i++){if(i==1||i==pages||Math.abs(i-PG)<=1){if(i-last>1)pg.push('<li class="page-item disabled"><span class="page-link">…</span></li>');add(i,i,{on:i==PG});last=i}}
+ add('›',PG+1,{off:PG>=pages});$('#pgn').innerHTML=pages>1?pg.join(''):'';
+ $('#pgn').querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>{PG=+x.dataset.pg;table();$('#tbl').scrollIntoView({block:'nearest'})});
+ selUi(all);return all.slice(a,b)}
+function selUi(all){all=all||rows();const n=all.filter(p=>SEL.has(+p.id)).length,c=$('#asel');c.checked=!!all.length&&n==all.length;c.indeterminate=n>0&&n<all.length;
+ $('#adn2').textContent=SEL.size;$('#adel').classList.toggle('d-none',!SEL.size);$('#aclr').classList.toggle('d-none',!SEL.size);$('#adall').disabled=!D.length}
 function table(){
- $('#tbl').innerHTML='<thead class="table-light"><tr>'+TH.map(([k,l])=>`<th data-s="${k}" style="cursor:pointer;white-space:nowrap">${l}${SK==k?(SD>0?' ▲':' ▼'):''}</th>`).join('')+'<th></th></tr></thead><tbody>'+
- rows().map(p=>`<tr><td><b>${esc(p.nama)}</b>${(p.galeri||[]).length?` <span class="badge text-bg-light" title="Foto lokasi"><i class="bi bi-camera"></i> ${p.galeri.length}</span>`:''}<div class="small text-muted">${esc(p.kecamatan)} · ${esc(p.pelaksana)}</div></td><td data-label="Jenis">${esc(p.jenis)}</td><td data-label="Progres (%)"><div class="input-group input-group-sm qp"><input type="number" min="0" max="100" class="form-control" data-q="${p.id}" value="${p.progres}" aria-label="Progres ${esc(p.nama)}"><span class="input-group-text">%</span></div></td><td data-label="Rencana">${p.rencana}%</td><td data-label="Deviasi" class="${dev(p)<0?'text-danger':'text-success'} fw-bold">${dev(p)>0?'+':''}${dev(p)}%</td><td data-label="Nilai">${rp(p.nilai)}</td><td data-label="Target">${tgl(p.target)}</td><td data-label="Status">${pill(p)}</td><td class="text-nowrap"><button class="btn btn-sm btn-light" data-e="${p.id}" title="Edit"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light" data-c="${p.id}" title="Duplikat"><i class="bi bi-copy"></i></button> <button class="btn btn-sm btn-light text-danger" data-d="${p.id}"><i class="bi bi-trash"></i></button></td></tr>`).join('')+'</tbody>';
+ $('#tbl').innerHTML='<thead class="table-light"><tr><th style="width:1%"></th>'+TH.map(([k,l])=>`<th data-s="${k}" style="cursor:pointer;white-space:nowrap">${l}${SK==k?(SD>0?' ▲':' ▼'):''}</th>`).join('')+'<th></th></tr></thead><tbody>'+
+ pageRows().map(p=>`<tr><td><div class="d-flex gap-2 align-items-start"><input type="checkbox" class="form-check-input mt-1 flex-none" data-sel="${p.id}" ${SEL.has(+p.id)?'checked':''} aria-label="Pilih ${esc(p.nama)}"><div><b>${esc(p.nama)}</b>${(p.galeri||[]).length?` <span class="badge text-bg-light" title="Foto lokasi"><i class="bi bi-camera"></i> ${p.galeri.length}</span>`:''}<div class="small text-muted">${esc(p.kecamatan)} · ${esc(p.pelaksana)}</div></div></div></td><td data-label="Jenis">${esc(p.jenis)}</td><td data-label="Progres (%)"><div class="input-group input-group-sm qp"><input type="number" min="0" max="100" class="form-control" data-q="${p.id}" value="${p.progres}" aria-label="Progres ${esc(p.nama)}"><span class="input-group-text">%</span></div></td><td data-label="Rencana">${p.rencana}%</td><td data-label="Deviasi" class="${dev(p)<0?'text-danger':'text-success'} fw-bold">${dev(p)>0?'+':''}${dev(p)}%</td><td data-label="Nilai">${rp(p.nilai)}</td><td data-label="Target">${tgl(p.target)}</td><td data-label="Status">${pill(p)}</td><td class="text-nowrap"><button class="btn btn-sm btn-light" data-e="${p.id}" title="Edit"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light" data-c="${p.id}" title="Duplikat"><i class="bi bi-copy"></i></button> <button class="btn btn-sm btn-light text-danger" data-d="${p.id}"><i class="bi bi-trash"></i></button></td></tr>`).join('')+'</tbody>';
  document.querySelectorAll('#tbl th[data-s]').forEach(h=>h.onclick=()=>{SK==h.dataset.s?SD=-SD:(SK=h.dataset.s,SD=1);table()});
+ document.querySelectorAll('[data-sel]').forEach(c=>c.onchange=()=>{c.checked?SEL.add(+c.dataset.sel):SEL.delete(+c.dataset.sel);selUi()});
  document.querySelectorAll('[data-q]').forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,+i.value||0));D=D.map(p=>p.id==i.dataset.q?{...p,progres:v,riwayat:catat(p.riwayat,v)}:p);setDirty(true);dash();lapor();const tr=i.closest('tr'),p=D.find(x=>x.id==i.dataset.q);tr.children[4].className=(dev(p)<0?'text-danger':'text-success')+' fw-bold';tr.children[4].textContent=(dev(p)>0?'+':'')+dev(p)+'%';tr.children[7].innerHTML=pill(p);toast('Progres diperbarui. Klik "Simpan ke Server" untuk menerapkan.')});
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const {id,riwayat,galeri,...c}=D.find(p=>p.id==b.dataset.c);openForm({...c,nama:c.nama+' (salinan)',progres:0});editId=null;$('#mt').textContent='Duplikat Proyek'});
  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>openForm(D.find(p=>p.id==b.dataset.e)));
- document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const p=D.find(x=>x.id==b.dataset.d);if(confirm('Hapus "'+p.nama+'"?')){D=D.filter(x=>x!==p);setDirty(true);render()}})}
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const p=D.find(x=>x.id==b.dataset.d);if(confirm('Hapus "'+p.nama+'"?')){D=D.filter(x=>x!==p);SEL.delete(+p.id);setDirty(true);render()}})}
 function lapor(){$('#lap').textContent=laporan(D);$('#lwa').href='https://wa.me/?text='+encodeURIComponent(laporan(D));$('#trend').innerHTML=tren(D)}
-function render(){dash();table();lapor()}
+function render(){dash();kecOpts();table();lapor()}
 $('#lcp').onclick=()=>navigator.clipboard?.writeText(laporan(D)).then(()=>toast('Laporan disalin.'));
 function openForm(p){editId=p?p.id:null;GF=((p&&p.galeri)||[]).map(g=>({...g}));GNEW=new Set();gKept=false;gDraw();$('#mt').textContent=p?'Edit Proyek':'Tambah Proyek';const f=$('#mf');f.reset();
  $('#pm').classList.add('d-none');if(p)Object.keys(p).forEach(k=>f.elements[k]&&(f.elements[k].value=p[k]));else{f.elements.lat.value=-7.2756;f.elements.lng.value=112.7378;f.elements.progres.value=0;f.elements.rencana.value=0}modal().show()}
@@ -204,7 +235,25 @@ $('#mf').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData
  ['progres','rencana','nilai','lat','lng'].forEach(k=>o[k]=+o[k]||0);o.galeri=GF.map(g=>({...g}));gKept=true;o.progres=Math.min(100,o.progres);o.rencana=Math.min(100,o.rencana);
  if(editId!=null)D=D.map(p=>p.id==editId?{...p,...o,riwayat:(p.progres!=o.progres||!(p.riwayat||[]).length)?catat(p.riwayat,o.progres):p.riwayat}:p);else D.push({id:Math.max(0,...D.map(p=>+p.id))+1,...o,riwayat:catat([],o.progres)});
  modal().hide();setDirty(true);render()};
-$('#aq').oninput=$('#as').onchange=table;
+const refilter=()=>{PG=1;table()};
+$('#aq').oninput=$('#as').onchange=$('#aj').onchange=$('#ak').onchange=refilter;
+$('#aps').value=String(PS);if($('#aps').value!=String(PS)){PS=10;$('#aps').value='10'}
+$('#aps').onchange=()=>{PS=+$('#aps').value||10;PG=1;try{localStorage.setItem('ps',PS)}catch(e){}table()};
+$('#asel').onchange=()=>{const on=$('#asel').checked;rows().forEach(p=>on?SEL.add(+p.id):SEL.delete(+p.id));table()};
+$('#aclr').onclick=()=>{SEL.clear();table()};
+function kecOpts(){const cur=$('#ak').value;$('#ak').innerHTML='<option value="">Semua kecamatan</option>'+[...new Set(D.map(p=>p.kecamatan).filter(Boolean))].sort().map(k=>`<option ${k==cur?'selected':''}>${esc(k)}</option>`).join('')}
+/* ---- hapus terpilih / hapus semua (dengan konfirmasi) ---- */
+let MX=null;const mxm=()=>bootstrap.Modal.getOrCreateInstance($('#mx'));
+function konfirmasi({judul,teks,ketik,label,aksi}){MX=aksi;$('#mxt').textContent=judul;$('#mxp').innerHTML=teks;$('#mxk').classList.toggle('d-none',!ketik);$('#mxi').value='';$('#mxok').textContent=label;$('#mxok').disabled=!!ketik;mxm().show();if(ketik)setTimeout(()=>$('#mxi').focus(),300)}
+$('#mxi').oninput=()=>{$('#mxok').disabled=$('#mxi').value.trim().toUpperCase()!=='HAPUS'};
+$('#mxok').onclick=async()=>{const f=MX;MX=null;mxm().hide();f&&await f()};
+$('#adel').onclick=()=>{const n=SEL.size;if(!n)return;konfirmasi({judul:'Hapus proyek terpilih',teks:`<b>${n} proyek</b> akan dihapus dari daftar (beserta foto lokasinya setelah Anda menekan <i>Simpan ke Server</i>).`,ketik:false,label:'Hapus '+n+' proyek',aksi:()=>{D=D.filter(p=>!SEL.has(+p.id));SEL.clear();setDirty(true);render();toast(n+' proyek dihapus. Klik "Simpan ke Server" untuk menerapkan.')}})};
+$('#adall').onclick=()=>{if(!D.length)return;const foto=D.reduce((a,p)=>a+(p.galeri||[]).length,0),wil=!isSU()&&scope().length;
+ konfirmasi({judul:'Hapus SEMUA data proyek',ketik:true,label:'Hapus semua permanen',
+  teks:`<div class="alert alert-danger py-2 small mb-2"><i class="bi bi-exclamation-triangle-fill"></i> Tindakan ini <b>tidak dapat dibatalkan</b>.</div>Seluruh <b>${D.length} proyek</b>${foto?` dan <b>${foto} foto lokasi</b>`:''}${wil?' di wilayah Anda':''} akan dihapus <b>langsung dari server</b>. Cadangan JSON diunduh otomatis lebih dulu — simpan berkas itu bila ingin memulihkan lewat <i>Impor</i>.`,
+  aksi:async()=>{const prev=D;dl(new Blob([JSON.stringify(prev,null,1)],{type:'application/json'}),'cadangan-proyek-'+today()+'.json');
+   D=[];SEL.clear();setDirty(true);render();await simpan(true);
+   if(dirty){D=prev;render();toast('Gagal menghapus di server; data dikembalikan.',1)}else toast('Seluruh data proyek telah dihapus. Cadangan JSON sudah diunduh.')}})};
 const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()};
 $('#ej').onclick=()=>dl(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}),'proyek.json');
 $('#ex').onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.map(({riwayat,galeri,...p})=>({...p,jumlahFoto:(galeri||[]).length}))),'proyek');XLSX.writeFile(wb,'proyek.xlsx')};

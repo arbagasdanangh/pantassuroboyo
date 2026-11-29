@@ -48,6 +48,7 @@ module.exports=async(req,res)=>{
    mine.forEach(p=>{if(used.has(p.id))p.id=++mx;used.add(p.id)});
    data=[...keep,...mine].sort((a,b)=>a.id-b.id);
   }
+  if(!data.length&&cur.length&&new URL(req.url,'http://x').searchParams.get('hapusSemua')!=='1')return res.status(400).json({error:'Menghapus seluruh data memerlukan konfirmasi. Muat ulang halaman admin lalu gunakan tombol Hapus Semua Data.'});
   /* jejak perubahan + penanda "diperbarui" yang dihitung server */
   const now=new Date().toISOString(),detail=[];let tambah=0,ubah=0,hapus=0;
   data.forEach(p=>{const c=curMap.get(p.id);
