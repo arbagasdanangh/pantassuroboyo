@@ -90,3 +90,8 @@ Basemap jalanan diganti dari CARTO ke OpenStreetMap standar karena endpoint CART
 - **Hapus terpilih** — menghapus proyek yang dicentang dari daftar; berlaku setelah *Simpan ke Server*.
 - **Hapus Semua Data** — untuk salah entri massal. Wajib mengetik `HAPUS`, mengunduh **cadangan JSON** otomatis, lalu menghapus langsung di server (termasuk foto lokasi). Bila gagal, data dikembalikan di layar. Admin berwilayah hanya menghapus data di wilayahnya. Cadangan dapat dipulihkan lewat **Impor**.
 - Pengaman server: permintaan simpan dengan daftar kosong ditolak kecuali dari tombol Hapus Semua, sehingga data tidak terhapus tak sengaja (mis. saat gagal memuat data).
+
+## v3.6 — Tampilan & fitur baru (publik)
+**Tampilan** — header kaca (blur), hero bergradasi, kartu lebih lembut dengan bayangan saat disorot, navigasi bawah kaca, animasi muncul saat gulir (menghormati preferensi kurangi gerak).
+**Fitur** — Ringkasan cerdas di Beranda, **Tenggat Terdekat**, **Pantauan Saya** (proyek berbintang), **Perkiraan selesai** di detail proyek (dari kecepatan riwayat progres, dibandingkan dengan target), **pencarian cepat Ctrl/⌘+K**, tombol kembali ke atas.
+File baru: `assets/pub-plus.css`, `assets/pub-plus.js` (dimuat setelah file lama; hapus dua baris di `index.html` untuk menonaktifkan).
