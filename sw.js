@@ -1,7 +1,8 @@
-const V='pantas-v3-11',SHELL=['/','/assets/pub.css','/assets/pub-plus.css','/assets/pub-plus.js','/assets/admin-plus.css','/assets/admin-plus.js','/assets/app.css','/assets/common.js','/assets/tour.js','/icon.svg','/icons/icon-192.png'];
+const V='pantas-v3-13',SHELL=['/','/assets/pub.css','/assets/pub-plus.css','/assets/pub-plus.js','/assets/pub-more.js','/assets/pub-more.css','/assets/admin-plus.css','/assets/admin-plus.js','/assets/app.css','/assets/common.js','/assets/tour.js','/icon.svg','/icons/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
+ if(u.hostname==='api.open-meteo.com')return;
  if(u.pathname.startsWith('/api/auth')||u.pathname.startsWith('/api/visit')||u.pathname==='/admin'||u.pathname==='/admin.html')return;
  /* file milik sendiri: jaringan dulu, cache hanya saat offline */
  if(u.origin===location.origin){e.respondWith(fetch(r).then(x=>{if(x.ok){const c=x.clone();caches.open(V).then(h=>h.put(r,c))}return x}).catch(()=>caches.match(r).then(m=>m||caches.match('/'))));return}

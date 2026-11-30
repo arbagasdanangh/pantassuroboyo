@@ -103,3 +103,9 @@ File baru: `assets/pub-plus.css`, `assets/pub-plus.js` (dimuat setelah file lama
 ## v3.8
 **Publik** — penanda **perubahan baru** pada Pantauan Saya (+N% sejak Anda terakhir membuka proyek), **Paling Cepat dari Rencana**, **Bagikan ringkasan kecamatan** ke WhatsApp, **catatan pribadi** per proyek (tersimpan di perangkat), **pencarian suara** (mikrofon di kotak cari, bila peramban mendukung), dan **Arti Istilah** (ikon buku di header).
 **Admin** — **draf otomatis** (perubahan belum disimpan dipulihkan bila tab tertutup/macet) dan **ringkasan sebelum simpan** (berapa proyek diubah/ditambah/dihapus).
+
+## v3.10
+**Publik** — **Prakiraan hujan 3 hari** di lokasi tiap proyek (Open-Meteo, tanpa API key; peringatan bila ≥20 mm sedang / ≥50 mm lebat), **Bagikan kartu progres** (gambar PNG 1080×1080 lewat menu bagikan ponsel, atau diunduh di desktop), **Progres tertimbang nilai kontrak** dan grafik **jumlah proyek jatuh tempo per bulan** di Beranda. File: `assets/pub-more.js|css`; hapus dua baris di `index.html` untuk menonaktifkan. Cache service worker `pantas-v3-12`; permintaan cuaca tidak pernah di-cache.
+
+## v3.11
+**Publik** — **Kode QR proyek** di detail (tautan langsung `/#pN`, bisa dicetak untuk papan proyek; pustaka QR dimuat dari CDN saat dibuka, dengan cadangan jsDelivr). **Admin** — **Aksi massal** untuk proyek yang dicentang di Daftar Proyek: ubah target, ubah pelaksana, tambah catatan, atau tandai selesai (riwayat tercatat otomatis; berlaku setelah *Simpan ke Server*, tetap dibatasi wilayah admin).

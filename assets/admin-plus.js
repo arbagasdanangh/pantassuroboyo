@@ -44,3 +44,22 @@ const rst=setInterval(()=>{if(!SES||!D.length)return;clearInterval(rst);BASE=JSO
 const sv=q('#save');if(sv)sv.addEventListener('click',e=>{try{const o=JSON.parse(BASE),om=new Map(o.map(p=>[p.id,JSON.stringify(p)]));let ub=0,tb=0;D.forEach(p=>{if(!om.has(p.id))tb++;else if(om.get(p.id)!==JSON.stringify(p))ub++});const hp=o.filter(p=>!D.some(x=>x.id==p.id)).length;
  if(ub+tb+hp&&!confirm('Simpan ke server?\n\n'+ub+' proyek diubah\n'+tb+' proyek ditambah\n'+hp+' proyek dihapus')){e.stopImmediatePropagation();e.preventDefault()}}catch(x){}},true);
 })();
+
+/* v3.11 — aksi massal untuk proyek terpilih */
+(()=>{
+const q=s=>document.querySelector(s);
+const del=q('#adel');if(!del)return;
+const b=document.createElement('button');b.className='btn btn-sm btn-outline-primary d-none';b.id='abulk';b.innerHTML='<i class="bi bi-ui-checks"></i> Aksi massal (<span>0</span>)';del.before(b);
+const pick=()=>D.filter(p=>(SEL.has(p.id)||SEL.has(String(p.id)))&&(typeof inScope!=='function'||inScope(p)));
+const sync=()=>{const n=pick().length;b.classList.toggle('d-none',!n);b.querySelector('span').textContent=n};
+setInterval(sync,500);
+b.onclick=()=>{const L=pick();if(!L.length)return;
+ const a=prompt(`Aksi massal untuk ${L.length} proyek:\n1 = Ubah target selesai\n2 = Ubah pelaksana\n3 = Tambah catatan lapangan\n4 = Tandai selesai (100%)\n\nKetik nomor aksi:`);
+ if(!['1','2','3','4'].includes((a||'').trim()))return;let v='';
+ if(a.trim()=='1'){v=prompt('Target selesai baru (format YYYY-MM-DD):')||'';if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Format tanggal tidak valid.',1);return}}
+ if(a.trim()=='2'){v=(prompt('Nama pelaksana baru:')||'').trim();if(!v)return}
+ if(a.trim()=='3'){v=(prompt('Catatan yang ditambahkan:')||'').trim();if(!v)return}
+ if(a.trim()=='4'&&!confirm(`Tandai ${L.length} proyek selesai (100%)?`))return;
+ L.forEach(p=>{if(a=='1')p.target=v;else if(a=='2')p.pelaksana=v;else if(a=='3')p.catatan=(p.catatan?p.catatan+' | ':'')+v;else{p.progres=100;p.riwayat=(p.riwayat||[]).concat({t:today(),p:100})}});
+ setDirty(true);render();toast(`${L.length} proyek diubah. Klik Simpan ke Server untuk menerapkan.`)};
+})();
