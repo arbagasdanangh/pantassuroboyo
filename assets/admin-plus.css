@@ -7,3 +7,9 @@ dialog.akp{border:0;border-radius:18px;padding:0;width:min(560px,92vw);backgroun
 dialog.akp::backdrop{background:#0009}.akp input{width:100%;border:0;border-bottom:1px solid var(--bs-border-color);padding:15px 18px;font-size:1rem;background:transparent;color:inherit;outline:0}
 .akp-l{max-height:50vh;overflow:auto;padding:6px}.akp-h{padding:8px 16px;font-size:.74rem;color:var(--bs-secondary-color)}
 .kbd{font-size:.7rem;border:1px solid var(--bs-border-color);border-radius:6px;padding:1px 6px}
+
+/* v3.17 — tahapan pekerjaan */
+.thbox{border:1px dashed var(--bs-border-color,#ccd);border-radius:12px;padding:10px 12px}
+.thh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.thr{display:grid;grid-template-columns:1fr 70px 70px 34px;gap:6px;margin-bottom:5px}.thr.hd{font-size:.72rem;opacity:.65;margin-bottom:2px}
+.thf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:.85rem}

@@ -29,6 +29,43 @@
     "t": "2026-10-27",
     "p": 62
    }
+  ],
+  "tahap": [
+   {
+    "k": "Persiapan & mobilisasi",
+    "b": 5,
+    "s": 100
+   },
+   {
+    "k": "Struktur bawah (pondasi & sumur)",
+    "b": 25,
+    "s": 100
+   },
+   {
+    "k": "Struktur atas & bangunan",
+    "b": 20,
+    "s": 100
+   },
+   {
+    "k": "Mekanikal (pompa & pipa)",
+    "b": 25,
+    "s": 48
+   },
+   {
+    "k": "Elektrikal & panel",
+    "b": 12,
+    "s": 0
+   },
+   {
+    "k": "Uji coba & commissioning",
+    "b": 8,
+    "s": 0
+   },
+   {
+    "k": "Finishing & serah terima",
+    "b": 5,
+    "s": 0
+   }
   ]
  },
  {
@@ -61,7 +98,44 @@
     "t": "2026-10-27",
     "p": 88
    }
-  ]
+  ],
+  "tahap": [
+   {
+    "k": "Persiapan & pembongkaran",
+    "b": 5,
+    "s": 100
+   },
+   {
+    "k": "Galian & dasar saluran",
+    "b": 20,
+    "s": 100
+   },
+   {
+    "k": "Pemasangan U-ditch/box culvert",
+    "b": 40,
+    "s": 100
+   },
+   {
+    "k": "Pengecoran & sambungan",
+    "b": 15,
+    "s": 100
+   },
+   {
+    "k": "Penutup & plat saluran",
+    "b": 10,
+    "s": 80
+   },
+   {
+    "k": "Finishing & pemulihan jalan",
+    "b": 10,
+    "s": 0
+   }
+  ],
+  "vol": {
+   "t": 800,
+   "s": 704,
+   "u": "m"
+  }
  },
  {
   "id": 3,
@@ -93,6 +167,43 @@
     "t": "2026-10-27",
     "p": 100
    }
+  ],
+  "tahap": [
+   {
+    "k": "Persiapan & mobilisasi",
+    "b": 5,
+    "s": 100
+   },
+   {
+    "k": "Struktur bawah (pondasi & sumur)",
+    "b": 25,
+    "s": 100
+   },
+   {
+    "k": "Struktur atas & bangunan",
+    "b": 20,
+    "s": 100
+   },
+   {
+    "k": "Mekanikal (pompa & pipa)",
+    "b": 25,
+    "s": 100
+   },
+   {
+    "k": "Elektrikal & panel",
+    "b": 12,
+    "s": 100
+   },
+   {
+    "k": "Uji coba & commissioning",
+    "b": 8,
+    "s": 100
+   },
+   {
+    "k": "Finishing & serah terima",
+    "b": 5,
+    "s": 100
+   }
   ]
  },
  {
@@ -121,7 +232,44 @@
     "t": "2026-10-27",
     "p": 35
    }
-  ]
+  ],
+  "tahap": [
+   {
+    "k": "Persiapan & pembongkaran",
+    "b": 5,
+    "s": 100
+   },
+   {
+    "k": "Galian & dasar saluran",
+    "b": 20,
+    "s": 100
+   },
+   {
+    "k": "Pemasangan U-ditch/box culvert",
+    "b": 40,
+    "s": 25
+   },
+   {
+    "k": "Pengecoran & sambungan",
+    "b": 15,
+    "s": 0
+   },
+   {
+    "k": "Penutup & plat saluran",
+    "b": 10,
+    "s": 0
+   },
+   {
+    "k": "Finishing & pemulihan jalan",
+    "b": 10,
+    "s": 0
+   }
+  ],
+  "vol": {
+   "t": 800,
+   "s": 280,
+   "u": "m"
+  }
  },
  {
   "id": 5,
@@ -148,6 +296,43 @@
    {
     "t": "2026-10-27",
     "p": 71
+   }
+  ],
+  "tahap": [
+   {
+    "k": "Persiapan & mobilisasi",
+    "b": 5,
+    "s": 100
+   },
+   {
+    "k": "Struktur bawah (pondasi & sumur)",
+    "b": 25,
+    "s": 100
+   },
+   {
+    "k": "Struktur atas & bangunan",
+    "b": 20,
+    "s": 100
+   },
+   {
+    "k": "Mekanikal (pompa & pipa)",
+    "b": 25,
+    "s": 84
+   },
+   {
+    "k": "Elektrikal & panel",
+    "b": 12,
+    "s": 0
+   },
+   {
+    "k": "Uji coba & commissioning",
+    "b": 8,
+    "s": 0
+   },
+   {
+    "k": "Finishing & serah terima",
+    "b": 5,
+    "s": 0
    }
   ]
  }

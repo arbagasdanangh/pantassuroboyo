@@ -25,9 +25,11 @@ const clean=(a,i)=>({
  progres:Math.max(0,Math.min(100,num(a.progres))),rencana:Math.max(0,Math.min(100,num(a.rencana))),
  nilai:Math.max(0,num(a.nilai)),pelaksana:String(a.pelaksana||'-').slice(0,80),target:String(a.target||'').slice(0,10),catatan:String(a.catatan||'').slice(0,300),upd:/^\d{4}-\d{2}-\d{2}T/.test(String(a.upd||''))?String(a.upd).slice(0,24):'',foto:/^https:\/\//.test(String(a.foto||''))?String(a.foto).slice(0,500):'',
  galeri:(Array.isArray(a.galeri)?a.galeri:[]).slice(0,8).map(g=>({f:String(g&&g.f||''),k:String(g&&g.k||'').slice(0,80),t:/^\d{4}-\d{2}-\d{2}T/.test(String(g&&g.t||''))?String(g.t).slice(0,24):''})).filter(g=>/^[a-f0-9]{24}$/.test(g.f)),
+ tahap:(Array.isArray(a.tahap)?a.tahap:[]).slice(0,12).map(t=>({k:String(t&&t.k||'').slice(0,40),b:Math.max(0,Math.min(100,num(t&&t.b))),s:Math.max(0,Math.min(100,num(t&&t.s)))})).filter(t=>t.k),
+ vol:(a.vol&&num(a.vol.t)>0)?{t:Math.max(0,num(a.vol.t)),s:Math.max(0,Math.min(num(a.vol.t),num(a.vol.s))),u:'m'}:null,
  riwayat:(Array.isArray(a.riwayat)?a.riwayat:[]).slice(-60).map(r=>({t:String(r&&r.t||'').slice(0,10),p:Math.max(0,Math.min(100,num(r&&r.p)))})).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.t))
 });
-const sig=p=>JSON.stringify([p.nama,p.jenis,p.kecamatan,p.lat,p.lng,p.progres,p.rencana,p.nilai,p.pelaksana,p.target,p.catatan,p.foto,p.galeri]);
+const sig=p=>JSON.stringify([p.nama,p.jenis,p.kecamatan,p.lat,p.lng,p.progres,p.rencana,p.nilai,p.pelaksana,p.target,p.catatan,p.foto,p.galeri,p.tahap,p.vol]);
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','no-store');
  if(req.method==='GET') return res.json(await read());

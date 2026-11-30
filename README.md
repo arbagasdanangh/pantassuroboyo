@@ -115,3 +115,19 @@ File baru: `assets/pub-plus.css`, `assets/pub-plus.js` (dimuat setelah file lama
 
 ## v3.13
 **Publik** — **Perubahan sejak kunjungan terakhir**: saat dibuka, bila ada proyek yang progresnya berubah atau proyek baru sejak terakhir Anda berkunjung, muncul pemberitahuan kecil dengan tombol *Lihat* (daftar +/− persen, ketuk untuk membuka proyek). Pembanding disimpan di perangkat (`pantas-seen`); kunjungan pertama dan `?demo=1` tidak menampilkannya. **Tambah tenggat ke kalender**: tombol di detail proyek aktif yang punya target, mengunduh berkas `.ics` (acara sehari penuh dengan pengingat 7 hari sebelumnya) yang bisa dibuka di Google/Apple/Outlook Calendar. File: `assets/pub-extra.js|css`; hapus dua baris di `index.html` untuk menonaktifkan. Cache service worker `pantas-v3-15`.
+
+## v3.14
+**Publik** — **Kalender tenggat**: tombol di Beranda membuka kalender bulanan (minggu mulai Senin) dengan lencana jumlah proyek jatuh tempo per tanggal — merah bila sudah lewat tenggat dan belum selesai, hijau bila semuanya selesai. Ketuk tanggal untuk melihat daftar proyeknya, ketuk proyek untuk membuka detail. File: `assets/pub-cal.js|css`; hapus dua baris di `index.html` untuk menonaktifkan. Cache service worker `pantas-v3-16`.
+
+## v3.15
+**Peta** — tiga tombol baru di kolom tombol peta: **Zona risiko** (pendar merah/kuning di sekitar proyek terlambat dan perlu perhatian; makin besar bila makin tertinggal dari rencana), **Tur proyek** (terbang otomatis dari proyek paling bermasalah ke yang selesai, dengan kartu progres, jeda/lanjut, sebelumnya/berikutnya, berhenti otomatis jeda saat peta digeser; ketuk nama untuk membuka detail), dan **Ukur jarak** (ketuk peta untuk menandai titik, jarak total tampil dalam m/km, ada undo dan hapus semua). Esc mengakhiri tur/pengukur. File: `assets/pub-map.js|css`; hapus dua baris di `index.html` untuk menonaktifkan. Cache service worker `pantas-v3-17`.
+
+## v3.16
+**Peta** — **Rencana kunjungan lapangan** (tombol penunjuk jalan di kolom tombol peta): pilih cakupan (terlambat / terlambat + perlu perhatian / semua yang belum selesai) dan kecamatan, lalu aplikasi memilih maksimal 10 proyek paling tertinggal dan mengurutkannya dengan metode tetangga terdekat (opsional mulai dari lokasi pengguna). Rute digambar bernomor di peta, lengkap dengan jarak garis lurus total, daftar yang bisa diketuk, tombol **Buka di Google Maps** (titik berurutan sebagai waypoint) dan **Salin daftar** untuk dibagikan ke tim. File: `assets/pub-rute.js|css`; hapus dua baris di `index.html` untuk menonaktifkan. Cache service worker `pantas-v3-18`.
+
+## v3.17 — Pemantauan tahapan rumah pompa & drainase
+Progres satu angka sulit dipantau, jadi tiap proyek kini dapat dipecah menjadi **tahapan pekerjaan berbobot**.
+- **Admin** (form Tambah/Edit Proyek): bagian *Tahapan pekerjaan* dengan **template** Rumah Pompa (persiapan, struktur bawah, struktur atas, mekanikal, elektrikal, uji coba, finishing) dan Drainase (persiapan, galian, pemasangan U-ditch/box culvert, pengecoran, penutup, finishing); nama, bobot, dan % selesai tiap tahap dapat diubah. Opsi **Hitung progres otomatis** mengisi kolom Progres dari tahapan (rata-rata tertimbang bobot). Untuk Drainase ada **panjang saluran total/terpasang (m)**.
+- **Publik**: detail proyek menampilkan daftar tahapan dengan bar progres dan penanda *sedang dikerjakan*, bar panjang terpasang, dan peringatan bila progres yang dilaporkan menyimpang ≥5% dari hitungan tahapan. Beranda menampilkan **posisi tahapan** (berapa rumah pompa/drainase berada di tiap tahap).
+- **Server**: `api/proyek.js` kini menyimpan field `tahap` (maks. 12 tahap) dan `vol`; perubahannya ikut tercatat di log. Data contoh diperbarui. Catatan: impor/ekspor Excel hanya membawa kolom lama; gunakan JSON untuk membawa tahapan.
+File publik: `assets/pub-tahap.js|css`. Cache service worker `pantas-v3-19`.

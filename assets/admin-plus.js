@@ -63,3 +63,36 @@ b.onclick=()=>{const L=pick();if(!L.length)return;
  L.forEach(p=>{if(a=='1')p.target=v;else if(a=='2')p.pelaksana=v;else if(a=='3')p.catatan=(p.catatan?p.catatan+' | ':'')+v;else{p.progres=100;p.riwayat=(p.riwayat||[]).concat({t:today(),p:100})}});
  setDirty(true);render();toast(`${L.length} proyek diubah. Klik Simpan ke Server untuk menerapkan.`)};
 })();
+
+/* v3.17 — Tahapan pekerjaan (rumah pompa & drainase) + panjang terpasang */
+(()=>{
+const $=s=>document.querySelector(s),f=$('#mf'),md=$('#md');if(!f||!md)return;
+const ta=f.querySelector('textarea[name=catatan]');if(!ta)return;
+const TPL={'Rumah Pompa':[['Persiapan & mobilisasi',5],['Struktur bawah (pondasi & sumur)',25],['Struktur atas & bangunan',20],['Mekanikal (pompa & pipa)',25],['Elektrikal & panel',12],['Uji coba & commissioning',8],['Finishing & serah terima',5]],
+'Drainase':[['Persiapan & pembongkaran',5],['Galian & dasar saluran',20],['Pemasangan U-ditch/box culvert',40],['Pengecoran & sambungan',15],['Penutup & plat saluran',10],['Finishing & pemulihan jalan',10]]};
+let TH=[];
+const box=document.createElement('div');box.className='col-12 thbox';
+box.innerHTML=`<div class="thh"><label class="form-label mb-0">Tahapan pekerjaan <small class="text-muted">(opsional)</small></label><div class="d-flex gap-1"><button type="button" class="btn btn-sm btn-outline-primary" id="thtpl">Isi template</button><button type="button" class="btn btn-sm btn-outline-secondary" id="thadd">+ Tahap</button></div></div><div id="thl"></div><div class="thf"><label class="form-check mb-0"><input type="checkbox" class="form-check-input" id="thauto"> Hitung progres otomatis dari tahapan</label><b id="thsum"></b></div><div id="thvol" class="row g-2 mt-1 d-none"><div class="col-6"><label class="form-label mb-0">Panjang saluran total (m)</label><input type="number" min="0" step="any" id="vt" class="form-control form-control-sm"></div><div class="col-6"><label class="form-label mb-0">Sudah terpasang (m)</label><input type="number" min="0" step="any" id="vs" class="form-control form-control-sm"></div></div><input type="hidden" name="tahap"><input type="hidden" name="vol">`;
+ta.closest('.col-12').before(box);
+const hit=()=>{const b=TH.reduce((a,t)=>a+t.b,0);return b?Math.round(TH.reduce((a,t)=>a+t.b*t.s,0)/b):0};
+const clamp=v=>Math.max(0,Math.min(100,+v||0));
+function sum(){$('#thsum').textContent=TH.length?'Terhitung: '+hit()+'%':'';if($('#thauto').checked&&TH.length)f.elements.progres.value=hit()}
+function draw(){const L=$('#thl');
+ L.innerHTML=TH.length?'<div class="thr hd"><span>Nama tahap</span><span>Bobot %</span><span>Selesai %</span><span></span></div>'+TH.map((t,i)=>`<div class="thr" data-i="${i}"><input class="form-control form-control-sm tk" maxlength="40" value="${esc(t.k)}" aria-label="Nama tahap"><input type="number" min="0" max="100" class="form-control form-control-sm tb" value="${t.b}" aria-label="Bobot"><input type="number" min="0" max="100" class="form-control form-control-sm ts" value="${t.s}" aria-label="Selesai"><button type="button" class="btn btn-sm btn-outline-danger td" aria-label="Hapus tahap">✕</button></div>`).join(''):'<small class="text-muted">Belum ada tahapan. Klik “Isi template” untuk memulai.</small>';
+ sum()}
+$('#thl').addEventListener('input',e=>{const r=e.target.closest('.thr');if(!r||r.classList.contains('hd'))return;const t=TH[+r.dataset.i];if(!t)return;
+ if(e.target.classList.contains('tk'))t.k=e.target.value;else if(e.target.classList.contains('tb'))t.b=clamp(e.target.value);else if(e.target.classList.contains('ts'))t.s=clamp(e.target.value);sum()});
+$('#thl').addEventListener('click',e=>{const b=e.target.closest('.td');if(!b)return;TH.splice(+b.parentNode.dataset.i,1);draw()});
+$('#thadd').onclick=()=>{if(TH.length>=12)return;TH.push({k:'Tahap baru',b:0,s:0});draw()};
+$('#thtpl').onclick=()=>{const j=f.elements.jenis.value;if(TH.length&&!confirm('Ganti tahapan yang ada dengan template '+j+'?'))return;TH=TPL[j].map(([k,b])=>({k,b,s:0}));$('#thauto').checked=true;draw()};
+$('#thauto').onchange=sum;
+const vis=()=>$('#thvol').classList.toggle('d-none',f.elements.jenis.value!=='Drainase');
+f.elements.jenis.addEventListener('change',vis);
+md.addEventListener('show.bs.modal',()=>{const p=(typeof editId!=='undefined'&&editId!=null)?D.find(x=>x.id==editId):null;
+ TH=((p&&Array.isArray(p.tahap))?p.tahap:[]).map(t=>({...t}));$('#vt').value=(p&&p.vol&&p.vol.t)||'';$('#vs').value=(p&&p.vol&&p.vol.s)||'';$('#thauto').checked=false;vis();draw()});
+const nm=()=>D.forEach(p=>{if(typeof p.tahap==='string'){try{p.tahap=JSON.parse(p.tahap||'[]')}catch(e){p.tahap=[]}}if(typeof p.vol==='string'){try{p.vol=p.vol?JSON.parse(p.vol):null}catch(e){p.vol=null}}});
+f.addEventListener('submit',()=>{
+ f.elements.tahap.value=JSON.stringify(TH.filter(t=>String(t.k).trim()).map(t=>({k:String(t.k).trim().slice(0,40),b:clamp(t.b),s:clamp(t.s)})));
+ const vt=+$('#vt').value||0;f.elements.vol.value=(f.elements.jenis.value==='Drainase'&&vt>0)?JSON.stringify({t:vt,s:Math.min(vt,Math.max(0,+$('#vs').value||0)),u:'m'}):'';
+ setTimeout(nm,0)},true);
+})();
