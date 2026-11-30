@@ -137,3 +137,6 @@ Proyek yang masih berjalan tetapi **progresnya tidak berubah** dalam waktu lama 
 - **Publik**: kartu *Proyek mandek* di Beranda (pilih batas ≥14 / ≥30 / ≥60 hari; ketuk proyek untuk membuka) dan peringatan di detail proyek bila progres tidak bergerak ≥14 hari. File: `assets/pub-mandek.js|css`.
 - **Admin**: banner kuning di atas tabel berisi proyek mandek ≥30 hari (sesuai wilayah admin) dengan tombol **Perbarui** yang langsung membuka form edit.
 Tidak ada perubahan server/data. Cache service worker `pantas-v3-20`.
+
+## v3.19 — Laporan mingguan siap WhatsApp
+Tombol **Laporan mingguan (WhatsApp)** di Beranda membuat teks laporan otomatis dari data proyek: ringkasan (jumlah, rata-rata, status), kemajuan 7 hari terakhir (dari `riwayat`), proyek terlambat, proyek mandek ≥30 hari, dan proyek jatuh tempo 14 hari ke depan. Dapat disaring per **jenis** (Rumah Pompa/Drainase) dan **kecamatan**, diedit sebelum dikirim, lalu **Salin** atau **Kirim WhatsApp** (menu bagikan di ponsel, `wa.me` di desktop). Daftar dibatasi agar muat di satu pesan. File: `assets/pub-lapor.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-21`.
