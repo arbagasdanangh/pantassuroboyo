@@ -1,7 +1,7 @@
 const fs = require('fs'), path = require('path');
 const { getSession, appendLog } = require('../_users');
 const localFile = path.join(process.cwd(), 'data', 'proyek.json');
-const { writeJson, readJson, delBin } = require('../_store');
+const { writeJson, readJson, delBlob } = require('../_store');
 const put=(name,body)=>writeJson(name,JSON.parse(body));
 const onVercel = !!process.env.VERCEL;
 async function readLocal(){ const r=await readJson('proyek.json',null); if(Array.isArray(r)) return r; try{ const d=JSON.parse(fs.readFileSync(localFile,'utf8')); return Array.isArray(d)?d:[]; }catch(e){ return []; } }
@@ -24,10 +24,12 @@ const clean=(a,i)=>({
  kecamatan:String(a.kecamatan||'').slice(0,60),lat:num(a.lat),lng:num(a.lng),
  progres:Math.max(0,Math.min(100,num(a.progres))),rencana:Math.max(0,Math.min(100,num(a.rencana))),
  nilai:Math.max(0,num(a.nilai)),pelaksana:String(a.pelaksana||'-').slice(0,80),target:String(a.target||'').slice(0,10),catatan:String(a.catatan||'').slice(0,300),upd:/^\d{4}-\d{2}-\d{2}T/.test(String(a.upd||''))?String(a.upd).slice(0,24):'',foto:/^https:\/\//.test(String(a.foto||''))?String(a.foto).slice(0,500):'',
- galeri:(Array.isArray(a.galeri)?a.galeri:[]).slice(0,8).map(g=>({f:String(g&&g.f||''),k:String(g&&g.k||'').slice(0,80),t:/^\d{4}-\d{2}-\d{2}T/.test(String(g&&g.t||''))?String(g.t).slice(0,24):''})).filter(g=>/^[a-f0-9]{24}$/.test(g.f)),
+ fotos:(Array.isArray(a.fotos)?a.fotos:[]).slice(0,8).map(f=>({id:String(f&&f.id||''),ket:String(f&&f.ket||'').slice(0,120),t:/^\d{4}-\d{2}-\d{2}$/.test(String(f&&f.t||''))?String(f.t):''})).filter(f=>/^[a-z0-9]{10,24}$/.test(f.id)),
  riwayat:(Array.isArray(a.riwayat)?a.riwayat:[]).slice(-60).map(r=>({t:String(r&&r.t||'').slice(0,10),p:Math.max(0,Math.min(100,num(r&&r.p)))})).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.t))
 });
-const sig=p=>JSON.stringify([p.nama,p.jenis,p.kecamatan,p.lat,p.lng,p.progres,p.rencana,p.nilai,p.pelaksana,p.target,p.catatan,p.foto,p.galeri]);
+const sigF=p=>JSON.stringify([p.nama,p.jenis,p.kecamatan,p.lat,p.lng,p.progres,p.rencana,p.nilai,p.pelaksana,p.target,p.catatan,p.foto]);
+const fsig=p=>(p.fotos||[]).map(f=>f.id+'|'+f.ket).join(',');
+const sig=p=>sigF(p)+'#'+fsig(p);
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','no-store');
  if(req.method==='GET') return res.json(await read());
@@ -48,19 +50,18 @@ module.exports=async(req,res)=>{
    mine.forEach(p=>{if(used.has(p.id))p.id=++mx;used.add(p.id)});
    data=[...keep,...mine].sort((a,b)=>a.id-b.id);
   }
-  if(!data.length&&cur.length&&new URL(req.url,'http://x').searchParams.get('hapusSemua')!=='1')return res.status(400).json({error:'Menghapus seluruh data memerlukan konfirmasi. Muat ulang halaman admin lalu gunakan tombol Hapus Semua Data.'});
   /* jejak perubahan + penanda "diperbarui" yang dihitung server */
   const now=new Date().toISOString(),detail=[];let tambah=0,ubah=0,hapus=0;
   data.forEach(p=>{const c=curMap.get(p.id);
    if(!c){tambah++;p.upd=now;detail.push('Tambah: '+p.nama)}
-   else if(sig(c)!==sig(p)){ubah++;p.upd=now;detail.push(c.progres!==p.progres?`Ubah progres ${p.nama}: ${c.progres}% → ${p.progres}%`:JSON.stringify(c.galeri)!==JSON.stringify(p.galeri)?`Ubah foto lokasi (${c.galeri.length} → ${p.galeri.length}): ${p.nama}`:'Ubah data: '+p.nama)}
+   else if(sig(c)!==sig(p)){ubah++;p.upd=now;detail.push(c.progres!==p.progres?`Ubah progres ${p.nama}: ${c.progres}% → ${p.progres}%`:(sigF(c)===sigF(p)?`Ubah foto (${(p.fotos||[]).length}): `+p.nama:'Ubah data: '+p.nama))}
    else p.upd=c.upd||''});
   const ids=new Set(data.map(p=>p.id));cur.forEach(c=>{if(!ids.has(c.id)){hapus++;detail.push('Hapus: '+c.nama)}});
    await put('proyek.json',JSON.stringify(data),{access:'private',addRandomSuffix:false,allowOverwrite:true,contentType:'application/json',cacheControlMaxAge:0});
-   {/* hapus berkas foto yang tidak lagi dipakai proyek mana pun */
-    const used=new Set(data.flatMap(p=>p.galeri.map(g=>g.f)));
-    await Promise.all(cur.flatMap(p=>p.galeri.map(g=>g.f)).filter(f=>!used.has(f)).map(f=>delBin('foto/'+f))).catch(()=>{});}
    if(tambah+ubah+hapus)await appendLog({u:ses.u,r:ses.r,aksi:'proyek',ringkas:[tambah&&`${tambah} ditambah`,ubah&&`${ubah} diubah`,hapus&&`${hapus} dihapus`].filter(Boolean).join(', '),detail:detail.slice(0,40),lebih:Math.max(0,detail.length-40)});
+   /* hapus berkas foto yang tidak lagi dipakai proyek mana pun */
+   const pakai=new Set(data.flatMap(p=>(p.fotos||[]).map(f=>f.id)));
+   for(const id of cur.flatMap(p=>(p.fotos||[]).map(f=>f.id)))if(!pakai.has(id)){await delBlob(`foto/${id}.jpg`);await delBlob(`foto/${id}_t.jpg`)}
    return res.json({ok:true,count:data.length,dropped,tambah,ubah,hapus});
   }catch(e){
    console.error('Blob write failed:',e);

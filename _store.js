@@ -31,18 +31,19 @@ exports.writeJson = async (name, data) => {
   fs.writeFileSync(path.join(dir, name), body);
 };
 
-/* ---- berkas biner (foto lokasi) ---- */
-exports.writeBin = async (name, buf, contentType) => {
+/* ---- berkas biner (foto) ---- */
+const safeName = n => /^foto\/[a-z0-9_]{10,30}\.jpg$/.test(n);
+exports.putBlob = async (name, buf, type) => {
+  if (!safeName(name)) throw new Error('nama berkas tidak valid');
   if (useBlob()) {
     const { put } = require('@vercel/blob');
-    await put(name, buf, { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType, cacheControlMaxAge: 31536000 });
+    await put(name, buf, { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: type, cacheControlMaxAge: 31536000 });
     return;
   }
-  const p = path.join(dir, name);
-  fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.writeFileSync(p, buf);
+  const f = path.join(dir, name); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, buf);
 };
-exports.readBin = async name => {
+exports.getBlob = async name => {
+  if (!safeName(name)) return null;
   try {
     if (useBlob()) {
       const { get } = require('@vercel/blob');
@@ -51,14 +52,12 @@ exports.readBin = async name => {
       return Buffer.from(await new Response(r.stream).arrayBuffer());
     }
     return fs.readFileSync(path.join(dir, name));
-  } catch (e) {
-    if ((e && e.code === 'ENOENT') || notFound(e)) return null;
-    throw e;
-  }
+  } catch (e) { return null; }
 };
-exports.delBin = async name => {
+exports.delBlob = async name => {
+  if (!safeName(name)) return;
   try {
     if (useBlob()) { const { del } = require('@vercel/blob'); await del(name); return; }
-    fs.unlinkSync(path.join(dir, name));
-  } catch (e) { if (!((e && e.code === 'ENOENT') || notFound(e))) console.error('hapus berkas gagal', name, e && e.message); }
+    fs.rmSync(path.join(dir, name), { force: true });
+  } catch (e) { console.error('hapus berkas gagal:', name, e.message); }
 };

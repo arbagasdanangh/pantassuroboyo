@@ -1,19 +1,8 @@
 {
- "cleanUrls": true,
- "functions": {
-  "api/*.js": {
-   "includeFiles": "data/**"
-  }
- },
- "headers": [
-  {
-   "source": "/sw.js",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "no-cache"
+  "cleanUrls": true,
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "data/**"
     }
-   ]
   }
- ]
 }
