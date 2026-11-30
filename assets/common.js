@@ -59,6 +59,3 @@ const tren=D=>{const ds=[...new Set(D.flatMap(p=>(p.riwayat||[]).map(r=>r.t)))].
  <polygon class="sp-area" points="${X(ds[0])},${B} ${pts.join(' ')} ${X(ds[ds.length-1])},${B}"/><polyline class="sp-line" points="${pts.join(' ')}"/>
  ${ds.map((d,i)=>`<circle class="sp-dot" cx="${X(d).toFixed(1)}" cy="${Y(v[i]).toFixed(1)}" r="3"><title>${tgl(d)}: ${v[i]}%</title></circle>`).join('')}
  <text class="sp-t" x="${L}" y="${H-4}">${tgl(ds[0])}</text><text class="sp-t" x="${R}" y="${H-4}" text-anchor="end">${tgl(ds[ds.length-1])}</text></svg>`};
-
-/* foto lokasi: unggahan admin (dilayani /api/foto) + tautan lama (p.foto) bila belum ada unggahan */
-const galeri=p=>{const a=(p.fotos||[]).map(f=>({src:'/api/foto?id='+f.id,thumb:'/api/foto?id='+f.id+'&v=t',ket:f.ket||'',t:f.t||''}));if(!a.length&&p.foto)a.push({src:p.foto,thumb:p.foto,ket:'',t:''});return a};

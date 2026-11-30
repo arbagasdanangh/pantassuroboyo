@@ -83,9 +83,11 @@ th[data-s]:hover{color:var(--blue)}
 }
 @media(pointer:coarse){.btn:not(.btn-sm){min-height:44px}.side .nav-link{min-height:44px;display:flex;align-items:center}}
 
-/* ===== pengelola foto di form ===== */
-.fgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.ft{position:relative;border:1px solid var(--bs-border-color);border-radius:12px;padding:8px;background:var(--bs-body-bg)}
-.ft img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:var(--bs-secondary-bg)}
-.ft .acts{display:flex;gap:6px;margin-top:8px}.ft-cv{position:absolute;top:14px;left:14px;z-index:1}
-@media(max-width:480px){.fgal{grid-template-columns:repeat(2,1fr)}}
+/* v3.7 */
+.vbars{display:flex;align-items:stretch;gap:4px;height:110px}
+.vb{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.vb i{display:block;width:100%;background:#2563eb;border-radius:4px 4px 0 0;min-height:2px}
+.vb span{font-size:.62rem;color:var(--bs-secondary-color)}.vb small{font-size:.6rem;color:var(--bs-secondary-color)}
+.gf{display:grid;gap:8px;margin-bottom:8px}
+.gi{display:grid;grid-template-columns:64px 1fr auto;gap:8px;align-items:center}
+.gi img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:#e8f0ff}
