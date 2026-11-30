@@ -1,0 +1,7 @@
+/* v3.18 — deteksi proyek mandek */
+.mdk{grid-column:1/-1;margin:8px 0;padding:12px 14px;border:1px solid #f59e0b;background:#f59e0b12;border-radius:14px}
+.mdk .h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.mdk .h b{flex:1}.mdk select{border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);color:inherit;border-radius:8px;padding:3px 6px;font-size:.78rem}
+.mdk .r{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line,#e1e8f6);background:none;color:inherit;text-align:left;padding:7px 2px;cursor:pointer;font-size:.84rem}
+.mdk .r:last-child{border:0}.mdk small{display:block;opacity:.7}.mdk .d{font-weight:800;color:#b45309;white-space:nowrap}
+.mdk.ok{border-color:var(--ok,#16a34a);background:#16a34a12}
+.mdk-d{margin:10px 0;padding:9px 12px;border-radius:12px;border:1px solid #f59e0b;background:#f59e0b14;font-size:.84rem}

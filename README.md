@@ -131,3 +131,9 @@ Progres satu angka sulit dipantau, jadi tiap proyek kini dapat dipecah menjadi *
 - **Publik**: detail proyek menampilkan daftar tahapan dengan bar progres dan penanda *sedang dikerjakan*, bar panjang terpasang, dan peringatan bila progres yang dilaporkan menyimpang ≥5% dari hitungan tahapan. Beranda menampilkan **posisi tahapan** (berapa rumah pompa/drainase berada di tiap tahap).
 - **Server**: `api/proyek.js` kini menyimpan field `tahap` (maks. 12 tahap) dan `vol`; perubahannya ikut tercatat di log. Data contoh diperbarui. Catatan: impor/ekspor Excel hanya membawa kolom lama; gunakan JSON untuk membawa tahapan.
 File publik: `assets/pub-tahap.js|css`. Cache service worker `pantas-v3-19`.
+
+## v3.18 — Deteksi proyek mandek
+Proyek yang masih berjalan tetapi **progresnya tidak berubah** dalam waktu lama kini terdeteksi otomatis (dihitung dari tanggal terakhir progres benar-benar naik di `riwayat`, atau tanggal `upd` bila riwayat kosong).
+- **Publik**: kartu *Proyek mandek* di Beranda (pilih batas ≥14 / ≥30 / ≥60 hari; ketuk proyek untuk membuka) dan peringatan di detail proyek bila progres tidak bergerak ≥14 hari. File: `assets/pub-mandek.js|css`.
+- **Admin**: banner kuning di atas tabel berisi proyek mandek ≥30 hari (sesuai wilayah admin) dengan tombol **Perbarui** yang langsung membuka form edit.
+Tidak ada perubahan server/data. Cache service worker `pantas-v3-20`.

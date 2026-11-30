@@ -96,3 +96,20 @@ f.addEventListener('submit',()=>{
  const vt=+$('#vt').value||0;f.elements.vol.value=(f.elements.jenis.value==='Drainase'&&vt>0)?JSON.stringify({t:vt,s:Math.min(vt,Math.max(0,+$('#vs').value||0)),u:'m'}):'';
  setTimeout(nm,0)},true);
 })();
+
+/* v3.18 — peringatan proyek mandek (progres tidak bergerak ≥30 hari) */
+(()=>{
+const tb=document.querySelector('table');const anchor=tb&&tb.closest('.card,.table-responsive,.tbl');if(!anchor)return;
+const el=document.createElement('div');el.id='amdk';anchor.before(el);
+const iso=d=>d.toLocaleDateString('sv'),U=s=>Date.parse(s+'T00:00:00Z');
+const gerak=p=>{const R=(p.riwayat||[]).filter(r=>r&&r.t).slice().sort((a,b)=>a.t<b.t?-1:1);if(R.length){let l=R[0].t;for(let i=1;i<R.length;i++)if(R[i].p!==R[i-1].p)l=R[i].t;return l}return p.upd?String(p.upd).slice(0,10):null};
+let last='';
+function draw(){if(typeof D==='undefined'||!D||!D.length)return;
+ const sg=D.map(p=>p.id+':'+p.progres).join(',');if(sg===last)return;last=sg;
+ const T=U(iso(new Date()));
+ const L=D.filter(p=>p.progres<100&&(typeof inScope!=='function'||inScope(p))).map(p=>{const g=gerak(p);return{p,h:g?Math.floor((T-U(g))/864e5):null}}).filter(x=>x.h!=null&&x.h>=30).sort((a,b)=>b.h-a.h);
+ if(!L.length){el.innerHTML='';return}
+ el.innerHTML=`<div class="alert alert-warning py-2 mb-3"><b><i class="bi bi-hourglass-split"></i> ${L.length} proyek mandek</b> <small class="text-muted">— progres tidak berubah ≥30 hari. Perbarui bila sudah ada kemajuan di lapangan.</small>${L.slice(0,5).map(x=>`<div class="d-flex justify-content-between align-items-center gap-2 mt-1"><span class="text-truncate">${esc(x.p.nama)} <small class="text-muted">· ${x.p.progres}% · ${x.h} hari</small></span><button type="button" class="btn btn-sm btn-outline-dark" data-id="${x.p.id}">Perbarui</button></div>`).join('')}${L.length>5?`<small class="text-muted d-block mt-1">…dan ${L.length-5} lainnya.</small>`:''}</div>`;
+ el.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{const p=D.find(x=>x.id==b.dataset.id);if(p&&typeof openForm==='function')openForm(p)})}
+setInterval(()=>{try{draw()}catch(e){}},1500);
+})();
