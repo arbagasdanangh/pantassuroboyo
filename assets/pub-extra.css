@@ -1,0 +1,6 @@
+/* v3.13 — ringkasan perubahan & tenggat ke kalender */
+.chg-t{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav,0px) + var(--sab,0px) + 74px);z-index:940;display:flex;gap:10px;align-items:center;max-width:min(460px,calc(100vw - 24px));padding:10px 14px;border-radius:14px;background:var(--navy,#0a2463);color:#fff;box-shadow:0 10px 30px #0005;font-size:.86rem}
+.chg-t button{border:0;border-radius:99px;padding:5px 12px;cursor:pointer;font-weight:700}.chg-t .go{background:var(--gold,#f5b700);color:#0a2463}.chg-t .x{background:none;color:#fff;padding:5px}
+.chg-l .r{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line,#e1e8f6);background:none;color:inherit;text-align:left;padding:9px 4px;cursor:pointer}
+.chg-l small{display:block;opacity:.7}.chg-l .up{color:var(--ok,#16a34a);font-weight:700}.chg-l .dn{color:var(--bad,#dc2626);font-weight:700}
+@media(min-width:900px){.chg-t{bottom:20px}}

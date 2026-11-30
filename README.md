@@ -109,3 +109,9 @@ File baru: `assets/pub-plus.css`, `assets/pub-plus.js` (dimuat setelah file lama
 
 ## v3.11
 **Publik** — **Kode QR proyek** di detail (tautan langsung `/#pN`, bisa dicetak untuk papan proyek; pustaka QR dimuat dari CDN saat dibuka, dengan cadangan jsDelivr). **Admin** — **Aksi massal** untuk proyek yang dicentang di Daftar Proyek: ubah target, ubah pelaksana, tambah catatan, atau tandai selesai (riwayat tercatat otomatis; berlaku setelah *Simpan ke Server*, tetap dibatasi wilayah admin).
+
+## v3.12
+**Publik** — **Tanya Pantas**, asisten tanya-jawab (tombol kuning di kiri bawah). Berjalan sepenuhnya di peramban dari data proyek, tanpa server, API key, atau biaya. Memahami pertanyaan seperti "proyek terlambat di Gubeng", "tenggat terdekat", "paling tertinggal rumah pompa", "total nilai kontrak drainase", "ringkasan", "pelaksana", "proyek terdekat dari saya" (izin lokasi), serta nama proyek/pelaksana. Setiap hasil dapat diketuk untuk membuka detail. File: `assets/pub-bot.js|css`; hapus dua baris di `index.html` untuk menonaktifkan. Catatan: ini asisten berbasis aturan kata kunci, bukan model AI, sehingga hanya menjawab pertanyaan seputar data proyek.
+
+## v3.13
+**Publik** — **Perubahan sejak kunjungan terakhir**: saat dibuka, bila ada proyek yang progresnya berubah atau proyek baru sejak terakhir Anda berkunjung, muncul pemberitahuan kecil dengan tombol *Lihat* (daftar +/− persen, ketuk untuk membuka proyek). Pembanding disimpan di perangkat (`pantas-seen`); kunjungan pertama dan `?demo=1` tidak menampilkannya. **Tambah tenggat ke kalender**: tombol di detail proyek aktif yang punya target, mengunduh berkas `.ics` (acara sehari penuh dengan pengingat 7 hari sebelumnya) yang bisa dibuka di Google/Apple/Outlook Calendar. File: `assets/pub-extra.js|css`; hapus dua baris di `index.html` untuk menonaktifkan. Cache service worker `pantas-v3-15`.

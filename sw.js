@@ -1,4 +1,4 @@
-const V='pantas-v3-13',SHELL=['/','/assets/pub.css','/assets/pub-plus.css','/assets/pub-plus.js','/assets/pub-more.js','/assets/pub-more.css','/assets/admin-plus.css','/assets/admin-plus.js','/assets/app.css','/assets/common.js','/assets/tour.js','/icon.svg','/icons/icon-192.png'];
+const V='pantas-v3-15',SHELL=['/','/assets/pub.css','/assets/pub-plus.css','/assets/pub-plus.js','/assets/pub-more.js','/assets/pub-bot.js','/assets/pub-extra.js','/assets/pub-extra.css','/assets/pub-bot.css','/assets/pub-more.css','/assets/admin-plus.css','/assets/admin-plus.js','/assets/app.css','/assets/common.js','/assets/tour.js','/icon.svg','/icons/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
