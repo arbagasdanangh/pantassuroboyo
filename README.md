@@ -95,3 +95,11 @@ Basemap jalanan diganti dari CARTO ke OpenStreetMap standar karena endpoint CART
 **Tampilan** — header kaca (blur), hero bergradasi, kartu lebih lembut dengan bayangan saat disorot, navigasi bawah kaca, animasi muncul saat gulir (menghormati preferensi kurangi gerak).
 **Fitur** — Ringkasan cerdas di Beranda, **Tenggat Terdekat**, **Pantauan Saya** (proyek berbintang), **Perkiraan selesai** di detail proyek (dari kecepatan riwayat progres, dibandingkan dengan target), **pencarian cepat Ctrl/⌘+K**, tombol kembali ke atas.
 File baru: `assets/pub-plus.css`, `assets/pub-plus.js` (dimuat setelah file lama; hapus dua baris di `index.html` untuk menonaktifkan).
+
+## v3.7
+**Publik** — widget **Kecamatan Saya** (pilihan tersimpan di perangkat), tombol **Laporkan kendala / beri masukan** di detail proyek (WhatsApp; isi nomor tujuan dengan `window.PANTAS_WA='62812xxxx'` sebelum `pub-plus.js`, kosong = pengguna memilih kontak), tombol **ukuran teks** (ketuk) dan **kontras tinggi** (tekan lama) di header.
+**Admin** — **Pemeriksa Kualitas Data** di Dashboard (koordinat, foto, target, data usang >30 hari, progres turun dari riwayat, catatan, nilai kontrak) dengan skor kelengkapan dan tombol langsung ke formulir; **Ctrl/⌘+S** simpan ke server; **Ctrl/⌘+K** palet cari proyek & menu. File: `assets/admin-plus.js|css`.
+
+## v3.8
+**Publik** — penanda **perubahan baru** pada Pantauan Saya (+N% sejak Anda terakhir membuka proyek), **Paling Cepat dari Rencana**, **Bagikan ringkasan kecamatan** ke WhatsApp, **catatan pribadi** per proyek (tersimpan di perangkat), **pencarian suara** (mikrofon di kotak cari, bila peramban mendukung), dan **Arti Istilah** (ikon buku di header).
+**Admin** — **draf otomatis** (perubahan belum disimpan dipulihkan bila tab tertutup/macet) dan **ringkasan sebelum simpan** (berapa proyek diubah/ditambah/dihapus).

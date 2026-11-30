@@ -42,3 +42,18 @@ dialog.kp::backdrop{background:#0a1020aa;backdrop-filter:blur(3px)}
 .kp input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:1rem;background:transparent;outline:0}
 .kp-l{max-height:50vh;overflow:auto;padding:6px}.kp-l .pr{padding:10px 12px}
 .kp-h{padding:8px 16px;font-size:.74rem;color:var(--mut)}
+
+.ksel{margin-left:auto;max-width:190px;border:1px solid var(--line);border-radius:999px;background:var(--chip);padding:4px 10px;font-size:.82rem;font-weight:600}
+.ksum{padding:2px 4px 8px;font-size:.88rem}
+.lapor{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:12px;padding:11px;border-radius:14px;border:1px dashed var(--blue);color:var(--blue);font-weight:700;text-decoration:none}
+.lapor:hover{background:var(--sky)}
+html[data-fs="1"] body{font-size:17px}html[data-fs="2"] body{font-size:19.5px}
+html[data-hc]{--ink:#000;--mut:#222;--line:#000;--card:#fff;--bg:#fff;--blue:#0b2cc4}
+html[data-hc][data-bs-theme=dark]{--ink:#fff;--mut:#eee;--line:#fff;--card:#000;--bg:#000;--chip:#000;--sky:#001a66;--blue:#7fb0ff}
+html[data-hc] .card,html[data-hc] .pw,html[data-hc] .stat,html[data-hc] .pitem{border:2px solid var(--ink)}
+
+.mic{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--blue);cursor:pointer}
+.mic.rec{background:var(--bad);color:#fff;animation:pl 1s infinite}@keyframes pl{50%{opacity:.5}}
+.pnote{margin-top:12px}.pnote label{font-weight:700;font-size:.84rem;display:block;margin-bottom:4px}.pnote small{font-weight:500;color:var(--mut)}
+.pnote textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);resize:vertical}
+.gls dt{font-weight:800;margin-top:10px}.gls dd{margin:2px 0 0;color:var(--mut);font-size:.9rem}
