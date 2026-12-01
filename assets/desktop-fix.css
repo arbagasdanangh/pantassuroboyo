@@ -1,0 +1,44 @@
+/* v3.29 — Desktop (≥900px): tampilkan semua widget & fitur Beranda yang sebelumnya hanya ada di ponsel.
+   Widget (#plus) kini muncul di bawah peta/statistik sebagai "Fitur & Alat Bantu". Dimuat paling akhir. */
+@media(min-width:900px){
+ main{display:flex;flex-direction:column}
+ main>*{min-width:0}
+ main>.stats{order:1}main>.homex{order:2}main>.toolbar{order:3}main>.board{order:4}main>#plus{order:5}main>.statview{order:6}
+
+ body[data-view=map] #plus,body[data-view=list] #plus,body[data-view=stat] #plus{display:grid}
+ body.kiosk #plus{display:none!important}
+
+ #plus{grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin:26px 0 10px;scroll-margin-top:84px}
+ #plus::before{content:"Fitur & Alat Bantu";grid-column:1/-1;order:0;font-size:1.15rem;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-bottom:-4px}
+ #plus>*{grid-column:span 12;margin:0}
+
+ /* urutan: ringkasan → prakiraan → alat utama → ringkasan data */
+ #plus>.insight{order:1}
+ #plus>.dini{order:2}
+ #plus>.bdbtn{order:3;grid-column:span 3}
+ #plus>.pdbtn{order:3;grid-column:span 3}
+ #plus>.arbtn{order:3;grid-column:span 3}
+ #plus>.demobtn{order:3;grid-column:span 3}
+ #plus>.calbtn{order:4;grid-column:span 4}
+ #plus>.lprbtn{order:4;grid-column:span 4}
+ #plus>.tvbtn{order:4;grid-column:span 4}
+ #plus>.waktubtn{order:5;grid-column:span 6}
+ #plus>.sgbtn{order:5;grid-column:span 6}
+ #plus>.kcs{order:6}
+ #plus>.wgt{order:7;grid-column:span 7}
+ #plus>.thw{order:7;grid-column:span 5}
+ #plus>.mdk{order:8;grid-column:span 6}
+ #plus>.hsw{order:8;grid-column:span 6}
+ #plus>.pgrid{order:9}
+
+ #plus>.bdbtn,#plus>.pdbtn,#plus>.arbtn,#plus>.demobtn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:84px;transition:transform .15s,box-shadow .15s}
+ #plus>.bdbtn:hover,#plus>.pdbtn:hover,#plus>.arbtn:hover,#plus>.demobtn:hover{transform:translateY(-2px)}
+ #plus>.btn{min-height:46px}
+ #plus .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* layar sedang (900–1180px): tombol gradien 2 kolom, kartu data 1 kolom */
+@media(min-width:900px) and (max-width:1180px){
+ #plus>.bdbtn,#plus>.pdbtn,#plus>.arbtn,#plus>.demobtn{grid-column:span 6}
+ #plus>.calbtn,#plus>.lprbtn,#plus>.tvbtn{grid-column:span 12}
+ #plus>.wgt,#plus>.thw,#plus>.mdk,#plus>.hsw{grid-column:span 12}
+}

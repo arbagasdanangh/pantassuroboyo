@@ -10,7 +10,7 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" rel="stylesheet">
-<link href="assets/pub.css" rel="stylesheet"><link href="assets/pub-plus.css" rel="stylesheet"><link href="assets/pub-more.css" rel="stylesheet"><link href="assets/pub-bot.css" rel="stylesheet"><link href="assets/pub-extra.css" rel="stylesheet"><link href="assets/pub-cal.css" rel="stylesheet"><link href="assets/pub-map.css" rel="stylesheet"><link href="assets/pub-rute.css" rel="stylesheet"><link href="assets/pub-tahap.css" rel="stylesheet"><link href="assets/pub-mandek.css" rel="stylesheet"><link href="assets/pub-lapor.css" rel="stylesheet"><link href="assets/pub-sehat.css" rel="stylesheet"><link href="assets/pub-siaga.css" rel="stylesheet"><link href="assets/pub-waktu.css" rel="stylesheet"><link href="assets/pub-badai.css" rel="stylesheet"><link href="assets/pub-demo.css" rel="stylesheet"><link href="assets/pub-suara.css" rel="stylesheet"><link href="assets/pub-ar.css" rel="stylesheet"><link href="assets/pub-kec.css" rel="stylesheet"><link href="assets/pub-dini.css" rel="stylesheet"><link href="assets/pub-pindai.css" rel="stylesheet"><link href="assets/mobile-fix.css" rel="stylesheet">
+<link href="assets/pub.css" rel="stylesheet"><link href="assets/pub-plus.css" rel="stylesheet"><link href="assets/pub-more.css" rel="stylesheet"><link href="assets/pub-bot.css" rel="stylesheet"><link href="assets/pub-extra.css" rel="stylesheet"><link href="assets/pub-cal.css" rel="stylesheet"><link href="assets/pub-map.css" rel="stylesheet"><link href="assets/pub-rute.css" rel="stylesheet"><link href="assets/pub-tahap.css" rel="stylesheet"><link href="assets/pub-mandek.css" rel="stylesheet"><link href="assets/pub-lapor.css" rel="stylesheet"><link href="assets/pub-sehat.css" rel="stylesheet"><link href="assets/pub-siaga.css" rel="stylesheet"><link href="assets/pub-waktu.css" rel="stylesheet"><link href="assets/pub-badai.css" rel="stylesheet"><link href="assets/pub-demo.css" rel="stylesheet"><link href="assets/pub-suara.css" rel="stylesheet"><link href="assets/pub-ar.css" rel="stylesheet"><link href="assets/pub-kec.css" rel="stylesheet"><link href="assets/pub-dini.css" rel="stylesheet"><link href="assets/pub-pindai.css" rel="stylesheet"><link href="assets/mobile-fix.css" rel="stylesheet"><link href="assets/desktop-fix.css" rel="stylesheet">
 </head><body data-view="home">
 
 <header class="top"><div class="wrap top-in">
@@ -44,7 +44,7 @@
   <div class="search"><i class="bi bi-search"></i><input id="q" type="search" placeholder="Cari lokasi, kecamatan, pelaksana…" aria-label="Cari proyek" autocomplete="off"><button class="x" id="qx" aria-label="Hapus pencarian" hidden><i class="bi bi-x-lg"></i></button></div>
   <button class="btn-f" id="ft" aria-expanded="false" aria-controls="filters"><i class="bi bi-sliders"></i> Filter <span class="cnt" id="fc" hidden></span></button>
   <div class="tools"><button class="chip" id="csv" title="Unduh daftar yang ditampilkan"><i class="bi bi-filetype-csv"></i> CSV</button><button class="chip" id="prt"><i class="bi bi-printer"></i> Cetak</button><button class="chip" id="share" title="Salin tautan tampilan ini"><i class="bi bi-link-45deg"></i> Bagikan</button></div>
-  <div class="tabs" role="tablist" aria-label="Tampilan"><button data-t="map" class="on" role="tab"><i class="bi bi-map"></i> Peta</button><button data-t="stat" role="tab"><i class="bi bi-bar-chart-line"></i> Statistik</button></div>
+  <div class="tabs" role="tablist" aria-label="Tampilan"><button data-t="map" class="on" role="tab"><i class="bi bi-map"></i> Peta</button><button data-t="stat" role="tab"><i class="bi bi-bar-chart-line"></i> Statistik</button><button type="button" id="fitur" title="Fitur &amp; alat bantu (kalender, simulasi badai, siaga hujan, dll.)"><i class="bi bi-grid-1x2"></i> Fitur</button></div>
   <div class="filters" id="filters">
    <div class="seg" id="jseg" role="group" aria-label="Jenis proyek"><button data-j="" class="on">Semua</button><button data-j="Rumah Pompa">Rumah Pompa</button><button data-j="Drainase">Drainase</button></div>
    <div class="chips" id="schips" role="group" aria-label="Status proyek"></div>
@@ -240,6 +240,7 @@ function tab(t){document.body.dataset.view=t;
  $$('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==(t=='stat'?'stat':'map')));
  if(t=='map'&&map)setTimeout(()=>map.invalidateSize(),60);if(!wide()||t=='stat')window.scrollTo({top:0})}
 $$('.tabs button,.bnav button,.cta-b[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$('#fitur').onclick=()=>{const b=$('#plus');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})};
 $('#ctaw').onclick=()=>{S='terlambat';tab('list');render()};
 $('#ft').onclick=()=>{const o=$('#ctl').classList.toggle('open');$('#ft').setAttribute('aria-expanded',o)};
 

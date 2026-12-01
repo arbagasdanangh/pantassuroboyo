@@ -12,7 +12,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function pasang(){
  const P=q('.bot-p'),F=q('form',P),I=q('input',P),M=q('.bot-m',P),BF=q('.bot-fab'),H=q('.bot-h',P);
  let voice=false,conv=false,rec=null,listening=false;
- const live=document.createElement('div');live.className='vm-live';live.setAttribute('aria-live','polite');document.body.appendChild(live);
+ const live=document.createElement('div');live.className='vm-live';live.setAttribute('aria-live','polite');P.insertBefore(live,F);
  const say=(h,sm)=>{live.innerHTML=(sm?'<small>'+sm+'</small>':'')+h;live.classList.add('on')};const hide=()=>live.classList.remove('on');
  /* bicara */
  function bicara(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.98;const v=speechSynthesis.getVoices().find(x=>/^id/i.test(x.lang));if(v)u.voice=v;u.onend=()=>{if(conv)setTimeout(dengar,500)};speechSynthesis.speak(u)}catch(e){}}
@@ -58,8 +58,7 @@ function pasang(){
   e.preventDefault();e.stopImmediatePropagation();I.value='';bub(esc(v),'u');bub(r.h,'a');if(voice||r.fn)bicara(baca(r.sp));voice=false;
   if(r.fn){setTimeout(()=>{r.fn();if(r.close)setTimeout(()=>P.classList.remove('on'),1400)},700)}},true);
  /* kontrol mikrofon */
- const fab=document.createElement('button');fab.className='vm-fab';fab.setAttribute('aria-label','Bicara ke Pantas');fab.title='Bicara ke Pantas';fab.innerHTML='<span class="m">🎙️</span><span class="w"><i></i><i></i><i></i><i></i><i></i></span>';document.body.appendChild(fab);
- const pos=()=>{fab.style.left=(BF.offsetLeft+BF.offsetWidth+10)+'px'};pos();addEventListener('resize',pos);setTimeout(pos,1500);
+ const fab=document.createElement('button');fab.type='button';fab.className='vm-mic';fab.setAttribute('aria-label','Bicara ke Pantas');fab.title='Bicara ke Pantas';fab.innerHTML='<i class="bi bi-mic-fill m"></i><span class="w"><i></i><i></i><i></i><i></i><i></i></span>';F.insertBefore(fab,I);
  const cvb=document.createElement('button');cvb.className='vm-cv';cvb.type='button';cvb.textContent='∞ suara';cvb.title='Percakapan terus-menerus (mikrofon menyala lagi setelah dijawab)';cvb.setAttribute('aria-pressed','false');H.insertBefore(cvb,H.querySelector('button'));
  cvb.onclick=()=>{conv=!conv;cvb.classList.toggle('on',conv);cvb.setAttribute('aria-pressed',conv)};
  function kirim(t){voice=true;I.value=t;F.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}

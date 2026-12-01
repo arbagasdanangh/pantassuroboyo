@@ -18,8 +18,7 @@ body{overflow-x:clip}
  body{padding-bottom:calc(var(--nav,0px) + var(--sab,0px) + 72px)}
  .bot-fab{width:48px;height:48px;padding:0;justify-content:center;font-size:0;gap:0}
  .bot-fab i{font-size:1.3rem;margin:0}
- .vm-fab{width:48px;height:48px}
- .bot-fab,.vm-fab{bottom:calc(var(--nav,0px) + var(--sab,0px) + 12px)}
+ .bot-fab{bottom:calc(var(--nav,0px) + var(--sab,0px) + 12px)}
 }
 /* panel obrolan tidak melebihi layar */
 .bot-p{max-height:calc(100dvh - 140px)}
