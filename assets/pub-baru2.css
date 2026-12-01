@@ -1,0 +1,13 @@
+/* v3.35 — Anggaran vs Progres, Pergerakan 30 Hari, Pengingat Tenggat, Sekitar Saya */
+.ang,.mov,.rmd,.syk{min-width:0;grid-column:1/-1;padding:16px;border-radius:20px;border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);box-shadow:var(--shadow,0 6px 20px #0a246310)}
+.ang h3,.mov h3,.rmd h3,.syk h3{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;margin:0 0 10px}.ang h3 i,.mov h3 i,.rmd h3 i,.syk h3 i{color:var(--blue,#1d4ed8)}
+.ang .neg,.mov .neg,.rmd .neg{color:#dc2626}.ang .pos{color:#16a34a}
+.ang-big{display:flex;align-items:center;gap:14px;margin-bottom:12px}.ang-big b{font-size:2.4rem;font-weight:800;line-height:1;color:var(--blue,#1d4ed8)}.ang-big span{font-size:.82rem;color:var(--mut,#64748b);line-height:1.4}.ang-big em{font-style:normal;font-weight:800}
+.ang-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line,#e1e8f6)}.ang-bar i{display:block;height:100%}
+.ang-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:.76rem;color:var(--mut,#64748b)}.ang-lg span{display:inline-flex;align-items:center;gap:5px}.ang-lg i{width:9px;height:9px;border-radius:50%;display:inline-block}.ang-lg b{color:var(--ink)}
+.ang-t{font-size:.86rem;margin-top:6px}.ang-n,.mov-n,.rmd-n{margin-top:10px;font-size:.72rem;color:var(--mut,#64748b)}
+.mov-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.mov-s>div{padding:10px 6px;border-radius:14px;background:var(--sky,#eaf2ff);text-align:center}.mov-s b{display:block;font-size:1.4rem;font-weight:800}.mov-s small{display:block;font-size:.68rem;color:var(--mut,#64748b);line-height:1.25}
+.mov-t,.rmd-s{font-size:.78rem;font-weight:800;margin:6px 0 2px;color:var(--mut,#64748b)}
+.cd.good{background:#16a34a22;color:#15803d}
+.rmd-b,.syk-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:10px 14px;border:1px solid var(--blue,#1d4ed8);border-radius:14px;background:transparent;color:var(--blue,#1d4ed8);font-weight:700;font-size:.86rem;cursor:pointer}
+.rmd-b:hover,.syk-go:hover{background:var(--sky,#eaf2ff)}.rmd-b.on{background:var(--blue,#1d4ed8);color:#fff}.rmd-b:disabled{opacity:.6;cursor:not-allowed;border-color:var(--line,#e1e8f6);color:var(--mut,#64748b)}
