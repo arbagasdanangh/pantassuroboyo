@@ -28,6 +28,7 @@ function pasang(){
   t=t.replace(/^(hai |halo |hei |hey |ok |oke )?pantas( suroboyo)?\s*/,'').replace(/^tolong\s+/,'').trim();if(!t)return null;
   const mm=(t.match(/(\d{2,3})\s*(mm|milimeter)/)||[])[1];
   if(has(t,'terima kasih','makasih','thanks'))return{h:'Sama-sama! Senang bisa membantu.',sp:'Sama-sama! Senang bisa membantu.'};
+  if(has(t,'brifing','briefing','kabar hari ini','ringkasan hari ini')&&window.brifingPantas){const b=window.brifingPantas();return{h:esc(b),sp:b}}
   if(has(t,'demo juri','jalankan demo','mulai demo','presentasi'))return act('Memulai demo juri.',()=>klik('.demobtn'));
   if(has(t,'badai','simulasi hujan')){const k=has(t,'ekstrem')?'ekstrem':has(t,'ringan')?'ringan':has(t,'lebat')?'lebat':null;return act('Menjalankan simulasi badai'+(k?' '+k:'')+'.',()=>{tab('map');setTimeout(()=>{if(!klik('#badai'))return;if(k)setTimeout(()=>klik(`.bd-i button[data-k="${k}"]`),900)},450)})}
   if(has(t,'siaga','kesiapan hujan','risiko genangan','risiko banjir'))return act('Membuka Siaga Hujan'+(mm?' dengan simulasi '+mm+' milimeter':'')+'.',()=>{tab('map');setTimeout(()=>{if(!klik('#siaga'))return;if(mm)setTimeout(()=>{const b=[...document.querySelectorAll('.sgc button')].find(x=>x.dataset.v===String(+mm));if(b)b.click()},2500)},450)});
