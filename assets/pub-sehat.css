@@ -1,0 +1,17 @@
+/* v3.20 — skor kesehatan proyek & mode TV */
+.hs{display:flex;gap:14px;align-items:center;margin:10px 0;padding:12px;border:1px solid var(--line,#e1e8f6);border-radius:14px}
+.hs .ring{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;position:relative}
+.hs .ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card,#fff)}.hs .ring span{position:relative}
+.hs b{display:block}.hs small{display:block;opacity:.75;margin-top:2px;font-size:.78rem;line-height:1.35}
+.hsw{grid-column:1/-1;margin:8px 0;padding:12px 14px;border:1px solid var(--line,#e1e8f6);border-radius:14px}.hsw .h{display:flex;gap:8px;align-items:center;margin-bottom:6px}.hsw .h b{flex:1}
+.hsw .r{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line,#e1e8f6);background:none;color:inherit;text-align:left;padding:7px 2px;cursor:pointer;font-size:.84rem}.hsw .r:last-of-type{border:0}.hsw small{display:block;opacity:.7}
+.hsb{flex:none;min-width:38px;text-align:center;border-radius:99px;padding:2px 9px;color:#fff;font-weight:800;font-size:.8rem;align-self:center}
+.tvbtn{grid-column:1/-1;margin:6px 0}
+.tvm{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;gap:2vh;padding:2.5vh 3vw;background:linear-gradient(135deg,#071a47,#0a2463 60%,#12408f);color:#fff;font-size:clamp(12px,1.6vw,24px)}
+.tvh{display:flex;align-items:center;gap:2vw}.tvh b{flex:1;font-size:1.5em}.tvh span{opacity:.8;font-variant-numeric:tabular-nums}.tvh button{border:0;background:#ffffff22;color:#fff;border-radius:50%;width:2em;height:2em;cursor:pointer}
+.tvk{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2vw}.tvk div{background:#ffffff14;border-radius:1em;padding:.7em 1em}.tvk small{display:block;opacity:.75;font-size:.7em}.tvk b{font-size:2.2em;line-height:1.1}
+.tvt{font-weight:700;opacity:.9}.tvl{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1.2vw;min-height:0}
+.tvl .c{background:#ffffff12;border-radius:1em;padding:.8em 1em;display:flex;flex-direction:column;gap:.35em;min-width:0}.tvl .c b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvl small{opacity:.75}
+.tvl .bar{height:.55em;border-radius:9px;background:#ffffff26;overflow:hidden}.tvl .bar i{display:block;height:100%;background:#38bdf8}
+.tvl .t{display:flex;justify-content:space-between;align-items:center;gap:.6em}
+@media(max-width:700px){.tvk{grid-template-columns:repeat(3,1fr)}.tvl{grid-template-columns:1fr}}

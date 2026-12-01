@@ -140,3 +140,32 @@ Tidak ada perubahan server/data. Cache service worker `pantas-v3-20`.
 
 ## v3.19 — Laporan mingguan siap WhatsApp
 Tombol **Laporan mingguan (WhatsApp)** di Beranda membuat teks laporan otomatis dari data proyek: ringkasan (jumlah, rata-rata, status), kemajuan 7 hari terakhir (dari `riwayat`), proyek terlambat, proyek mandek ≥30 hari, dan proyek jatuh tempo 14 hari ke depan. Dapat disaring per **jenis** (Rumah Pompa/Drainase) dan **kecamatan**, diedit sebelum dikirim, lalu **Salin** atau **Kirim WhatsApp** (menu bagikan di ponsel, `wa.me` di desktop). Daftar dibatasi agar muat di satu pesan. File: `assets/pub-lapor.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-21`.
+
+## v3.20 — Skor kesehatan proyek & Mode TV
+- **Skor kesehatan (0–100)** tiap proyek aktif, dari: ketertinggalan terhadap rencana, lamanya progres diam, tenggat (lewat/mepet), dan kesesuaian progres dengan tahapan. Label *Sehat* (≥80), *Waspada* (60–79), *Berisiko* (40–59), *Kritis* (<40). Tampil sebagai cincin di detail proyek lengkap dengan faktor penyebabnya, dan kartu **Skor kesehatan proyek** di Beranda berisi 5 proyek paling perlu intervensi. Fungsi `window.skorProyek(p)` tersedia untuk modul lain.
+- **Mode TV (layar kantor)**: tombol di Beranda atau alamat `/?tv=1` membuka dasbor layar penuh — enam angka utama dan daftar proyek paling bermasalah yang berganti tiap 9 detik, jam, dan muat ulang data otomatis tiap 5 menit. Esc/✕ untuk keluar.
+File: `assets/pub-sehat.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-22`.
+
+## v3.21 — SIAGA HUJAN (kesiapan kota menghadapi hujan)
+Fitur unggulan yang menyatukan **prakiraan cuaca nyata** dengan **progres proyek drainase & rumah pompa** menjadi peringatan dini yang dapat ditindaklanjuti.
+- **Cara kerja**: proyek dikelompokkan per kecamatan; curah hujan puncak 3 hari tiap kecamatan diambil dari Open-Meteo (satu permintaan untuk semua kecamatan, tanpa API key). **Kesiapan** kecamatan = rata-rata efektivitas proyek (60% progres + 40% skor kesehatan; proyek selesai = 100%). **Risiko genangan (0–100)** = `100 × min(1, hujan/80) × (0,2 + 0,8 × (1 − kesiapan))`, dikelompokkan Aman (<25), Waspada (25–49), Siaga (50–74), Bahaya (≥75).
+- **Peta**: lingkaran zona dan lencana skor/curah hujan per kecamatan (berdenyut bila Bahaya).
+- **Simulasi "bagaimana jika"**: pilih hujan 25/50/100/150 mm/hari untuk melihat kecamatan mana yang rawan *seandainya* hujan ekstrem terjadi hari ini.
+- **Keputusan**: ketuk kecamatan untuk melihat kapasitas (rumah pompa & drainase selesai), proyek paling kritis, dan rekomendasi tindakan; **Salin briefing** untuk dibagikan ke tim.
+- Akses: tombol awan-petir di peta atau tombol *Siaga Hujan* di Beranda. File: `assets/pub-siaga.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-23`.
+Catatan model: bobot bersifat heuristik untuk prioritisasi, bukan model hidrologi; dapat dikalibrasi lewat konstanta di `pub-siaga.js`.
+
+## v3.22 — MESIN WAKTU
+Putar ulang perkembangan **seluruh proyek di peta** dari catatan pertama hingga hari ini, berdasarkan `riwayat` progres. Penanda berubah warna dari merah ke hijau (biru = selesai, abu-abu = belum tercatat); cincin emas menandai proyek yang baru bergerak pada langkah itu. Panel menampilkan tanggal, rata-rata progres kota, jumlah proyek tercatat/selesai, grafik garis dengan kursor, tombol putar/jeda, penggeser waktu, dan kecepatan 1×/2×/4×. Putar otomatis saat dibuka. Akses: tombol jam di peta atau tombol *Mesin Waktu* di Beranda. Membutuhkan riwayat progres (terbentuk otomatis tiap progres diperbarui). File: `assets/pub-waktu.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-24`.
+
+## v3.23 — SIMULASI BADAI
+Pertunjukan sinematik di atas peta: **hujan turun** (partikel kanvas), langit menggelap, **petir & guntur** pada skenario Ekstrem, dan **genangan naik** di kecamatan yang drainasenya belum siap — lengkap riak air saat melewati ambang. Rumah pompa selesai tampil sebagai cincin hijau berputar (*pompa aktif*), yang belum selesai sebagai cincin abu-abu bersilang (berkedip merah saat wilayahnya tergenang). Pilih intensitas **Ringan 20 / Lebat 50 / Ekstrem 100 mm/jam**; simulasi 3 jam dipadatkan menjadi 30 detik dengan jam, grafik batang tinggi air per kecamatan, dan **ringkasan hasil** (jumlah kecamatan tergenang, yang terparah, proyek yang harus diprioritaskan) yang bisa disalin.
+- **Model (heuristik)**: kapasitas buang tiap kecamatan = `15 + 60 × kesiapan + 12 × jumlah rumah pompa selesai` (mm/jam); tinggi air bertambah sebesar `hujan − kapasitas`; tergenang bila ≥ 60 mm. Hujan naik-turun dalam 70% waktu pertama lalu reda. Tidak membutuhkan jaringan.
+- Suara hujan/guntur dibuat WebAudio (tombol 🔊/🔇); `prefers-reduced-motion` dihormati (tanpa partikel/petir, waktu dipercepat).
+- Akses: tombol awan-hujan di peta atau tombol *Simulasi Badai* di Beranda. File: `assets/pub-badai.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-25`.
+
+## v3.24 — MODE DEMO JURI
+Presentasi otomatis berpemandu (±2 menit, 9 langkah) yang menjalankan fitur-fitur unggulan langsung di aplikasi sambil menampilkan **teks penjelas** dan **narasi suara bahasa Indonesia** (Web Speech API): zona risiko → skor kesehatan & tahapan proyek terburuk → Tanya Pantas (mengetik sendiri) → rencana kunjungan lapangan → Siaga Hujan (simulasi 100 mm) → Mesin Waktu → Simulasi Badai ekstrem → penutup. Kontrol: jeda/lanjut, sebelumnya/berikutnya, bisukan suara, keluar; pintasan Esc, ←, →. Langkah yang fiturnya tidak terpasang dilewati otomatis.
+- Mulai dari tombol kuning **Demo untuk Juri** di Beranda, atau buka `/?juri=1` agar langsung berjalan.
+- Suara membutuhkan satu interaksi pengguna (tombol mulai); bila suara tidak tersedia, demo tetap berjalan dengan teks. Durasi tiap langkah menyesuaikan panjang narasi.
+File: `assets/pub-demo.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-26`.
