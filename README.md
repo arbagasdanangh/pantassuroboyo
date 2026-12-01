@@ -184,3 +184,17 @@ Realitas tertambah di peramban HP: **kamera belakang** menjadi latar, lalu proye
 - **Tanpa sensor/kamera** (laptop, izin ditolak, sensor arah tidak ada): otomatis **mode simulasi** — latar gradien, lokasi di pusat sebaran proyek, geser layar / tombol ← → untuk memutar arah. Tombol ⟲ mengalihkan manual. Cocok untuk demo di laptop juri.
 - Butuh HTTPS dan izin kamera, lokasi, dan sensor gerak (iOS meminta izin sensor saat tombol diketuk). Gunakan HP dalam posisi tegak (potret). Akurasi bergantung GPS dan kompas perangkat; tidak ada data yang dikirim ke server.
 - Akses: tombol teal *Mode AR Lapangan* di Beranda. File: `assets/pub-ar.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-29`.
+
+## v3.28 — Perbaikan tampilan mobile & Kecamatan Saya
+**Perbaikan (mobile)**
+- **Halaman melebar sehingga header/hero tampak lebih sempit dari konten** — akar masalah: `@media(max-width:760px){.pgrid{grid-template-columns:1fr}}` memakai `1fr` (minimum `auto`), sehingga kolom melebar mengikuti nama proyek panjang pada kartu *Tenggat Terdekat*/*Pantauan Saya* (halaman jadi ±587 px pada layar 412 px). Diganti `minmax(0,1fr)` pada `.plus`, `.pgrid`, dan `.pw` (`assets/pub-plus.css`).
+- **Teks "Foto tidak dapat dimuat" di banner merah** — bentrok nama kelas: `.insight.bad` ikut terkena aturan penanda foto gagal `.bad`. Aturan di `assets/pub.css` kini hanya berlaku untuk `.bad:not(.insight)`.
+- `assets/mobile-fix.css` (dimuat terakhir): `overflow-x:clip` pelindung, kartu *progres tertimbang* disusun vertikal di layar sempit, tombol aksi Beranda rata tengah, tombol melayang *Tanya Pantas* & mikrofon dibuat ringkas (ikon bulat 48 px) dengan ruang tambahan di bawah halaman agar tidak menutupi konten, panel obrolan dibatasi tinggi layar.
+- Diverifikasi dengan peramban tanpa kepala pada lebar 360/412/1280 px: lebar dokumen = lebar layar, tanpa galat JavaScript.
+
+**Fitur baru — Kecamatan Saya**: kartu personal di Beranda; pilih kecamatan atau **deteksi lokasi** (kecamatan proyek terdekat), lalu lihat jumlah proyek, rata-rata progres (cincin), hitungan status, proyek yang paling perlu perhatian (skor kesehatan), tenggat terdekat, tombol **Lihat di peta** dan **Bagikan** (WhatsApp/menu bagikan). Pilihan tersimpan di perangkat (`pantas-kec`). File: `assets/pub-kec.js|css`. Cache service worker `pantas-v3-30`.
+
+## v3.29 — Satu pintu "Demo untuk Juri" & Peringatan Dini Hujan
+**Penyederhanaan demo**: "Coba mode demo" dan "Demo untuk Juri" digabung menjadi satu — **Demo untuk Juri**. Tombolnya ada di Beranda dan di Panduan (?) (menggantikan "Coba mode demo"; tur lama diberi nama *Tur panduan singkat*). Bila sudah ada data proyek, presentasi berpemandu langsung berjalan pada data tersebut; bila belum ada data, aplikasi otomatis memuat data contoh lalu memulai presentasi (`/?demo=1&juri=1`). Teks petunjuk, banner ("Demo — data contoh, bukan data resmi"), dan judul tombol bantuan diseragamkan. Parameter lama `?demo=1` tetap berfungsi untuk tautan yang sudah dibagikan.
+
+**Peringatan Dini Hujan**: banner otomatis di puncak Beranda — prakiraan hujan 3 hari (Open-Meteo, satu permintaan untuk semua kecamatan, di-cache 10 menit) digabung dengan kesiapan proyek tiap kecamatan memakai model Siaga Hujan. Tingkat: *Aman* (hijau), *Waspada*, *Siaga*, *Bahaya*; menyebut hujan puncak, hari, dan kecamatan berisiko tinggi, serta baris khusus untuk **Kecamatan Saya**. Tombol *Lihat di peta* membuka Siaga Hujan; ✕ menyembunyikan selama 6 jam. File: `assets/pub-dini.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-31`.

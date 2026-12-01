@@ -220,7 +220,7 @@ body.kiosk .kprog{display:block;height:5px;background:var(--line)}.kprog i{displ
 .gal-th{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}.gal-th::-webkit-scrollbar{display:none}
 .gal-th button{flex:0 0 64px;height:48px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--sky);cursor:pointer}.gal-th img{width:100%;height:100%;object-fit:cover;display:block}
 .gal-th button:hover,.gal-th button:focus-visible{border-color:var(--gold)}
-.bad img{display:none}.bad::before{content:"Foto tidak dapat dimuat";display:grid;place-items:center;height:100%;font-size:.75rem;color:var(--mut)}
+.bad:not(.insight) img{display:none}.bad:not(.insight)::before{content:"Foto tidak dapat dimuat";display:grid;place-items:center;height:100%;font-size:.75rem;color:var(--mut)}
 .lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;color:#fff;overflow:hidden}
 .lb::backdrop{background:rgba(3,8,24,.92)}
 .lb[open]{display:grid;place-items:center}.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100vw;padding:0 8px}

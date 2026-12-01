@@ -12,13 +12,13 @@
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
 /* widget beranda */
-.plus{display:grid;gap:14px;margin:18px 0}
+.plus{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:18px 0}
 .insight{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:20px;color:#fff;background:linear-gradient(120deg,#1d4ed8,#0ea5e9);box-shadow:var(--shadow)}
 .insight.bad{background:linear-gradient(120deg,#b91c1c,#f97316)}.insight.ok{background:linear-gradient(120deg,#15803d,#0ea5e9)}
 .insight i{font-size:1.5rem;line-height:1}.insight b{display:block;font-size:1.02rem}.insight span{font-size:.86rem;opacity:.92}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:760px){.pgrid{grid-template-columns:1fr}}
-.pw{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pw{min-width:0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 .pw h3{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:10px}.pw h3 i{color:var(--blue)}
 .pr{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:14px;background:transparent;text-align:left;cursor:pointer}
 .pr:hover{background:var(--sky)}.pr+.pr{border-top:1px dashed var(--line)}

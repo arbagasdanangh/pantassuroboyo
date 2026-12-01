@@ -45,7 +45,11 @@ function mulai(){
  q('#dmp',bar).onclick=()=>{if(q('.tg b',bar).textContent==='Selesai'){i=0;paused=false;jalan();return}paused=!paused;if(paused){clearTimeout(timer);try{speechSynthesis.pause()}catch(e){}}else{try{speechSynthesis.resume()}catch(e){}const sisa=Math.max(1500,dur-(Date.now()-t0));t0=Date.now()-(dur-sisa);timer=setTimeout(()=>lanjut(1),sisa)}tampil()};
  jalan()}
 setInterval(()=>{const box=q('#plus');if(!box||q('.demobtn',box)||typeof D==='undefined'||!D||!D.length)return;
- const e=document.createElement('button');e.className='demobtn';e.innerHTML='▶ Demo untuk Juri<small>Presentasi otomatis ±2 menit dengan narasi suara</small>';e.onclick=mulai;
+ const e=document.createElement('button');e.className='demobtn';e.innerHTML='▶ Demo untuk Juri<small>Presentasi otomatis ±2 menit dengan narasi suara</small>';e.onclick=()=>window.mulaiDemoJuri();
  const a=q('.bdbtn',box)||q('.waktubtn',box)||q('.sgbtn',box)||q('.pgrid',box);a?a.before(e):box.append(e)},1800);
-if(/[?&]juri=1/.test(location.search)){const w=setInterval(()=>{if(typeof D!=='undefined'&&D&&D.length&&q('.map-btns')&&q('#badai')){clearInterval(w);setTimeout(mulai,1200)}},600)}
+
+/* satu-satunya pintu demo: tombol Beranda, Panduan (?), dan perintah suara. Bila belum ada data proyek, otomatis memuat data contoh lalu memulai. */
+window.mulaiDemoJuri=()=>{if((typeof D==='undefined'||!D||!D.length)&&!/[?&]demo=1/.test(location.search)){location.href='/?demo=1&juri=1';return}mulai()};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#abDemo');if(!a)return;e.preventDefault();const d=q('#about');try{if(d&&d.close)d.close()}catch(x){}setTimeout(()=>window.mulaiDemoJuri(),250)});
+if(/[?&]juri=1/.test(location.search)){let k=0;const w=setInterval(()=>{if(typeof D==='undefined'||!D||!D.length)return;k++;if(q('#badai')||k>12){clearInterval(w);setTimeout(mulai,800)}},500)}
 })();

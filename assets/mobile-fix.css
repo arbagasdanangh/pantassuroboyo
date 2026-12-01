@@ -1,0 +1,25 @@
+/* v3.28 — perbaikan tampilan mobile (dimuat paling akhir) */
+html,body{max-width:100%}
+body{overflow-x:clip}
+.plus>*,.homex>*,main>*{min-width:0}
+.plus img,.homex img{max-width:100%}
+/* tombol aksi di Beranda: rata tengah dan seragam */
+.calbtn,.lprbtn,.tvbtn,.sgbtn,.waktubtn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+/* kartu progres tertimbang: susun vertikal di layar sempit */
+@media(max-width:560px){
+ .wgt{flex-direction:column;align-items:stretch;gap:8px}
+ .wgt>div{min-width:0!important;flex:none!important;width:100%}
+ .wgt>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+ .wgt>div:first-child small{display:inline}
+ .mdk .h{flex-wrap:wrap}
+}
+/* tombol melayang: ringkas di HP agar tidak menutupi konten */
+@media(max-width:899px){
+ body{padding-bottom:calc(var(--nav,0px) + var(--sab,0px) + 72px)}
+ .bot-fab{width:48px;height:48px;padding:0;justify-content:center;font-size:0;gap:0}
+ .bot-fab i{font-size:1.3rem;margin:0}
+ .vm-fab{width:48px;height:48px}
+ .bot-fab,.vm-fab{bottom:calc(var(--nav,0px) + var(--sab,0px) + 12px)}
+}
+/* panel obrolan tidak melebihi layar */
+.bot-p{max-height:calc(100dvh - 140px)}
