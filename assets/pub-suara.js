@@ -35,6 +35,7 @@ function pasang(){
   if(has(t,'rute','kunjungan'))return act('Menyusun rute kunjungan lapangan.',()=>{tab('map');setTimeout(()=>{if(klik('#rute'))setTimeout(()=>klik('.mtool.rute .go'),900)},450)});
   if(has(t,'tur proyek','keliling proyek'))return act('Memulai tur proyek.',()=>{tab('map');setTimeout(()=>klik('#tour'),450)});
   if(has(t,'zona risiko'))return act('Menampilkan zona risiko.',()=>{tab('map');setTimeout(()=>klik('#risk'),450)});
+  if(has(t,'pindai','ukur progres','kamera progres','cek progres kamera'))return act('Membuka Pindai Progres.',()=>klik('.pdbtn'));
   if(has(t,'ukur jarak'))return act('Mengaktifkan pengukur jarak.',()=>{tab('map');setTimeout(()=>klik('#ukur'),450)});
   if(has(t,'mode tv','layar tv'))return act('Membuka mode TV.',()=>klik('.tvbtn'));
   if(has(t,'laporan mingguan'))return act('Membuka laporan mingguan.',()=>klik('.lprbtn'));
