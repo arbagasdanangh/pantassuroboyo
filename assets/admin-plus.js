@@ -113,3 +113,40 @@ function draw(){if(typeof D==='undefined'||!D||!D.length)return;
  el.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{const p=D.find(x=>x.id==b.dataset.id);if(p&&typeof openForm==='function')openForm(p)})}
 setInterval(()=>{try{draw()}catch(e){}},1500);
 })();
+
+/* v3.26 — Laporan Excel lengkap (skor kesehatan, tahap saat ini, hari tanpa kemajuan, tahapan, per kecamatan) + perbaikan ekspor tahapan */
+(()=>{
+const $=s=>document.querySelector(s),ex=$('#ex');if(!ex||typeof XLSX==='undefined')return;
+const iso=d=>d.toLocaleDateString('sv'),U=s=>Date.parse(s+'T00:00:00Z');
+const ST=p=>typeof st==='function'?st(p):(p.progres>=100?'selesai':(p.progres-p.rencana<=-5?'terlambat':(p.progres-p.rencana<0?'perhatian':'berjalan')));
+const LB={selesai:'Selesai',berjalan:'Berjalan',perhatian:'Perlu Perhatian',terlambat:'Terlambat'};
+const gerak=p=>{const R=(p.riwayat||[]).filter(r=>r&&r.t).slice().sort((a,b)=>a.t<b.t?-1:1);if(R.length){let l=R[0].t;for(let i=1;i<R.length;i++)if(R[i].p!==R[i-1].p)l=R[i].t;return l}return p.upd?String(p.upd).slice(0,10):null};
+const cur=p=>(p.tahap||[]).find(t=>t.s<100);
+const hitT=p=>{const T=p.tahap||[],b=T.reduce((a,t)=>a+t.b,0);return b?Math.round(T.reduce((a,t)=>a+t.b*t.s,0)/b):null};
+function skor(p,T){
+ if(p.progres>=100)return[100,'Selesai'];let s=100;const dv=Math.round(p.progres-p.rencana);
+ if(dv<0)s-=Math.min(40,-dv*1.5);
+ const g=gerak(p),h=g?Math.floor((T-U(g))/864e5):null;if(h!=null&&h>=14)s-=Math.min(25,(h-13)*.6);
+ if(p.target){const d=Math.round((U(p.target)-T)/864e5);if(d<0)s-=20+Math.min(15,-d/10);else if(d<=30&&p.progres<70)s-=Math.min(15,(30-d)/2)}
+ const hh=hitT(p);if(hh!=null&&Math.abs(hh-p.progres)>=10)s-=5;
+ s=Math.max(0,Math.round(s));return[s,s>=80?'Sehat':s>=60?'Waspada':s>=40?'Berisiko':'Kritis']}
+const lebar=(ws,w)=>{ws['!cols']=w.map(x=>({wch:x}))};
+function laporan(){
+ const T=U(iso(new Date())),L=D.filter(p=>typeof inScope!=='function'||inScope(p));
+ if(!L.length){typeof toast==='function'&&toast('Tidak ada proyek untuk dilaporkan.',1);return}
+ const rows=L.map((p,i)=>{const[s,lb]=skor(p,T),c=cur(p),g=gerak(p),v=p.vol&&p.vol.t?p.vol:null;
+  return{No:i+1,Nama:p.nama,Jenis:p.jenis,Kecamatan:p.kecamatan,Pelaksana:p.pelaksana||'','Nilai Kontrak (Rp)':+p.nilai||0,'Progres %':p.progres,'Rencana %':p.rencana,'Deviasi %':Math.round(p.progres-p.rencana),Status:LB[ST(p)],'Skor Kesehatan':s,'Label Skor':lb,'Tahap Saat Ini':c?c.k:(p.tahap&&p.tahap.length?'Semua tahap selesai':''),'Progres Tahap %':c?c.s:'','Progres dari Tahapan %':hitT(p)??'','Panjang Total (m)':v?v.t:'','Terpasang (m)':v?v.s:'','Terpasang %':v?Math.round(v.s/v.t*100):'','Target Selesai':p.target||'','Sisa Hari':p.target&&p.progres<100?Math.round((U(p.target)-T)/864e5):'','Hari Tanpa Kemajuan':p.progres<100&&g?Math.floor((T-U(g))/864e5):'',Catatan:p.catatan||''}});
+ const tah=[];L.forEach(p=>(p.tahap||[]).forEach((t,i)=>tah.push({Proyek:p.nama,Jenis:p.jenis,Kecamatan:p.kecamatan,Urut:i+1,Tahap:t.k,'Bobot %':t.b,'Selesai %':t.s,Status:t.s>=100?'Selesai':t.s>0?'Berjalan':'Belum mulai'})));
+ const G={};L.forEach((p,i)=>{(G[p.kecamatan||'-']=G[p.kecamatan||'-']||[]).push({p,r:rows[i]})});
+ const kec=Object.entries(G).map(([k,a])=>({Kecamatan:k,'Jumlah Proyek':a.length,'Rata-rata Progres %':Math.round(a.reduce((x,y)=>x+y.p.progres,0)/a.length),Selesai:a.filter(y=>ST(y.p)==='selesai').length,Berjalan:a.filter(y=>ST(y.p)==='berjalan').length,'Perlu Perhatian':a.filter(y=>ST(y.p)==='perhatian').length,Terlambat:a.filter(y=>ST(y.p)==='terlambat').length,'Rata-rata Skor (aktif)':(()=>{const x=a.filter(y=>y.p.progres<100);return x.length?Math.round(x.reduce((s,y)=>s+y.r['Skor Kesehatan'],0)/x.length):''})(),'Total Nilai (Rp)':a.reduce((x,y)=>x+(+y.p.nilai||0),0)})).sort((a,b)=>a['Rata-rata Progres %']-b['Rata-rata Progres %']);
+ const tot=L.reduce((a,p)=>a+(+p.nilai||0),0),act=rows.filter(r=>r['Progres %']<100);
+ const rg=[['LAPORAN MONITORING PROYEK — PANTAS SUROBOYO'],[],['Dibuat',new Date().toLocaleString('id-ID')],['Jumlah proyek',L.length],['Rata-rata progres %',Math.round(L.reduce((a,p)=>a+p.progres,0)/L.length)],['Progres tertimbang nilai kontrak %',tot?Math.round(L.reduce((a,p)=>a+(+p.nilai||0)*p.progres,0)/tot):''],['Total nilai kontrak (Rp)',tot],[],['Selesai',L.filter(p=>ST(p)==='selesai').length],['Berjalan',L.filter(p=>ST(p)==='berjalan').length],['Perlu perhatian',L.filter(p=>ST(p)==='perhatian').length],['Terlambat',L.filter(p=>ST(p)==='terlambat').length],['Mandek ≥30 hari',act.filter(r=>r['Hari Tanpa Kemajuan']!==''&&r['Hari Tanpa Kemajuan']>=30).length],['Rata-rata skor kesehatan (proyek aktif)',act.length?Math.round(act.reduce((a,r)=>a+r['Skor Kesehatan'],0)/act.length):''],[],['Catatan','Skor kesehatan 0–100 menggabungkan ketertinggalan dari rencana, lama tanpa kemajuan, tenggat, dan kesesuaian tahapan.']];
+ const wb=XLSX.utils.book_new(),w1=XLSX.utils.aoa_to_sheet(rg);lebar(w1,[42,70]);XLSX.utils.book_append_sheet(wb,w1,'Ringkasan');
+ const w2=XLSX.utils.json_to_sheet(rows);lebar(w2,[5,40,12,16,24,18,10,10,10,16,14,12,28,14,18,16,14,12,14,10,18,40]);w2['!freeze']={xSplit:2,ySplit:1};XLSX.utils.book_append_sheet(wb,w2,'Proyek');
+ if(tah.length){const w3=XLSX.utils.json_to_sheet(tah);lebar(w3,[40,12,16,6,34,9,10,13]);XLSX.utils.book_append_sheet(wb,w3,'Tahapan')}
+ const w4=XLSX.utils.json_to_sheet(kec);lebar(w4,[18,14,18,9,10,15,10,20,18]);XLSX.utils.book_append_sheet(wb,w4,'Per Kecamatan');
+ XLSX.writeFile(wb,'laporan-proyek-'+iso(new Date())+'.xlsx');typeof toast==='function'&&toast('Laporan Excel diunduh ('+L.length+' proyek).')}
+const b=document.createElement('button');b.className='btn btn-outline-success';b.id='lapx';b.innerHTML='<i class="bi bi-file-earmark-bar-graph"></i> Laporan Excel';b.title='Laporan lengkap: skor kesehatan, tahapan, per kecamatan';ex.after(b);b.onclick=laporan;
+/* ekspor biasa: tahapan & vol kini ditulis sebagai teks JSON (bukan "[object Object]") */
+ex.onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.map(({riwayat,galeri,tahap,vol,...p})=>({...p,tahap:tahap&&tahap.length?JSON.stringify(tahap):'',vol:vol?JSON.stringify(vol):'',jumlahFoto:(galeri||[]).length}))),'proyek');XLSX.writeFile(wb,'proyek.xlsx')};
+})();

@@ -169,3 +169,18 @@ Presentasi otomatis berpemandu (±2 menit, 9 langkah) yang menjalankan fitur-fit
 - Mulai dari tombol kuning **Demo untuk Juri** di Beranda, atau buka `/?juri=1` agar langsung berjalan.
 - Suara membutuhkan satu interaksi pengguna (tombol mulai); bila suara tidak tersedia, demo tetap berjalan dengan teks. Durasi tiap langkah menyesuaikan panjang narasi.
 File: `assets/pub-demo.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-26`.
+
+## v3.25 — ASISTEN SUARA
+Tombol mikrofon 🎙️ di samping *Tanya Pantas*: **bicara ke aplikasi** (pengenalan suara `id-ID`, teks muncul langsung saat berbicara) dan **jawaban dibacakan** (sintesis suara). Mode **∞ suara** di kepala jendela obrolan membuat mikrofon menyala kembali setelah tiap jawaban (percakapan tanpa sentuhan).
+- **Perintah ucap/ketik** (juga berlaku bila diketik di Tanya Pantas): "jalankan simulasi badai ekstrem", "siaga hujan 100 mm", "mesin waktu", "rute kunjungan", "tur proyek", "zona risiko", "ukur jarak", "mode TV", "laporan mingguan", "kalender", "demo juri".
+- **Pertanyaan baru**: "proyek paling kritis" (skor kesehatan + alasan), "proyek mandek", "tahapan"/"tahap mekanikal" (posisi tahapan rumah pompa & drainase). Awalan "Pantas, …" diabaikan.
+- Pengenalan suara membutuhkan Chrome/Edge/Safari terbaru, HTTPS, izin mikrofon, dan koneksi internet (diproses penyedia peramban). Tanpa itu, perintah tetap berfungsi bila diketik. File: `assets/pub-suara.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-27`.
+
+## v3.26 — Laporan Excel lengkap (admin)
+Tombol hijau **Laporan Excel** di toolbar admin mengunduh `laporan-proyek-TANGGAL.xlsx` (sesuai wilayah admin) berisi empat lembar: **Ringkasan** (rata-rata & tertimbang nilai, hitungan status, mandek, rata-rata skor), **Proyek** (deviasi, status, **skor kesehatan & label**, **tahap saat ini**, progres dari tahapan, panjang terpasang, sisa hari, **hari tanpa kemajuan**), **Tahapan** (satu baris per tahap tiap proyek), dan **Per Kecamatan** (diurutkan dari progres terendah). Siap dilampirkan ke laporan dinas. Ekspor XLSX biasa kini menulis `tahap`/`vol` sebagai teks JSON (sebelumnya terbaca `[object Object]`). Tanpa perubahan server; cache service worker `pantas-v3-28`.
+
+## v3.27 — MODE AR LAPANGAN
+Realitas tertambah di peramban HP: **kamera belakang** menjadi latar, lalu proyek di sekitar muncul sebagai kartu melayang sesuai **arah kompas** dan **jarak GPS** (nama, jarak, progres, status berwarna; makin jauh makin kecil & pudar, kartu bertumpuk disusun otomatis). Dilengkapi **radar mini** berputar, pilihan radius (500 m–5 km), dan kartu detail saat kartu diketuk (progres, tahap saat ini, skor kesehatan, tombol **Rute** ke Google Maps dan **Detail**).
+- **Tanpa sensor/kamera** (laptop, izin ditolak, sensor arah tidak ada): otomatis **mode simulasi** — latar gradien, lokasi di pusat sebaran proyek, geser layar / tombol ← → untuk memutar arah. Tombol ⟲ mengalihkan manual. Cocok untuk demo di laptop juri.
+- Butuh HTTPS dan izin kamera, lokasi, dan sensor gerak (iOS meminta izin sensor saat tombol diketuk). Gunakan HP dalam posisi tegak (potret). Akurasi bergantung GPS dan kompas perangkat; tidak ada data yang dikirim ke server.
+- Akses: tombol teal *Mode AR Lapangan* di Beranda. File: `assets/pub-ar.js|css`; tanpa perubahan server. Cache service worker `pantas-v3-29`.

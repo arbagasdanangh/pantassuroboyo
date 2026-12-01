@@ -1,0 +1,14 @@
+/* v3.25 — Asisten suara & perintah ucap untuk Tanya Pantas */
+.vm-fab{position:fixed;bottom:calc(var(--nav,0px) + var(--sab,0px) + 14px);left:176px;z-index:900;width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#0a2463);color:#fff;box-shadow:0 6px 20px #0004;cursor:pointer;display:grid;place-items:center;font-size:1.15rem}
+.vm-fab.on{background:linear-gradient(135deg,#ef4444,#b91c1c);animation:vmp 1.3s ease-out infinite}
+@keyframes vmp{0%{box-shadow:0 0 0 0 #ef4444aa}100%{box-shadow:0 0 0 18px #ef444400}}
+.vm-fab .w{display:none;gap:2px;height:20px;align-items:center}.vm-fab.on .w{display:flex}.vm-fab.on .m{display:none}
+.vm-fab .w i{width:3px;height:6px;border-radius:2px;background:#fff;animation:vmw .8s ease-in-out infinite}
+.vm-fab .w i:nth-child(2){animation-delay:.1s}.vm-fab .w i:nth-child(3){animation-delay:.2s}.vm-fab .w i:nth-child(4){animation-delay:.3s}.vm-fab .w i:nth-child(5){animation-delay:.4s}
+@keyframes vmw{50%{height:20px}}
+.vm-live{position:fixed;left:16px;bottom:calc(var(--nav,0px) + var(--sab,0px) + 68px);z-index:960;max-width:min(420px,calc(100vw - 32px));padding:9px 14px;border-radius:14px;background:#0a2463;color:#fff;font-size:.9rem;box-shadow:0 8px 24px #0005;display:none}
+.vm-live.on{display:block}.vm-live small{display:block;opacity:.7;font-size:.7rem;margin-bottom:2px}
+.bot-h .vm-cv{margin-left:auto;margin-right:2px;border:1px solid #ffffff55;border-radius:8px;font-size:.78rem;padding:2px 8px}.bot-h .vm-cv.on{background:#f5b700;color:#0a2463;border-color:transparent;font-weight:800}
+.bot-h .vm-cv+button{margin-left:0}
+body.dm-on .vm-fab,body.dm-on .vm-live{display:none!important}
+@media(prefers-reduced-motion:reduce){.vm-fab.on,.vm-fab .w i{animation:none}}
