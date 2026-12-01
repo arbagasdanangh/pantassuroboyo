@@ -33,6 +33,7 @@
  #plus>.ldb{order:9;grid-column:span 6}
  #plus>.prj{order:9;grid-column:span 6}
  #plus>.ang,#plus>.mov,#plus>.rmd,#plus>.syk{order:9;grid-column:span 6}
+ #plus>.sim,#plus>.adu,#plus>.lpk,#plus>.tas{order:9;grid-column:span 6}
  #plus>.pgrid{order:10}
 
  #plus>.bdbtn,#plus>.pdbtn,#plus>.arbtn,#plus>.demobtn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:84px;transition:transform .15s,box-shadow .15s}
@@ -44,5 +45,5 @@
 @media(min-width:900px) and (max-width:1180px){
  #plus>.bdbtn,#plus>.pdbtn,#plus>.arbtn,#plus>.demobtn{grid-column:span 6}
  #plus>.calbtn,#plus>.lprbtn,#plus>.tvbtn{grid-column:span 12}
- #plus>.wgt,#plus>.thw,#plus>.mdk,#plus>.hsw,#plus>.ldb,#plus>.prj,#plus>.ang,#plus>.mov,#plus>.rmd,#plus>.syk{grid-column:span 12}
+ #plus>.wgt,#plus>.thw,#plus>.mdk,#plus>.hsw,#plus>.ldb,#plus>.prj,#plus>.ang,#plus>.mov,#plus>.rmd,#plus>.syk,#plus>.sim,#plus>.adu,#plus>.lpk,#plus>.tas{grid-column:span 12}
 }
