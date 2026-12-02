@@ -7,7 +7,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <script>try{var t=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}</script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
-<link href="assets/app.css" rel="stylesheet"><link href="assets/admin-plus.css" rel="stylesheet">
+<link href="assets/app.css" rel="stylesheet"><link href="assets/admin-plus.css" rel="stylesheet"><link href="assets/admin-warga.css" rel="stylesheet">
 </head><body>
 
 <!-- LOGIN -->
@@ -29,6 +29,9 @@
   <nav class="nav flex-column gap-1">
    <a class="nav-link active" data-v="dash"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
    <a class="nav-link" data-v="list"><i class="bi bi-list-task me-2"></i>Daftar Proyek</a>
+   <a class="nav-link" data-v="lapor"><i class="bi bi-megaphone me-2"></i>Laporan Warga <span class="badge rounded-pill text-bg-danger d-none" id="lpn"></span></a>
+   <a class="nav-link" data-v="pompa"><i class="bi bi-lightning-charge me-2"></i>Status Pompa</a>
+   <a class="nav-link" data-v="jadwal"><i class="bi bi-wrench-adjustable me-2"></i>Jadwal Pemeliharaan</a>
    <a class="nav-link d-none" data-v="admins" data-su><i class="bi bi-people me-2"></i>Kelola Admin</a>
    <a class="nav-link d-none" data-v="log" data-su><i class="bi bi-clock-history me-2"></i>Log Aktivitas</a>
    <a class="nav-link" data-v="akun"><i class="bi bi-person-gear me-2"></i>Akun Saya</a>
@@ -63,6 +66,23 @@
    <div class="row g-3 mt-0"><div class="col-12"><div class="card p-3"><div class="fw-bold mb-1">Tren Progres Rata-rata</div><div class="small text-muted mb-2">Dihitung dari riwayat pembaruan seluruh proyek.</div><div id="trend"></div></div></div></div>
    <div class="row g-3 mt-0"><div class="col-12"><div class="card p-3"><div class="d-flex flex-wrap align-items-center gap-2 mb-2"><div class="fw-bold me-auto">Laporan Ringkas</div><button class="btn btn-sm btn-outline-primary" id="lcp"><i class="bi bi-clipboard"></i> Salin</button><a class="btn btn-sm btn-outline-success" id="lwa" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Kirim WhatsApp</a></div><pre id="lap" class="small mb-0" style="white-space:pre-wrap;font-family:inherit"></pre></div></div></div>
   </section>
+
+  <section id="v-lapor" class="d-none"><div class="card p-3">
+   <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Laporan Warga <span class="badge bg-primary rounded-pill" id="lpc"></span></div>
+    <select id="lps" class="form-select w-auto" aria-label="Filter status"><option value="">Semua status</option><option value="baru">Baru</option><option value="diverifikasi">Terverifikasi</option><option value="diproses">Diproses</option><option value="selesai">Selesai</option><option value="ditolak">Ditolak</option></select>
+    <select id="lpj" class="form-select w-auto" aria-label="Filter jenis"><option value="">Semua jenis</option><option value="banjir">Genangan / banjir</option><option value="tersumbat">Saluran tersumbat</option><option value="rusak">Kerusakan</option><option value="lain">Lainnya</option></select>
+    <input id="lpq" type="search" class="form-control w-auto" placeholder="Cari kode / uraian…" aria-label="Cari laporan"><button class="btn btn-outline-secondary" id="lpr" aria-label="Muat ulang laporan"><i class="bi bi-arrow-clockwise"></i></button></div>
+   <div id="lpl"></div>
+   <div class="small text-muted mt-3"><i class="bi bi-info-circle"></i> Laporan baru tidak tampil di situs publik. Setelah status <b>Terverifikasi</b>, <b>Diproses</b>, atau <b>Selesai</b>, laporan (tanpa kontak) muncul di peta dan fotonya dapat dilihat publik. Admin berwilayah hanya melihat laporan di kecamatannya.</div>
+  </div></section>
+
+  <section id="v-pompa" class="d-none"><div class="card p-3">
+   <div class="fw-bold mb-1">Status Operasional Rumah Pompa</div><div class="small text-muted mb-3">Untuk rumah pompa yang sudah selesai (progres 100%). Perubahan langsung tersimpan dan tampil di situs publik beserta riwayatnya.</div>
+   <div id="pml"></div></div></section>
+
+  <section id="v-jadwal" class="d-none"><div class="card p-3">
+   <div class="fw-bold mb-1">Jadwal Pemeliharaan</div><div class="small text-muted mb-3">Jadwal pengerukan saluran, perbaikan, dan uji coba pompa. Langsung tampil di Beranda situs publik. Admin berwilayah hanya mengelola jadwal di kecamatannya.</div>
+   <div id="jdf"></div><div id="jdl"></div></div></section>
 
   <section id="v-admins" class="d-none"><div class="card p-3">
    <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Akun Admin <span class="badge bg-primary rounded-pill" id="adn"></span></div><button class="btn btn-primary" id="adadd"><i class="bi bi-person-plus"></i> Tambah Admin</button></div>
@@ -183,9 +203,9 @@ $('#eye').onclick=()=>{const i=$('#lp');i.type=i.type=='password'?'text':'passwo
 $('#out').onclick=async()=>{await api('/api/auth',{method:'DELETE'});SES=null;D=[];showLogin()};
 $('#burger').onclick=()=>$('#side').classList.toggle('open');
 function goto(v){document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('active',x.dataset.v==v));
- ['dash','list','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
+ ['dash','list','lapor','pompa','jadwal','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
  $('#ttl').textContent=document.querySelector(`[data-v="${v}"]`).textContent.trim();$('#side').classList.remove('open');
- if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
+ if(v=='lapor')loadLapor();if(v=='pompa')loadPompa();if(v=='jadwal')loadJadwal();if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
 document.querySelectorAll('[data-v]').forEach(a=>a.onclick=()=>goto(a.dataset.v));
 async function simpan(konfirmasi){const b=$('#save');b.disabled=true;
  try{const r=await api('/api/proyek'+(konfirmasi?'?hapusSemua=1':''),{method:'PUT',body:JSON.stringify(D)});const j=await r.json();
@@ -383,4 +403,4 @@ $('#pwf').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/auth
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 initTema();
  init();
-</script><script src="assets/admin-plus.js"></script></body></html>
+</script><script src="assets/admin-plus.js"></script><script src="assets/admin-warga.js"></script><script src="assets/admin-pompa.js"></script><script src="assets/admin-jadwal.js"></script></body></html>

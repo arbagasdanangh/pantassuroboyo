@@ -211,3 +211,23 @@ Kamera HP dipakai sebagai **alat ukur lapangan** untuk memeriksa apakah progres 
 - **Tanpa sensor** (laptop): mode simulasi — geser layar / tombol panah untuk memutar & miring, Enter mengunci titik.
 - Catatan akurasi: sensor kemiringan HP ±1° (jarak ukur ideal 5–30 m); GPS ±5–10 m. Ini alat **pemeriksa awal**, bukan pengganti opname/volume resmi.
 - File: `assets/pub-pindai.js|css`; tanpa perubahan server/data. Foto mentah pembanding disimpan di IndexedDB perangkat. Cache service worker `pantas-v3-32`.
+
+## v3.37 — LAPORAN WARGA
+Warga kini bisa **melapor langsung** genangan/banjir, saluran tersumbat, atau kerusakan saluran/rumah pompa — lengkap lokasi dan foto — dan petugas menanggapinya dari panel admin. Ini fitur pertama yang menerima masukan dari publik.
+- **Publik** (tombol merah *Lapor Warga* di Beranda, atau `/?lapor=1`): pilih jenis, tulis uraian, tentukan lokasi (ketuk peta mini, geser penanda, atau *Lokasi saya*), foto opsional (dikompres di peramban, maks. ±800 KB), kontak opsional. Setelah terkirim warga mendapat **kode `LP-XXXXXX`** untuk memantau status. Tab **Laporan saya** (tersimpan di perangkat) menampilkan status + tanggapan petugas dan memberi tahu bila status berubah. Tombol megafon di peta menampilkan **laporan yang sudah terverifikasi** sebagai penanda berwarna (selesai dipudarkan).
+- **Admin** (menu *Laporan Warga*, lencana jumlah laporan baru): filter status/jenis/pencarian, foto, tautan Google Maps, **proyek terdekat** (≤3 km) dari lokasi laporan, ubah status (Baru → Terverifikasi → Diproses → Selesai / Ditolak), tulis tanggapan, hapus. Admin berwilayah hanya melihat laporan di kecamatannya; semua perubahan tercatat di Log Aktivitas.
+- **Server** (`api/laporan.js`, data `laporan.json` + foto `lapor/<id>` di Blob privat): validasi jenis/uraian/lokasi (harus di sekitar Surabaya), cek isi file foto (bukan SVG/HTML), **batas 3 laporan/jam dan 8/hari per perangkat** (IP di-hash), penolakan laporan ganda, kolom jebakan anti-bot, dan maksimal 1.500 laporan tersimpan. Laporan **baru** tidak pernah tampil publik; foto, uraian, dan tanggapan baru tampil setelah diverifikasi. Kontak hanya terlihat admin.
+- Tidak ada Environment Variable baru. Muat ulang situs dua kali agar service worker `pantas-v3-37` aktif. File: `api/laporan.js`, `assets/pub-warga.js|css`, `assets/admin-warga.js|css`; hapus baris `<link>`/`<script>` terkait untuk menonaktifkan.
+- Catatan: pada trafik besar, pertimbangkan database sungguhan (Redis/KV/Postgres) dan CAPTCHA; penyimpanan berbasis satu berkas JSON cocok untuk skala puluhan laporan per hari.
+
+## v3.38 — STATUS OPERASIONAL RUMAH POMPA
+Rumah pompa yang sudah selesai dibangun belum tentu berfungsi. Fitur ini memantau **apakah pompa benar-benar siap beroperasi**.
+- **Admin** (menu *Status Pompa*): untuk tiap rumah pompa berprogres 100% pilih status **Beroperasi / Siaga / Gangguan / Mati** plus keterangan singkat; langsung tersimpan. Admin berwilayah hanya mengubah pompa di kecamatannya (dicek di server); tiap perubahan masuk Log Aktivitas.
+- **Publik**: kartu *Status Rumah Pompa* di Beranda (hitungan per status, daftar pompa bergangguan/mati diurutkan dari yang terlama, ketuk untuk membuka detail) dan panel *Status operasional* di detail rumah pompa dengan keterangan, waktu pembaruan, dan **riwayat 10 perubahan terakhir**.
+- **Server**: `api/pompa.js` (GET publik, PUT admin), data `pompa.json` di Blob privat. Tidak ada Environment Variable baru. File: `assets/pub-pompa.js|css`, `assets/admin-pompa.js`. Cache service worker `pantas-v3-38`.
+
+## v3.39 — JADWAL PEMELIHARAAN SALURAN & POMPA
+Warga dan petugas bisa melihat **kapan dan di mana** pengerukan saluran, perbaikan, atau uji coba pompa dilakukan.
+- **Admin** (menu *Jadwal Pemeliharaan*): tambah/ubah/hapus jadwal — judul, jenis (pengerukan, perbaikan, uji coba pompa, lainnya), status (terjadwal, berlangsung, selesai, dibatalkan), kecamatan, lokasi, tanggal mulai–selesai, catatan untuk warga. Admin berwilayah hanya mengelola kecamatannya (dicek di server); semua perubahan masuk Log Aktivitas.
+- **Publik**: kartu *Jadwal Pemeliharaan* di Beranda (jumlah berlangsung / 7 hari ke depan, 3 jadwal teratas; **Kecamatan Saya** diutamakan), dialog daftar lengkap dengan filter kecamatan, dan tombol **tambah ke kalender** (.ics) per jadwal. Jadwal selesai/dibatalkan/lewat otomatis disembunyikan.
+- **Server**: `api/jadwal.js` (GET publik; POST/PUT/DELETE admin; validasi tanggal, maks. 600 jadwal), data `jadwal.json` di Blob privat. Tanpa Environment Variable baru. File: `assets/pub-jadwal.js|css`, `assets/admin-jadwal.js`. Cache service worker `pantas-v3-39`.
