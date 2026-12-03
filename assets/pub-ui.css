@@ -1,0 +1,55 @@
+/* v3.41 — Tampilan baru situs publik (dimuat setelah desktop-fix.css) */
+:root{--r:18px;--ease:cubic-bezier(.2,.7,.2,1)}
+/* header kaca */
+.top{background:linear-gradient(180deg,#0a2463ee,#0a2463cc)!important;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 #ffffff14,0 8px 24px #0a246333}
+.brand i{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;border-radius:12px;padding:8px;box-shadow:0 4px 12px #2563eb66}
+.ib{transition:transform .2s var(--ease),background .2s}.ib:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,#f5b700,#fb923c)!important;box-shadow:0 4px 14px #f5b70066;transition:transform .2s var(--ease),box-shadow .2s}.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 20px #f5b70080}
+/* hero hidup */
+.hero{background:radial-gradient(circle at 12% 90%,#06b6d455 0,transparent 42%),radial-gradient(circle at 88% 10%,#60a5fa 0,transparent 46%),linear-gradient(135deg,#071a4d,#1d4ed8 70%,#2563eb)!important}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1.2' fill='%23fff' fill-opacity='.18'/%3E%3C/svg%3E");opacity:.7;pointer-events:none}
+.hero h1{text-shadow:0 2px 24px #0a246366}.hero .tag{opacity:.92}
+/* kartu statistik */
+.stat{transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;border:1px solid var(--line)!important}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--lift)}.stat .ic{box-shadow:0 6px 14px #0a246333}
+/* tombol utama konsisten */
+.btn{transition:transform .2s var(--ease),box-shadow .2s,background .2s,border-color .2s}.btn:hover{transform:translateY(-1px)}
+.btn:active,.ib:active,.stat:active{transform:scale(.97)}
+.search input{transition:box-shadow .25s}.search input:focus{box-shadow:0 0 0 3px #1d4ed855,var(--shadow)}
+.mapcard,.panel{border:1px solid var(--line)}
+/* nav bawah: penanda aktif */
+.bnav{background:color-mix(in srgb,var(--card) 88%,transparent)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top-color:transparent!important;box-shadow:0 -6px 24px #0a24631f}
+.bnav button{position:relative;transition:color .2s}.bnav button.on::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--blue)}
+.bnav button.on i{transform:translateY(-1px) scale(1.08)}.bnav i{transition:transform .25s var(--ease)}
+/* ===== Pusat Fitur: tile ===== */
+#plus::before{display:flex!important;align-items:center;gap:10px;font-size:1.2rem!important}
+#plus::after{display:none}
+.ux-tiles{grid-column:1/-1!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0!important}
+@media(min-width:700px){.ux-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px){.ux-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ux-tiles>.btn,.ux-tiles>button{all:unset;box-sizing:border-box;position:relative;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;min-height:92px;padding:12px 12px 12px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:800;font-size:.84rem;line-height:1.2;color:var(--ink);cursor:pointer;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;margin:0!important;grid-column:auto!important;order:0!important;text-align:left;width:auto!important}
+.ux-tiles>button:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:var(--blue)}.ux-tiles>button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ux-tiles>button>i:first-child,.ux-tiles>button>.bi:first-child{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:1.15rem;color:#fff;background:linear-gradient(135deg,var(--t1,#2563eb),var(--t2,#06b6d4));box-shadow:0 6px 14px color-mix(in srgb,var(--t1,#2563eb) 40%,transparent);margin-bottom:auto}
+.ux-tiles>button:nth-child(6n+1){--t1:#f59e0b;--t2:#ef4444}.ux-tiles>button:nth-child(6n+2){--t1:#2563eb;--t2:#06b6d4}.ux-tiles>button:nth-child(6n+3){--t1:#10b981;--t2:#14b8a6}
+.ux-tiles>button:nth-child(6n+4){--t1:#8b5cf6;--t2:#ec4899}.ux-tiles>button:nth-child(6n+5){--t1:#0ea5e9;--t2:#6366f1}.ux-tiles>button:nth-child(6n){--t1:#f43f5e;--t2:#f97316}
+.ux-tiles>.stybtn{grid-column:span 2!important;background:linear-gradient(135deg,#0a2463,#2563eb)!important;color:#fff!important;border-color:transparent!important}
+.ux-tiles>.stybtn>i:first-child{background:linear-gradient(135deg,#f5b700,#f97316);color:#0a2463}
+.ux-tiles>.wgb{background:linear-gradient(135deg,#b91c1c,#ef4444)!important;color:#fff!important;border-color:transparent!important}.ux-tiles>.wgb>i:first-child{background:#ffffff2e;box-shadow:none}.ux-tiles>.wgb small{opacity:.85;font-weight:600}
+.ux-tiles small{display:block;font-weight:600;opacity:.7}
+/* ===== bagian lipat ===== */
+.ux-g{grid-column:1/-1!important;margin:0!important;border:1px solid var(--line);border-radius:var(--r);background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:var(--shadow);overflow:hidden}
+.ux-g[hidden]{display:none}
+.ux-g>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;min-height:56px}.ux-g>summary::-webkit-details-marker{display:none}
+.ux-g>summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.ux-i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--sky);color:var(--blue);font-size:1.05rem}
+.ux-g>summary b{flex:1;font-size:1rem;font-weight:800}.ux-c{font-style:normal;font-size:.74rem;color:var(--mut);background:var(--sky);border-radius:99px;padding:2px 10px;font-weight:700}
+.ux-ch{transition:transform .3s var(--ease);color:var(--mut)}.ux-g[open]>summary .ux-ch{transform:rotate(180deg)}
+.ux-g[open]>summary{border-bottom:1px solid var(--line)}
+.ux-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;padding:14px;align-items:start}
+.ux-b>*{grid-column:auto!important;order:0!important;margin:0!important;max-width:100%;min-width:0}
+.ux-g[open] .ux-b{animation:uxo .35s var(--ease)}@keyframes uxo{from{opacity:0;transform:translateY(-6px)}}
+.ux-b>.insight,.ux-b>.brf,.ux-b>.kcs,.ux-b>.dini{grid-column:1/-1!important}
+/* FAB asisten lebih halus */
+@media(prefers-reduced-motion:reduce){.stat,.btn,.ux-tiles>button,.ux-g[open] .ux-b{transition:none;animation:none}}
+.ux-tiles>button:not(.wgb)>small{display:none}
+.ux-tiles>.pdbtn,.ux-tiles>.arbtn,.ux-tiles>.demobtn{font-size:.86rem}

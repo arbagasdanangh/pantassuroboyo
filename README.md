@@ -231,3 +231,20 @@ Warga dan petugas bisa melihat **kapan dan di mana** pengerukan saluran, perbaik
 - **Admin** (menu *Jadwal Pemeliharaan*): tambah/ubah/hapus jadwal — judul, jenis (pengerukan, perbaikan, uji coba pompa, lainnya), status (terjadwal, berlangsung, selesai, dibatalkan), kecamatan, lokasi, tanggal mulai–selesai, catatan untuk warga. Admin berwilayah hanya mengelola kecamatannya (dicek di server); semua perubahan masuk Log Aktivitas.
 - **Publik**: kartu *Jadwal Pemeliharaan* di Beranda (jumlah berlangsung / 7 hari ke depan, 3 jadwal teratas; **Kecamatan Saya** diutamakan), dialog daftar lengkap dengan filter kecamatan, dan tombol **tambah ke kalender** (.ics) per jadwal. Jadwal selesai/dibatalkan/lewat otomatis disembunyikan.
 - **Server**: `api/jadwal.js` (GET publik; POST/PUT/DELETE admin; validasi tanggal, maks. 600 jadwal), data `jadwal.json` di Blob privat. Tanpa Environment Variable baru. File: `assets/pub-jadwal.js|css`, `assets/admin-jadwal.js`. Cache service worker `pantas-v3-39`.
+
+## v3.40 — PENGUMUMAN RESMI
+Spanduk di puncak situs publik untuk **info darurat, imbauan, atau pemberitahuan** dari pemerintah kota/petugas (mis. "Hujan lebat — hindari underpass", "Pompa X sedang diperbaiki").
+- **Admin** (menu *Pengumuman*): judul, isi, tingkat (**Info** biru / **Waspada** oranye / **Darurat** merah berdenyut), untuk seluruh kota atau satu kecamatan, dan batas waktu tayang (maks. 90 hari; otomatis hilang setelahnya). Pengumuman seluruh kota hanya untuk superuser/admin tanpa batas wilayah; admin berwilayah hanya untuk kecamatannya (dicek di server). Tercatat di Log Aktivitas.
+- **Publik**: maksimal 3 spanduk, diurutkan dari tingkat tertinggi lalu **Kecamatan Saya**; bisa ditutup per pengumuman (diingat di perangkat), muncul kembali bila ada yang baru. Segar tiap 5 menit.
+- **Server**: `api/info.js`, data `info.json` di Blob privat. Tanpa Environment Variable baru. File: `assets/pub-info.js|css`, `assets/admin-info.js`. Cache service worker `pantas-v3-40`.
+
+## v3.41 — PANTAS STORY + tampilan baru (publik, admin, superuser)
+**Fitur baru — Pantas Story** (`assets/pub-story.js|css`): rangkuman kota ala *story* layar penuh (7–8 slide: progres rata-rata, status proyek, rumah pompa & status operasional, proyek paling perlu dikejar, kecamatan terdepan, jadwal & laporan warga, ajakan melapor). Ketuk kanan/kiri, **tahan untuk jeda**, geser ke bawah/Esc untuk keluar, angka berhitung naik, bisa **dibagikan**. Buka dari tombol di hero, tile *Story Kota*, atau `/?story=1`. Memakai data yang sudah ada (tanpa server baru).
+
+**Publik** (`assets/pub-ui.js|css`): Beranda yang tadinya satu halaman ±7.700 px berisi puluhan kartu bertumpuk kini dikelompokkan menjadi **Pusat Fitur** (tile berikon: Story, Lapor Warga, Kalender, AR, Pindai, dll.) dan **bagian lipat** — *Sorotan hari ini* (terbuka), *Peringatan & operasional*, *Analisis & peringkat*, *Untuk warga* (keadaan buka/tutup diingat). Tinggi Beranda ponsel turun ±60%. Ditambah header kaca, hero bertekstur, kartu statistik yang terangkat saat disentuh, navigasi bawah dengan penanda aktif, dan fokus keyboard yang jelas. Modul lama tidak diubah — kartu hanya dipindahkan (hapus dua baris `<link>/<script>` `pub-ui` untuk kembali ke tata letak lama).
+
+**Admin & Superuser** (`assets/admin-ui.js|css`): layar login baru (logo, kaca, latar bergerak); sidebar dengan label grup (Utama · Operasional & warga · Superuser · Akun) dan penanda aktif bergradasi; **dashboard baru** dengan sapaan sesuai jam (WIB), nama, dan peran.
+- **Superuser**: tema indigo + lencana permata, **Pusat Komando** — admin aktif, laporan baru, pengumuman tayang, jadwal 7 hari, *Perlu dikerjakan*, dan **Aktivitas terbaru** (6 entri log).
+- **Admin**: lencana wilayah kerja, ringkasan proyek di wilayahnya (jumlah, rata-rata progres, laporan, jadwal), *Perlu dikerjakan* dan tips cepat.
+- Daftar tugas dihitung otomatis: laporan warga belum diverifikasi, proyek terlambat tanpa catatan, proyek mandek ≥30 hari, proyek lewat target, rumah pompa selesai yang belum dilaporkan statusnya — tiap baris langsung membuka halaman terkait.
+Cache service worker `pantas-v3-41`.

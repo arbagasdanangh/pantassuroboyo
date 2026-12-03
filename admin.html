@@ -7,7 +7,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <script>try{var t=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}</script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
-<link href="assets/app.css" rel="stylesheet"><link href="assets/admin-plus.css" rel="stylesheet"><link href="assets/admin-warga.css" rel="stylesheet">
+<link href="assets/app.css" rel="stylesheet"><link href="assets/admin-plus.css" rel="stylesheet"><link href="assets/admin-warga.css" rel="stylesheet"><link href="assets/admin-ui.css" rel="stylesheet">
 </head><body>
 
 <!-- LOGIN -->
@@ -32,6 +32,7 @@
    <a class="nav-link" data-v="lapor"><i class="bi bi-megaphone me-2"></i>Laporan Warga <span class="badge rounded-pill text-bg-danger d-none" id="lpn"></span></a>
    <a class="nav-link" data-v="pompa"><i class="bi bi-lightning-charge me-2"></i>Status Pompa</a>
    <a class="nav-link" data-v="jadwal"><i class="bi bi-wrench-adjustable me-2"></i>Jadwal Pemeliharaan</a>
+   <a class="nav-link" data-v="info"><i class="bi bi-megaphone-fill me-2"></i>Pengumuman</a>
    <a class="nav-link d-none" data-v="admins" data-su><i class="bi bi-people me-2"></i>Kelola Admin</a>
    <a class="nav-link d-none" data-v="log" data-su><i class="bi bi-clock-history me-2"></i>Log Aktivitas</a>
    <a class="nav-link" data-v="akun"><i class="bi bi-person-gear me-2"></i>Akun Saya</a>
@@ -83,6 +84,10 @@
   <section id="v-jadwal" class="d-none"><div class="card p-3">
    <div class="fw-bold mb-1">Jadwal Pemeliharaan</div><div class="small text-muted mb-3">Jadwal pengerukan saluran, perbaikan, dan uji coba pompa. Langsung tampil di Beranda situs publik. Admin berwilayah hanya mengelola jadwal di kecamatannya.</div>
    <div id="jdf"></div><div id="jdl"></div></div></section>
+
+  <section id="v-info" class="d-none"><div class="card p-3">
+   <div class="fw-bold mb-1">Pengumuman Resmi</div><div class="small text-muted mb-3">Tampil sebagai spanduk di puncak situs publik sampai batas waktu yang ditentukan (maks. 90 hari). Pengumuman <b>seluruh kota</b> hanya dapat dibuat superuser atau admin tanpa batas wilayah.</div>
+   <div id="inf-f"></div><div id="inf-l"></div></div></section>
 
   <section id="v-admins" class="d-none"><div class="card p-3">
    <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Akun Admin <span class="badge bg-primary rounded-pill" id="adn"></span></div><button class="btn btn-primary" id="adadd"><i class="bi bi-person-plus"></i> Tambah Admin</button></div>
@@ -203,9 +208,9 @@ $('#eye').onclick=()=>{const i=$('#lp');i.type=i.type=='password'?'text':'passwo
 $('#out').onclick=async()=>{await api('/api/auth',{method:'DELETE'});SES=null;D=[];showLogin()};
 $('#burger').onclick=()=>$('#side').classList.toggle('open');
 function goto(v){document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('active',x.dataset.v==v));
- ['dash','list','lapor','pompa','jadwal','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
+ ['dash','list','lapor','pompa','jadwal','info','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
  $('#ttl').textContent=document.querySelector(`[data-v="${v}"]`).textContent.trim();$('#side').classList.remove('open');
- if(v=='lapor')loadLapor();if(v=='pompa')loadPompa();if(v=='jadwal')loadJadwal();if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
+ if(v=='lapor')loadLapor();if(v=='pompa')loadPompa();if(v=='jadwal')loadJadwal();if(v=='info')loadInfo();if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
 document.querySelectorAll('[data-v]').forEach(a=>a.onclick=()=>goto(a.dataset.v));
 async function simpan(konfirmasi){const b=$('#save');b.disabled=true;
  try{const r=await api('/api/proyek'+(konfirmasi?'?hapusSemua=1':''),{method:'PUT',body:JSON.stringify(D)});const j=await r.json();
@@ -403,4 +408,4 @@ $('#pwf').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/auth
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 initTema();
  init();
-</script><script src="assets/admin-plus.js"></script><script src="assets/admin-warga.js"></script><script src="assets/admin-pompa.js"></script><script src="assets/admin-jadwal.js"></script></body></html>
+</script><script src="assets/admin-plus.js"></script><script src="assets/admin-warga.js"></script><script src="assets/admin-pompa.js"></script><script src="assets/admin-jadwal.js"></script><script src="assets/admin-info.js"></script><script src="assets/admin-ui.js"></script></body></html>
