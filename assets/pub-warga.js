@@ -115,7 +115,7 @@ const kartu=r=>`<div class="wg-c"><div class="wg-ch"><b><i class="bi ${(J[r.jeni
  ${r.tanggapan?`<div class="wg-tg"><b>Tanggapan petugas</b>${esc(r.tanggapan)}</div>`:''}</div>`;
 async function cek(){
  const b=q('.wg-b',dlg);
- b.innerHTML=`<form class="wg-r wg-cf" novalidate><input id="wg-kd" placeholder="Masukkan kode, mis. LP-AB12CD" maxlength="9" autocapitalize="characters" aria-label="Kode laporan"><button class="wg-s">Cek</button></form><div class="wg-e" role="alert" hidden></div><div id="wg-ls"></div>`;
+ b.innerHTML=lencana()+`<form class="wg-r wg-cf" novalidate><input id="wg-kd" placeholder="Masukkan kode, mis. LP-AB12CD" maxlength="9" autocapitalize="characters" aria-label="Kode laporan"><button class="wg-s">Cek</button></form><div class="wg-e" role="alert" hidden></div><div id="wg-ls"></div>`;
  const out=q('#wg-ls',b),err=q('.wg-e',b);
  q('.wg-cf',b).onsubmit=async e=>{e.preventDefault();err.hidden=true;
   const k=q('#wg-kd',b).value.trim().toUpperCase();
@@ -128,6 +128,21 @@ async function cek(){
  out.innerHTML=R.map((r,i)=>r?kartu(r):`<div class="wg-c"><div class="wg-m">${esc(a[i].kode)} — belum dapat dimuat.</div></div>`).join('');
  simpan(a.map((x,i)=>R[i]?{...x,s:R[i].status,u:R[i].tanggapan}:x))}
 
+/* ---------- konfirmasi "saya juga terdampak" + lencana ---------- */
+const KON=()=>{try{return JSON.parse(ls('pantas-kon')||'[]')}catch(e){return[]}};
+function pasangKon(b,r){
+ if(KON().includes(r.id)){b.disabled=true;b.classList.add('on');b.firstElementChild.nextSibling&&0}
+ b.onclick=async()=>{b.disabled=true;
+  try{const x=await fetch('/api/laporan?konfirmasi='+encodeURIComponent(r.id),{method:'POST'}),j=await x.json();
+   if(x.ok){r.kon=j.kon;b.querySelector('span').textContent=j.kon;b.classList.add('on');const a=KON();if(!a.includes(r.id)){a.push(r.id);ls('pantas-kon',JSON.stringify(a.slice(-200)))}}
+   else{b.disabled=false;toast(j.error||'Gagal mengirim.')}}
+  catch(e){b.disabled=false;toast('Tidak ada koneksi.')}}}
+const LV=[[0,'Warga Pemula','bi-seedling'],[3,'Pengamat Saluran','bi-binoculars-fill'],[9,'Penjaga Kota','bi-shield-fill-check'],[20,'Pahlawan Banjir','bi-trophy-fill']];
+function lencana(){
+ const poin=SAVED().length*3+KON().length;let k=0;LV.forEach((l,i)=>{if(poin>=l[0])k=i});
+ const n=LV[k+1],pct=n?Math.round((poin-LV[k][0])/(n[0]-LV[k][0])*100):100;
+ return `<div class="wg-bd"><span class="wg-bi"><i class="bi ${LV[k][2]}"></i></span><div><b>${esc(LV[k][1])}</b><small>${poin} poin · laporan +3, dukungan +1</small><div class="wg-pb"><i style="width:${pct}%"></i></div><small>${n?`${n[0]-poin} poin lagi menuju ${esc(n[1])}`:'Level tertinggi tercapai. Terima kasih!'}</small></div></div>`}
+
 /* ---------- lapisan peta: laporan terverifikasi ---------- */
 let lay=null,data=null,aktif=false,btn=null;
 async function muatPublik(){
@@ -139,7 +154,8 @@ function gambarLay(){
  (data||[]).forEach(r=>{
   const [l,ic,c]=J[r.jenis]||J.lain,[sl,sc]=SL[r.status]||SL.baru;
   const m=L.marker([r.lat,r.lng],{icon:L.divIcon({className:'wg-pin',html:`<span style="background:${c};${r.status==='selesai'?'opacity:.55':''}"><i class="bi ${ic}"></i></span>`,iconSize:[30,30],iconAnchor:[15,15]})});
-  m.bindPopup(`<div class="wg-pop"><b>${esc(l)}</b><span class="wg-st" style="background:${sc}">${esc(sl)}</span><div class="wg-m">${esc(tgl(r.t))}${r.kec?' · Kec. '+esc(r.kec):''}</div>${r.foto?`<img src="/api/laporan?foto=${encodeURIComponent(r.id)}" alt="Foto laporan" loading="lazy">`:''}<p>${esc(r.uraian)}</p>${r.tanggapan?`<p class="wg-tg"><b>Tanggapan</b>${esc(r.tanggapan)}</p>`:''}</div>`,{maxWidth:260});
+  m.bindPopup(`<div class="wg-pop"><b>${esc(l)}</b><span class="wg-st" style="background:${sc}">${esc(sl)}</span><div class="wg-m">${esc(tgl(r.t))}${r.kec?' · Kec. '+esc(r.kec):''}</div>${r.foto?`<img src="/api/laporan?foto=${encodeURIComponent(r.id)}" alt="Foto laporan" loading="lazy">`:''}<p>${esc(r.uraian)}</p>${r.tanggapan?`<p class="wg-tg"><b>Tanggapan</b>${esc(r.tanggapan)}</p>`:''}${r.status!=='selesai'?`<button type="button" class="wg-kon" data-id="${esc(r.id)}"><i class="bi bi-hand-thumbs-up-fill"></i> Saya juga terdampak <span>${+r.kon||0}</span></button>`:`<div class="wg-m">${+r.kon||0} warga melaporkan dampak ini</div>`}</div>`,{maxWidth:260});
+  m.on('popupopen',e=>{const b=e.popup.getElement().querySelector('.wg-kon');if(b)pasangKon(b,r)});
   m.addTo(lay)})}
 async function toggle(on){
  if(typeof map==='undefined'||!map||typeof L==='undefined')return;

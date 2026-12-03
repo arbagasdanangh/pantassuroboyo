@@ -12,12 +12,13 @@ async function muat(quiet){
  try{const r=await api('/api/laporan'),j=await r.json();if(!r.ok){if(!quiet)toast(j.error||'Gagal memuat laporan',1);return}L=j;badge();if(!q('#v-lapor').classList.contains('d-none'))gambar()}
  catch(e){if(!quiet)toast('Gagal terhubung ke server.',1)}}
 window.loadLapor=()=>muat(false);
+const prio=r=>{const w={banjir:3,rusak:2,tersumbat:2,lain:1}[r.jenis]||1,umur=Math.max(0,(Date.now()-Date.parse(r.t))/864e5);return r.status==='selesai'||r.status==='ditolak'?-1:(1+(+r.kon||0))*w+umur*.5};
 function gambar(){
  const s=q('#lps').value,j=q('#lpj').value,t=q('#lpq').value.toLowerCase().trim();
- const X=L.filter(r=>(!s||r.status===s)&&(!j||r.jenis===j)&&(!t||(r.kode+' '+r.uraian+' '+r.kecamatan).toLowerCase().includes(t)));
- q('#lpc').textContent=X.length;
+ const urut=q('#lpo')?q('#lpo').value:'baru';const X=L.filter(r=>(!s||r.status===s)&&(!j||r.jenis===j)&&(!t||(r.kode+' '+r.uraian+' '+r.kecamatan).toLowerCase().includes(t)));
+ if(urut==='prio')X.sort((a,b)=>prio(b)-prio(a));q('#lpc').textContent=X.length;
  q('#lpl').innerHTML=X.length?X.map(r=>{const [jl,ji,jc]=J[r.jenis]||J.lain,[sl,sc]=SL[r.status]||SL.baru,n=dekat(r);
-  return `<div class="lpk card p-3 mb-2" data-id="${esc(r.id)}"><div class="d-flex flex-wrap align-items-center gap-2 mb-1"><b style="color:${jc}"><i class="bi ${ji}"></i> ${esc(jl)}</b><span class="badge text-bg-${sc}">${esc(sl)}</span><span class="small text-muted ms-auto">${esc(r.kode)} · ${esc(wkt(r.t))}</span></div>
+  return `<div class="lpk card p-3 mb-2" data-id="${esc(r.id)}"><div class="d-flex flex-wrap align-items-center gap-2 mb-1"><b style="color:${jc}"><i class="bi ${ji}"></i> ${esc(jl)}</b><span class="badge text-bg-${sc}">${esc(sl)}</span>${r.kon?`<span class="badge text-bg-info" title="Warga yang menyatakan terdampak">👥 ${+r.kon} terdampak</span>`:''}<span class="small text-muted ms-auto">${esc(r.kode)} · ${esc(wkt(r.t))}</span></div>
   <div class="small text-muted mb-2">${r.kecamatan?'Kec. '+esc(r.kecamatan)+' · ':''}<a href="https://www.google.com/maps?q=${r.lat},${r.lng}" target="_blank" rel="noopener"><i class="bi bi-geo-alt"></i> ${(+r.lat).toFixed(5)}, ${(+r.lng).toFixed(5)}</a>${n?` · terdekat: <b>${esc(n.p.nama)}</b> (${n.d<1?Math.round(n.d*1000)+' m':n.d.toFixed(1)+' km'})`:''}${r.kontak?` · <i class="bi bi-person-lines-fill"></i> ${esc(r.kontak)}`:''}</div>
   <div class="d-flex gap-3 flex-wrap">${r.foto?`<a href="/api/laporan?foto=${encodeURIComponent(r.id)}" target="_blank" rel="noopener"><img class="lp-img" src="/api/laporan?foto=${encodeURIComponent(r.id)}" alt="Foto laporan" loading="lazy"></a>`:''}<div class="flex-grow-1" style="min-width:200px;white-space:pre-wrap">${esc(r.uraian)}</div></div>
   <div class="row g-2 mt-2 align-items-start"><div class="col-sm-3"><select class="form-select form-select-sm lp-st" aria-label="Status">${Object.entries(SL).map(([k,[l]])=>`<option value="${k}" ${k===r.status?'selected':''}>${l}</option>`).join('')}</select></div>
@@ -31,7 +32,7 @@ function gambar(){
    catch(x){toast('Gagal terhubung ke server.',1)}b.disabled=false};
   c.querySelector('.lp-dl').onclick=async()=>{if(!confirm('Hapus laporan ini beserta fotonya? Tindakan ini tidak dapat dibatalkan.'))return;
    try{const r=await api('/api/laporan?id='+encodeURIComponent(id),{method:'DELETE'}),j=await r.json();if(r.ok){L=L.filter(x=>x.id!==id);toast('Laporan dihapus.');badge();gambar()}else toast(j.error||'Gagal menghapus',1)}catch(x){toast('Gagal terhubung ke server.',1)}}})}
-['#lps','#lpj'].forEach(s=>q(s).onchange=gambar);q('#lpq').oninput=gambar;q('#lpr').onclick=()=>muat(false);
+['#lps','#lpj'].forEach(s=>q(s).onchange=gambar);q('#lpq').oninput=gambar;if(q('#lpo'))q('#lpo').onchange=gambar;q('#lpr').onclick=()=>muat(false);
 /* lencana laporan baru: muat saat login & tiap 2 menit */
 const _e=window.enter;window.enter=async function(){const r=await _e.apply(this,arguments);muat(true);return r};
 setInterval(()=>{if(typeof SES!=='undefined'&&SES&&!q('#app').classList.contains('d-none'))muat(true)},120000);
