@@ -38,9 +38,9 @@ const kodeBaru = pakai => { for (;;) { const b = crypto.randomBytes(6); const k 
 const bersih = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, n);
 const km = (a, b, c, d) => { const R = 6371, r = x => x * Math.PI / 180, dl = r(c - a), dg = r(d - b); const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 
-const forPublic = r => ({ id: r.id, jenis: r.jenis, lat: +r.lat.toFixed(4), lng: +r.lng.toFixed(4), kec: r.kecamatan, uraian: r.uraian.slice(0, 200), status: r.status, t: r.t, upd: r.upd, foto: !!r.foto, tanggapan: r.tanggapan || '' });
+const forPublic = r => ({ kon: (r.kon || []).length, id: r.id, jenis: r.jenis, lat: +r.lat.toFixed(4), lng: +r.lng.toFixed(4), kec: r.kecamatan, uraian: r.uraian.slice(0, 200), status: r.status, t: r.t, upd: r.upd, foto: !!r.foto, tanggapan: r.tanggapan || '' });
 const forKode = r => ({ kode: r.kode, jenis: r.jenis, kec: r.kecamatan, uraian: r.uraian.slice(0, 200), status: r.status, t: r.t, upd: r.upd, tanggapan: r.tanggapan || '' });
-const forAdmin = r => ({ id: r.id, kode: r.kode, jenis: r.jenis, lat: r.lat, lng: r.lng, kecamatan: r.kecamatan, uraian: r.uraian, kontak: r.kontak || '', foto: r.foto || '', status: r.status, tanggapan: r.tanggapan || '', t: r.t, upd: r.upd, oleh: r.oleh || '', proyekId: r.proyekId || null });
+const forAdmin = r => ({ kon: (r.kon || []).length, id: r.id, kode: r.kode, jenis: r.jenis, lat: r.lat, lng: r.lng, kecamatan: r.kecamatan, uraian: r.uraian, kontak: r.kontak || '', foto: r.foto || '', status: r.status, tanggapan: r.tanggapan || '', t: r.t, upd: r.upd, oleh: r.oleh || '', proyekId: r.proyekId || null });
 const inScope = (s, r) => s.r === 'superuser' || !(s.wilayah || []).length || (s.wilayah || []).includes(r.kecamatan);
 
 module.exports = async (req, res) => {
@@ -77,6 +77,19 @@ module.exports = async (req, res) => {
       const L = (await readJson(FILE, [], false)).filter(r => PUBLIK.has(r.status) &&
         now - Date.parse(r.upd || r.t) < (r.status === 'selesai' ? 14 : 60) * 864e5).slice(0, 300);
       return res.json(L.map(forPublic));
+    }
+    if (req.method === 'POST' && P.has('konfirmasi')) {          /* "Saya juga terdampak": satu suara per perangkat per laporan */
+      const id = P.get('konfirmasi');
+      if (!ID.test(id)) return res.status(400).json({ error: 'ID tidak valid.' });
+      const ip = ipHash(req).slice(0, 10);
+      const out = await lock(async () => {
+        const all = await readJson(FILE, [], true), r = all.find(x => x.id === id);
+        if (!r || r.status === 'selesai' || !PUBLIK.has(r.status)) return { s: 404, j: { error: 'Laporan tidak ditemukan atau sudah selesai.' } };
+        r.kon = r.kon || [];
+        if (!r.kon.includes(ip) && r.kon.length < 1000) { r.kon.push(ip); await writeJson(FILE, all); }
+        return { s: 200, j: { ok: true, kon: r.kon.length } };
+      });
+      return res.status(out.s).json(out.j);
     }
     if (req.method === 'POST') {
       const b = req.body || {};

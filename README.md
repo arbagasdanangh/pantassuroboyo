@@ -248,3 +248,16 @@ Spanduk di puncak situs publik untuk **info darurat, imbauan, atau pemberitahuan
 - **Admin**: lencana wilayah kerja, ringkasan proyek di wilayahnya (jumlah, rata-rata progres, laporan, jadwal), *Perlu dikerjakan* dan tips cepat.
 - Daftar tugas dihitung otomatis: laporan warga belum diverifikasi, proyek terlambat tanpa catatan, proyek mandek ≥30 hari, proyek lewat target, rumah pompa selesai yang belum dilaporkan statusnya — tiap baris langsung membuka halaman terkait.
 Cache service worker `pantas-v3-41`.
+
+## v3.42 — "Saya juga terdampak" + Lencana Warga Peduli
+- **Konfirmasi warga**: di popup laporan terverifikasi pada peta, tombol **Saya juga terdampak** (satu suara per perangkat per laporan, ditegakkan di server lewat hash IP; hanya laporan terverifikasi/diproses). Jumlahnya tampil di popup; laporan selesai menutup suara.
+- **Admin → Laporan Warga**: lencana *👥 N terdampak* dan urutan baru **Prioritas tertinggi** (skor = (1 + terdampak) × bobot jenis + umur laporan; laporan selesai/ditolak diturunkan) sehingga petugas menangani titik yang paling banyak dirasakan dulu.
+- **Lencana Warga Peduli** (tab *Laporan saya*): poin = 3 per laporan terkirim + 1 per dukungan → Warga Pemula, Pengamat Saluran (3), Penjaga Kota (9), Pahlawan Banjir (20), dengan bar kemajuan. Disimpan di perangkat.
+- Server: `api/laporan.js` (`POST ?konfirmasi=<id>`), data tetap di `laporan.json`. Tanpa Environment Variable baru.
+
+## v3.43 — TEMA WARNA + KONTAK LAYANAN
+**Tema warna (publik, admin, superuser)** — `assets/tema.js|css`. Tombol palet 🎨 di header publik, di bilah atas admin/superuser, dan di layar login. Pilih **6 warna** — Laut (biru), Zamrud (hijau), Anggrek (ungu), Samudra (teal), Senja (jingga), Mawar (magenta) — dan **mode** Terang / Gelap / Otomatis. Pilihan disimpan di perangkat dan dipakai bersama oleh situs publik dan admin.
+- Seluruh gradasi utama (header, hero, sidebar admin, login, dashboard, tile, tombol, bar progres, tombol Bootstrap) mengikuti warna tema; warna status (hijau/kuning/merah/biru) tetap semantik agar tidak membingungkan.
+- **Mode gelap berwarna, bukan hitam**: latar, kartu, garis, dan teks diberi rona sesuai tema (mis. Zamrud = hijau tua kehutanan, Anggrek = ungu tua), kartu lebih terang dari latar dengan kilau halus. Mode terang: latar halaman ber-rona lembut, bukan putih polos. Warna isian tombol dipilih gelap cukup agar teks putih tetap terbaca (≥4,5:1 pada tombol utama).
+- Superuser tidak lagi punya palet sendiri; identitasnya ditandai lencana permata emas + sapaan "akses penuh".
+**Kontak Layanan** — direktori nomor penting dengan tombol **telepon** dan **WhatsApp**. Admin (menu *Kontak Layanan*): nama, jenis (darurat, UPT/dinas, pos pompa, kecamatan, lainnya), kecamatan atau seluruh kota, telepon, WhatsApp, jam layanan, catatan; admin berwilayah hanya untuk kecamatannya; nomor divalidasi di server. Publik: tile *Kontak Layanan* dengan filter jenis dan kecamatan (Kecamatan Saya otomatis), **112** selalu tersedia, kontak darurat diurutkan pertama. File: `api/kontak.js` (data `kontak.json`), `assets/pub-kontak.js|css`, `assets/admin-kontak.js`. Cache service worker `pantas-v3-43`.
