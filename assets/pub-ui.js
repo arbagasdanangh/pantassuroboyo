@@ -9,7 +9,7 @@ const G=[
  ['sor','Sorotan hari ini','bi-stars',['insight','dini','kcs','brf','wgt','pm','jd']],
  ['ops','Peringatan & operasional','bi-bell-fill',['mdk','hsw','thw','rmd','pgrid']],
  ['ana','Analisis & peringkat','bi-graph-up-arrow',['ldb','prj','ang','mov','adu','sim','syk']],
- ['wrg','Untuk warga','bi-people-fill',['lpk','tas']]
+ ['wrg','Untuk warga','bi-people-fill',['ul','lpk','tas']]
 ];
 const OPEN=(()=>{try{return JSON.parse(ls('pantas-ux-open')||'null')||{sor:1}}catch(e){return{sor:1}}})();
 let ready=false;
