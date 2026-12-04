@@ -276,3 +276,16 @@ Warga menilai proyek (★1–5 + komentar) dan petugas memoderasi sebelum tampil
 
 ## v3.46 — LINIMASA PROYEK
 Tombol **Linimasa proyek** di detail tiap proyek membuka garis waktu vertikal yang menyatukan semua yang pernah terjadi pada proyek itu: pencatatan awal dan tiap perubahan progres (naik/diam/dikoreksi), **foto lokasi** (dengan thumbnail), **perubahan status operasional pompa** (rumah pompa), **laporan warga** dalam radius 300 m, status *selesai*, serta penanda **target** (garis putus-putus bila di masa depan, merah bila terlewati) dengan **perkiraan selesai** dari laju progres. Ringkasan di atas: progres, hari tercatat, laju % per minggu; penanda "Hari ini" berdenyut. Dibangun dari data yang sudah ada (riwayat, galeri, `/api/pompa`, `/api/laporan?publik=1`) — tanpa server baru. File: `assets/pub-linimasa.js|css`. Cache service worker `pantas-v3-46`.
+
+## v3.47 — Laporan Bulanan Cetak (admin)
+Menu **Laporan Bulanan** menyusun dokumen A4 otomatis untuk bulan terpilih: ringkasan (total proyek, rata-rata progres vs rencana, nilai kontrak, selesai bulan ini, bar status), kemajuan bulanan dari `riwayat`, rekap per kecamatan, daftar proyek terlambat/perlu perhatian, status pompa, laporan warga & jadwal pemeliharaan, serta blok tanda tangan. Data otomatis dibatasi wilayah admin. Tombol **Cetak / Simpan PDF** memakai `window.print()` dengan CSS `@media print` (hanya dokumen yang tercetak). File: `assets/admin-laporan.js/css`.
+
+## v3.48 — PROYEK PANTAUAN + perbaikan header mobile
+Warga dapat menandai proyek dengan bintang di detail proyek. Kartu **Proyek Pantauan** di Beranda (grup "Sorotan hari ini") menunjukkan perubahan progres, status, dan catatan sejak terakhir dilihat, dengan tombol "Tandai sudah dilihat". Tersimpan di perangkat (localStorage `pantas-pantau`, maks 30), tanpa akun/server. File: `assets/pub-pantau.js/css`.
+Perbaikan: pada layar ≤620 px tombol header mengecil dan teks judul disembunyikan agar tidak saling menimpa (`tema.css`).
+
+## v3.49 — BANDINGKAN PROYEK
+Dialog untuk membandingkan dua proyek berdampingan (progres vs rencana, deviasi, laju %/minggu dari riwayat, sisa waktu ke target, nilai, pelaksana) dengan penanda indikator yang unggul dan ringkasan. Dibuka dari tombol di Beranda atau dari detail proyek (proyek A terisi otomatis). File: `assets/pub-banding.js/css` (prefiks kelas `cp-`/`cmpbtn` agar tidak bentrok dengan modul Badai).
+
+## v3.50 — RAPOR PELAKSANA
+Peringkat pelaksana/kontraktor dari data proyek: jumlah proyek, selesai, terlambat, total nilai, rata-rata deviasi dari rencana, dan nilai A–D (skor = 80 + 2×deviasi − penalti proporsi terlambat). Dapat diurutkan (ketepatan/nilai/jumlah), diperluas untuk melihat proyeknya, dan tiap proyek dapat dibuka. Tombol di Beranda. File: `assets/pub-rapor.js/css`. Penilaian otomatis, bukan penilaian resmi.

@@ -7,7 +7,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <script>try{var t=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}</script><script src="assets/tema.js"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
-<link href="assets/app.css" rel="stylesheet"><link href="assets/admin-plus.css" rel="stylesheet"><link href="assets/admin-warga.css" rel="stylesheet"><link href="assets/admin-ui.css" rel="stylesheet"><link href="assets/tema.css" rel="stylesheet">
+<link href="assets/app.css" rel="stylesheet"><link href="assets/admin-plus.css" rel="stylesheet"><link href="assets/admin-warga.css" rel="stylesheet"><link href="assets/admin-ui.css" rel="stylesheet"><link href="assets/admin-laporan.css" rel="stylesheet"><link href="assets/tema.css" rel="stylesheet">
 </head><body>
 
 <!-- LOGIN -->
@@ -29,6 +29,7 @@
   <nav class="nav flex-column gap-1">
    <a class="nav-link active" data-v="dash"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
    <a class="nav-link" data-v="list"><i class="bi bi-list-task me-2"></i>Daftar Proyek</a>
+   <a class="nav-link" data-v="cetak"><i class="bi bi-file-earmark-text me-2"></i>Laporan Bulanan</a>
    <a class="nav-link" data-v="lapor"><i class="bi bi-megaphone me-2"></i>Laporan Warga <span class="badge rounded-pill text-bg-danger d-none" id="lpn"></span></a>
    <a class="nav-link" data-v="ulasan"><i class="bi bi-chat-heart me-2"></i>Ulasan Warga <span class="badge rounded-pill text-bg-warning d-none" id="uln"></span></a>
    <a class="nav-link" data-v="pompa"><i class="bi bi-lightning-charge me-2"></i>Status Pompa</a>
@@ -98,6 +99,10 @@
   <section id="v-ulasan" class="d-none"><div class="card p-3">
    <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Ulasan Warga <span class="badge bg-primary rounded-pill" id="ulc"></span></div><select id="uls" class="form-select w-auto" aria-label="Filter"><option value="baru">Menunggu</option><option value="">Semua</option><option value="setuju">Disetujui</option><option value="tolak">Ditolak</option></select></div>
    <div id="ull"></div><div class="small text-muted mt-3"><i class="bi bi-info-circle"></i> Hanya ulasan yang <b>disetujui</b> yang tampil dan dihitung ke rata-rata di situs publik. Ulasan bintang 1–2 wajib beralasan; tindak lanjuti lewat catatan lapangan proyek.</div></div></section>
+
+  <section id="v-cetak" class="d-none"><div class="card p-3">
+   <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Laporan Bulanan</div><input type="month" id="lcm" class="form-control w-auto" aria-label="Bulan"><button class="btn btn-outline-primary" id="lc-go"><i class="bi bi-arrow-repeat"></i> Susun ulang</button><button class="btn btn-primary" id="lc-print" disabled><i class="bi bi-printer-fill"></i> Cetak / Simpan PDF</button></div>
+   <div class="small text-muted mb-2">Dokumen A4 otomatis dari data proyek, status pompa, laporan warga, dan jadwal untuk wilayah Anda. Pada dialog cetak pilih <b>Simpan sebagai PDF</b>.</div><div id="lc-area"></div></div></section>
 
   <section id="v-admins" class="d-none"><div class="card p-3">
    <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Akun Admin <span class="badge bg-primary rounded-pill" id="adn"></span></div><button class="btn btn-primary" id="adadd"><i class="bi bi-person-plus"></i> Tambah Admin</button></div>
@@ -218,9 +223,9 @@ $('#eye').onclick=()=>{const i=$('#lp');i.type=i.type=='password'?'text':'passwo
 $('#out').onclick=async()=>{await api('/api/auth',{method:'DELETE'});SES=null;D=[];showLogin()};
 $('#burger').onclick=()=>$('#side').classList.toggle('open');
 function goto(v){document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('active',x.dataset.v==v));
- ['dash','list','lapor','ulasan','pompa','jadwal','info','kontak','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
+ ['dash','list','cetak','lapor','ulasan','pompa','jadwal','info','kontak','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
  $('#ttl').textContent=document.querySelector(`[data-v="${v}"]`).textContent.trim();$('#side').classList.remove('open');
- if(v=='lapor')loadLapor();if(v=='pompa')loadPompa();if(v=='ulasan')loadUlasan();if(v=='jadwal')loadJadwal();if(v=='info')loadInfo();if(v=='kontak')loadKontak();if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
+ if(v=='lapor')loadLapor();if(v=='cetak')loadLaporan();if(v=='pompa')loadPompa();if(v=='ulasan')loadUlasan();if(v=='jadwal')loadJadwal();if(v=='info')loadInfo();if(v=='kontak')loadKontak();if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
 document.querySelectorAll('[data-v]').forEach(a=>a.onclick=()=>goto(a.dataset.v));
 async function simpan(konfirmasi){const b=$('#save');b.disabled=true;
  try{const r=await api('/api/proyek'+(konfirmasi?'?hapusSemua=1':''),{method:'PUT',body:JSON.stringify(D)});const j=await r.json();
@@ -418,4 +423,4 @@ $('#pwf').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/auth
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 initTema();
  init();
-</script><script src="assets/admin-plus.js"></script><script src="assets/admin-warga.js"></script><script src="assets/admin-pompa.js"></script><script src="assets/admin-jadwal.js"></script><script src="assets/admin-info.js"></script><script src="assets/admin-ulasan.js"></script><script src="assets/admin-kontak.js"></script><script src="assets/admin-ui.js"></script></body></html>
+</script><script src="assets/admin-plus.js"></script><script src="assets/admin-warga.js"></script><script src="assets/admin-pompa.js"></script><script src="assets/admin-jadwal.js"></script><script src="assets/admin-info.js"></script><script src="assets/admin-laporan.js"></script><script src="assets/admin-ulasan.js"></script><script src="assets/admin-kontak.js"></script><script src="assets/admin-ui.js"></script></body></html>
