@@ -1,0 +1,17 @@
+/* v3.51 — Kuis Pantas */
+.kzbtn{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:12px;border:1px solid var(--line,#e1e8f6);border-radius:14px;background:var(--card,#fff);color:var(--ink,#0f1b3d);text-align:left;cursor:pointer;font:inherit;min-height:52px}
+.kzbtn>i{font-size:1.4rem;color:var(--t-md,#1d4ed8)}.kzbtn span{flex:1}.kzbtn b{display:block;font-size:.9rem}.kzbtn small{display:block;opacity:.7;font-size:.74rem}
+.kzbtn:focus-visible,.kz-x2:focus-visible,.kz-o button:focus-visible,.kz-nx:focus-visible,.kz-go:focus-visible{outline:3px solid var(--t-md,#1d4ed8);outline-offset:2px}
+dialog.kz-dlg{width:min(520px,95vw);max-height:92vh;overflow:auto;padding:0;margin-top:5vh}
+.kz-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line,#e1e8f6);position:sticky;top:0;background:var(--card,#fff);z-index:2}
+.kz-x2{border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);color:inherit;border-radius:10px;width:40px;height:40px;cursor:pointer}
+.kz-b{padding:14px 16px 20px}.kz-p{height:6px;border-radius:3px;background:var(--sky,#e6eefc);overflow:hidden}.kz-p i{display:block;height:100%;background:var(--t-md,#1d4ed8);transition:width .3s}
+.kz-n{font-size:.74rem;opacity:.7;margin:8px 0 2px}.kz-q{font-size:1.05rem;margin:4px 0 12px;line-height:1.35}
+.kz-o{display:grid;gap:8px}.kz-o button{border:2px solid var(--line,#e1e8f6);background:var(--card,#fff);color:inherit;border-radius:12px;padding:11px 12px;text-align:left;font:inherit;font-size:.9rem;cursor:pointer;min-height:48px}
+.kz-o button:not(:disabled):hover{border-color:var(--t-md,#1d4ed8)}.kz-o button.ok{border-color:#16a34a;background:#16a34a22;font-weight:700}.kz-o button.no{border-color:#dc2626;background:#dc262622}
+.kz-o button:disabled{cursor:default;color:inherit;opacity:1}
+.kz-x{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:.86rem}.kz-x.ok{background:#16a34a1f}.kz-x.no{background:#dc26261c}
+.kz-nx,.kz-go{display:block;width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--t-md,#1d4ed8);color:#fff;font-weight:800;min-height:48px;cursor:pointer;font:inherit;font-weight:800}
+.kz-end{text-align:center}.kz-em{font-size:3rem}.kz-end h3{margin:6px 0}.kz-sk{font-size:2.6rem;font-weight:900;color:var(--t-md,#1d4ed8)}.kz-sk small{font-size:1rem;opacity:.6}
+.kz-st{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0}.kz-st span{background:var(--sky,#e6eefc);border-radius:99px;padding:4px 12px;font-size:.78rem}
+@media(prefers-reduced-motion:reduce){.kz-p i{transition:none}}
