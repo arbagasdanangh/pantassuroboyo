@@ -289,3 +289,6 @@ Dialog untuk membandingkan dua proyek berdampingan (progres vs rencana, deviasi,
 
 ## v3.50 — RAPOR PELAKSANA
 Peringkat pelaksana/kontraktor dari data proyek: jumlah proyek, selesai, terlambat, total nilai, rata-rata deviasi dari rencana, dan nilai A–D (skor = 80 + 2×deviasi − penalti proporsi terlambat). Dapat diurutkan (ketepatan/nilai/jumlah), diperluas untuk melihat proyeknya, dan tiap proyek dapat dibuka. Tombol di Beranda. File: `assets/pub-rapor.js/css`. Penilaian otomatis, bukan penilaian resmi.
+
+## v3.51 — KUIS PANTAS
+Kuis 6 soal pilihan ganda: sampai 4 soal dibuat dari data proyek terkini (kecamatan terbanyak, progres tertinggi, jumlah terlambat, rata-rata progres) dan sisanya pengetahuan keselamatan banjir/drainase. Opsi diacak, tiap jawaban disertai penjelasan, hasil berupa gelar, skor terbaik, jumlah main, dan hari beruntun (localStorage `pantas-kuis`). File: `assets/pub-kuis.js/css`.
