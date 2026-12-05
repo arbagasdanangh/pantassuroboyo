@@ -1,0 +1,14 @@
+/* v3.12 — Tanya Pantas (asisten tanya-jawab) */
+.bot-fab{position:fixed;left:16px;bottom:calc(var(--nav,0px) + var(--sab,0px) + 14px);z-index:900;height:46px;padding:0 16px;border:0;border-radius:99px;background:var(--gold,#f5b700);color:#0a2463;font-weight:700;box-shadow:0 6px 20px #0004;cursor:pointer;display:flex;gap:8px;align-items:center}
+.bot-p{position:fixed;left:12px;bottom:calc(var(--nav,0px) + var(--sab,0px) + 70px);z-index:950;width:min(390px,calc(100vw - 24px));height:min(560px,68vh);display:none;flex-direction:column;background:var(--card,#fff);color:var(--ink,#0f1b3d);border:1px solid var(--line,#e1e8f6);border-radius:18px;box-shadow:0 18px 50px #0006;overflow:hidden}
+.bot-p.on{display:flex}
+.bot-h{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--navy,#0a2463);color:#fff;font-weight:700}.bot-h button{margin-left:auto;border:0;background:none;color:#fff;font-size:1.1rem;cursor:pointer}
+.bot-m{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.bot-b{max-width:92%;padding:9px 12px;border-radius:14px;font-size:.88rem;line-height:1.45}
+.bot-b.a{background:var(--bg,#f2f6ff);align-self:flex-start;border-bottom-left-radius:4px}.bot-b.u{background:var(--blue,#1d4ed8);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bot-r{display:flex;justify-content:space-between;gap:8px;width:100%;margin-top:6px;padding:7px 9px;border:1px solid var(--line,#e1e8f6);border-radius:10px;background:var(--card,#fff);color:inherit;text-align:left;cursor:pointer;font-size:.82rem}
+.bot-r small{display:block;opacity:.7}.bot-r span:last-child{font-weight:700;white-space:nowrap}
+.bot-c{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px}.bot-c button{flex:none;border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);color:inherit;border-radius:99px;padding:5px 11px;font-size:.78rem;cursor:pointer}
+.bot-i{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line,#e1e8f6)}.bot-i input{flex:1;border:1px solid var(--line,#e1e8f6);border-radius:99px;padding:9px 14px;background:var(--bg,#f2f6ff);color:inherit;font-size:.9rem}
+.bot-i button{border:0;border-radius:50%;width:40px;height:40px;background:var(--blue,#1d4ed8);color:#fff;cursor:pointer}
+@media(min-width:900px){.bot-fab{bottom:20px}.bot-p{bottom:76px}}

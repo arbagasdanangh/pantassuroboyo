@@ -1,0 +1,12 @@
+/* v3.17 — tahapan pekerjaan (publik) */
+.thp{margin:12px 0;padding:12px;border:1px solid var(--line,#e1e8f6);border-radius:14px}.thp h6{margin:0 0 6px;font-weight:700}
+.thn{font-size:.86rem;margin-bottom:6px}.thl{list-style:none;margin:0;padding:0}
+.thl li{display:grid;grid-template-columns:20px 1fr 64px 38px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line,#e1e8f6);font-size:.82rem}.thl li:last-child{border:0}
+.thl small{display:block;opacity:.6;font-size:.7rem}.thl .tp{text-align:right;font-weight:700}
+.thl li.dn .ti{color:var(--ok,#16a34a)}.thl li.cr{background:#f5b70018;border-radius:8px}.thl li.cr .ti{color:#b7791f}
+.thp .tb{display:block;height:6px;border-radius:9px;background:var(--line,#e1e8f6);overflow:hidden}.thp .tb i{display:block;height:100%;background:var(--blue,#1d4ed8)}
+.thl li.dn .tb i{background:var(--ok,#16a34a)}.thw2{display:block;margin-top:6px;opacity:.75}
+.thv{margin-top:10px;font-size:.84rem;display:grid;gap:4px}.thv b{font-size:.95rem}
+.thw{grid-column:1/-1;margin:8px 0;padding:12px 14px;border:1px solid var(--line,#e1e8f6);border-radius:14px}.thw h6{margin:0 0 6px;font-weight:700}
+.thg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0;font-size:.8rem}.thg b{width:100%}
+.thg .chip{border-radius:99px;padding:4px 10px;background:var(--sky,#e8f0ff);color:#0a2463}.thg em{font-style:normal;font-weight:800;margin-left:4px}

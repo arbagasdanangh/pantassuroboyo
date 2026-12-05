@@ -1,0 +1,11 @@
+/* v3.14 — kalender tenggat */
+.calbtn{grid-column:1/-1;margin:6px 0}
+.cal{padding:14px;width:min(420px,94vw)}.cal-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.cal-h b{flex:1;text-align:center;text-transform:capitalize}
+.cal-h button{border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);color:inherit;border-radius:10px;width:36px;height:36px;cursor:pointer}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:.82rem}.cal-g .w{opacity:.6;font-size:.7rem;padding:4px 0}
+.cal-g button{position:relative;aspect-ratio:1;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer}
+.cal-g button.t{outline:2px solid var(--gold,#f5b700)}.cal-g button.s{background:var(--sky,#e8f0ff);color:#0a2463}
+.cal-g button i{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);min-width:16px;height:16px;line-height:16px;border-radius:8px;font-size:.62rem;font-style:normal;font-weight:700;color:#fff;background:var(--blue,#1d4ed8)}
+.cal-g button i.late{background:var(--bad,#dc2626)}.cal-g button i.ok{background:var(--ok,#16a34a)}
+.cal-l{margin-top:10px;max-height:28vh;overflow:auto}.cal-l button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line,#e1e8f6);background:none;color:inherit;text-align:left;padding:8px 2px;cursor:pointer;font-size:.84rem}
+.cal-l small{display:block;opacity:.7}

@@ -1,0 +1,8 @@
+/* v3.19 — laporan mingguan siap WhatsApp */
+.lprbtn{grid-column:1/-1;margin:6px 0}
+.lpr{padding:14px;width:min(520px,94vw)}.lpr h6{margin:0 0 8px;font-weight:700;display:flex;align-items:center;gap:8px}.lpr h6 button{margin-left:auto;border:0;background:none;color:inherit;font-size:1.2rem;cursor:pointer}
+.lpr .f{display:flex;gap:6px;margin-bottom:8px}.lpr select{flex:1;min-width:0;border:1px solid var(--line,#e1e8f6);background:var(--bg,#f2f6ff);color:inherit;border-radius:9px;padding:6px 8px;font-size:.84rem}
+.lpr textarea{width:100%;height:min(46vh,340px);border:1px solid var(--line,#e1e8f6);border-radius:12px;padding:10px;background:var(--bg,#f2f6ff);color:inherit;font:.82rem/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.lpr .a{display:flex;gap:8px;margin-top:8px}.lpr .a button{flex:1;border:0;border-radius:10px;padding:9px;font-weight:700;cursor:pointer}
+.lpr .wa{background:#25d366;color:#053b1a}.lpr .cp{background:var(--navy,#0a2463);color:#fff}
+.lpr small{display:block;margin-top:6px;opacity:.65}

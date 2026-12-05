@@ -1,0 +1,9 @@
+/* v3.40 — pengumuman resmi */
+.inf-w{position:relative;z-index:30}
+.inf{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;color:#fff;font-size:.86rem}
+.inf.info{background:#1d4ed8}.inf.waspada{background:#b45309}.inf.darurat{background:#b91c1c}
+.inf>i{font-size:1.2rem;margin-top:1px}.inf-b{flex:1;min-width:0}.inf-b b,.inf-b span,.inf-b small{display:block;overflow-wrap:anywhere}.inf-b small{opacity:.8;font-size:.72rem;margin-top:2px}
+.inf button{border:0;background:#ffffff26;color:#fff;border-radius:8px;width:32px;height:32px;cursor:pointer;flex:none}
+.inf.darurat{animation:infp 2.4s ease-in-out infinite}@keyframes infp{50%{filter:brightness(1.18)}}
+.inf-m{background:#0a2463;color:#fff;text-align:center;font-size:.76rem;padding:4px}
+@media(prefers-reduced-motion:reduce){.inf.darurat{animation:none}}

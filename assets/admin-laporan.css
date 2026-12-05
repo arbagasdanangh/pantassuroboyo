@@ -1,0 +1,22 @@
+/* Admin v3.47 — laporan bulanan cetak */
+#lc-area{overflow:auto;padding:8px;background:color-mix(in srgb,var(--t-md,#1d4ed8) 8%,var(--bs-body-bg))}
+.lc-page{background:#fff;color:#111;max-width:794px;margin:0 auto;padding:36px 40px;box-shadow:0 10px 40px rgba(0,0,0,.18);font:13px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.lc-h{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid #0a2463;padding-bottom:12px;margin-bottom:10px}
+.lc-k{font-size:11px;letter-spacing:.14em;font-weight:700;color:#0a2463}.lc-page h1{font-size:19px;margin:4px 0;line-height:1.25}.lc-p{font-size:12px;color:#444}.lc-m{font-size:11px;text-align:right;color:#444;white-space:nowrap}
+.lc-page h2{font-size:14px;margin:18px 0 8px;padding:4px 8px;background:#eef3ff;border-left:4px solid #1d4ed8;color:#0a2463;break-after:avoid}.lc-page h3{font-size:12.5px;margin:0 0 4px}
+.lc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lc-g div{border:1px solid #d6def0;border-radius:8px;padding:8px;text-align:center}.lc-g b{display:block;font-size:18px;color:#0a2463}.lc-g span{font-size:10.5px;color:#555}
+.lc-bar{display:block;width:100%;height:16px;margin-top:10px;border-radius:8px;overflow:hidden}.lc-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;margin-top:4px}.lc-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.lc-page table{width:100%;border-collapse:collapse;font-size:11.5px;break-inside:auto}.lc-page th,.lc-page td{border:1px solid #cfd8ee;padding:4px 6px;vertical-align:top}.lc-page thead th{background:#0a2463;color:#fff;font-weight:700;text-align:center}.lc-page tr{break-inside:avoid}
+.lc-page td.n{text-align:center}.lc-page td.r{color:#b91c1c;font-weight:700}.lc-s,.lc-e,.lc-src{font-size:11px;color:#666}.lc-e{font-style:italic}
+.lc-2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lc-2 ul{margin:0;padding-left:16px;font-size:11.5px}
+.lc-t{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;text-align:center;font-size:12px;break-inside:avoid}.lc-src{margin-top:18px;border-top:1px solid #ddd;padding-top:6px}
+#print-root{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ body.printing{background:#fff!important}
+ body.printing>*:not(#print-root){display:none!important}
+ body.printing #print-root{display:block}
+ body.printing .lc-page{box-shadow:none;max-width:none;padding:0}
+ .lc-page h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lc-page thead th,.lc-bar,.lc-lg i,.lc-g div{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:640px){.lc-page{padding:18px}.lc-g,.lc-2{grid-template-columns:1fr 1fr}.lc-h{flex-direction:column}.lc-m{text-align:left}}

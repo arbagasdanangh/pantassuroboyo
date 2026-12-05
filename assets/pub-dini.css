@@ -1,0 +1,7 @@
+/* v3.29 — Peringatan dini hujan */
+.dini{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-start;min-width:0;padding:14px 16px;border-radius:20px;color:#fff;box-shadow:var(--shadow,0 8px 24px #0a246322);background:linear-gradient(120deg,#b91c1c,#f97316)}
+.dini.l2{background:linear-gradient(120deg,#c2410c,#f59e0b)}.dini.l1{background:linear-gradient(120deg,#a16207,#eab308)}.dini.l0{background:linear-gradient(120deg,#15803d,#0ea5e9)}
+.dini>i{font-size:1.7rem;line-height:1}.dini .t{flex:1;min-width:0}.dini b{display:block;font-size:1.02rem}.dini span{display:block;font-size:.86rem;opacity:.96;overflow-wrap:anywhere;margin-top:2px}
+.dini .my{margin-top:6px;padding:6px 10px;border-radius:10px;background:#ffffff26;font-weight:600}
+.dini .da{display:flex;gap:6px;margin-left:auto}.dini .da button{border:0;border-radius:10px;padding:7px 12px;font-weight:700;font-size:.82rem;cursor:pointer;background:#fff;color:#7c2d12}.dini .da .x{background:#ffffff33;color:#fff;padding:7px 10px}
+@media(max-width:560px){.dini .da{width:100%;margin:0}.dini .da .go{flex:1}}

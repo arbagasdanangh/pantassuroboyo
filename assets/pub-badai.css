@@ -1,0 +1,13 @@
+/* v3.23 — Simulasi Badai (sinematik) */
+.bd-cv{position:absolute;inset:0;width:100%;height:100%;z-index:700;pointer-events:none}
+.mtool.badai{width:auto;max-height:70%;overflow:auto}
+.bd-h{display:flex;align-items:center;gap:6px;cursor:default!important}.bd-h b{flex:1;cursor:default}
+.bd-ic{border:1px solid var(--line,#e1e8f6);background:var(--bg,#f2f6ff);color:inherit;border-radius:9px;width:32px;height:30px;cursor:pointer}
+.bd-i{display:flex;gap:5px;margin:7px 0}.bd-i button{flex:1;border:1px solid var(--line,#e1e8f6);background:var(--bg,#f2f6ff);color:inherit;border-radius:10px;padding:6px 4px;font-size:.78rem;cursor:pointer;line-height:1.2}.bd-i button small{display:block;opacity:.7;font-size:.64rem}
+.bd-i button.on{background:linear-gradient(135deg,#0a2463,#1d4ed8);color:#fff;border-color:transparent}
+.bd-t{height:7px;border-radius:9px;background:var(--line,#e1e8f6);overflow:hidden;margin:4px 0}.bd-t i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb)}
+.bd-s{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.bd-s div{background:var(--bg,#f2f6ff);border-radius:10px;padding:6px 8px}.bd-s small{display:block;font-size:.64rem;opacity:.75}.bd-s b{display:block;font-size:1.1rem;cursor:default}
+.bd-l{font-size:.78rem}.bd-l div{display:grid;grid-template-columns:86px 1fr 38px;gap:6px;align-items:center;margin:3px 0}.bd-l span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bd-l .b{height:8px;border-radius:9px;background:var(--line,#e1e8f6);overflow:hidden}.bd-l .b i{display:block;height:100%;border-radius:9px;transition:width .25s}.bd-l span:last-child{text-align:right;font-weight:700}
+.bd-r{margin-top:8px;padding:9px 10px;border-radius:10px;background:var(--bg,#f2f6ff);font-size:.8rem;line-height:1.45}.bd-r:empty{display:none}
+.bd-a{display:flex;gap:6px;margin-top:8px}.bd-a button{flex:1;border:1px solid var(--line,#e1e8f6);background:var(--bg,#f2f6ff);color:inherit;border-radius:10px;padding:7px;font-size:.8rem;cursor:pointer}.bd-a .pr{background:var(--navy,#0a2463);color:#fff;border:0;font-weight:700}
+.bdbtn{grid-column:1/-1;margin:8px 0;padding:14px;border:0;border-radius:16px;background:linear-gradient(135deg,#0a1a3f,#1d4ed8 70%,#38bdf8);color:#fff;font-weight:800;font-size:1rem;box-shadow:0 8px 24px #1d4ed855;cursor:pointer}.bdbtn small{display:block;font-weight:500;opacity:.85;font-size:.76rem;margin-top:2px}
