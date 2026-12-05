@@ -6,7 +6,7 @@ const q=(s,r=document)=>r.querySelector(s);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 const TILE=['stybtn','calbtn','lprbtn','tvbtn','wgb','pdbtn','arbtn','demobtn','bdbtn'];
 const G=[
- ['sor','Sorotan hari ini','bi-stars',['pn','insight','dini','kcs','brf','wgt','pm','jd']],
+ ['sor','Sorotan hari ini','bi-stars',['pn','insight','sg','dini','kcs','brf','wgt','pm','jd']],
  ['ops','Peringatan & operasional','bi-bell-fill',['mdk','hsw','thw','rmd','pgrid']],
  ['ana','Analisis & peringkat','bi-graph-up-arrow',['ldb','prj','ang','mov','adu','sim','syk']],
  ['wrg','Untuk warga','bi-people-fill',['ul','lpk','tas']]
@@ -27,7 +27,7 @@ function sapu(){
  const box=q('#plus');if(!box||typeof D==='undefined'||!D||!D.length||box.children.length<4)return;
  bangun(box);
  [...box.children].forEach(el=>{
-  if(el.classList.contains('ux-tiles')||el.classList.contains('ux-g'))return;
+  if(el.classList.contains('ux-tiles')||el.classList.contains('ux-g')||el.classList.contains('v5'))return;
   const c=el.classList;
   if(TILE.some(k=>c.contains(k))||(el.tagName==='BUTTON'&&!el.dataset.id)){q('.ux-tiles',box).append(el);return}
   const g=G.find(x=>x[3].some(k=>c.contains(k)));

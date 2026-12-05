@@ -1,0 +1,13 @@
+/* Admin v4.4 — Papan Status */
+#pp-board{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.pp-col{background:var(--bs-tertiary-bg);border-radius:16px;min-width:240px;scroll-snap-align:start;display:flex;flex-direction:column;max-height:72vh}
+.pp-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:16px 16px 0 0}.pp-h span{background:#ffffff40;border-radius:99px;padding:0 10px;font-weight:700}
+.pp-body{padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.pp-c{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--bs-body-bg);border:1px solid var(--bs-border-color);border-radius:12px;padding:10px 12px;transition:transform .15s,box-shadow .15s}
+.pp-c:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(10,36,99,.15)}.pp-c:focus-visible{outline:3px solid var(--t-md,#1d4ed8);outline-offset:2px}
+.pp-c b{display:block;font-size:.88rem;line-height:1.25}.pp-c small{display:block;font-size:.72rem;opacity:.7;margin:2px 0 6px}
+.pp-b{position:relative;height:7px;border-radius:4px;background:var(--bs-secondary-bg)}.pp-b i{display:block;height:100%;border-radius:4px;background:var(--t-md,#1d4ed8)}.pp-b u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#f5b700}
+.pp-m{display:flex;justify-content:space-between;font-size:.74rem;margin-top:5px}.pp-m em{font-style:normal;font-weight:700}.pp-m em.neg{color:#dc2626}.pp-m em.pos{color:#16a34a}
+.pp-e{text-align:center;opacity:.55;font-size:.8rem;padding:16px 0}
+@media(max-width:700px){#pp-board{grid-template-columns:repeat(4,82vw)}}
+@media(prefers-reduced-motion:reduce){.pp-c{transition:none}}

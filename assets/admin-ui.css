@@ -57,3 +57,11 @@ body.role-su .side .nav-link.active{background:linear-gradient(135deg,#f5b700,#f
 .ac-i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--sky);color:var(--blue)}
 .uxd-m{all:unset;cursor:pointer;display:block;margin-top:8px;font-weight:800;font-size:.82rem;color:var(--blue)}.uxd-m:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.login-bg::before,.login-bg::after{animation:none}.kp-c,.tg,.side .nav-link,#app .btn{transition:none}}
+
+/* v4.4 — sidebar mobile dapat di-scroll */
+@media(max-width:991px){
+ .side{top:0;bottom:0;height:100vh;height:100dvh;min-height:0;max-height:100dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important;width:min(290px,84vw);left:calc(-1 * min(300px,88vw))}
+ .side.open{left:0;box-shadow:0 0 0 100vmax rgba(5,10,30,.5),8px 0 40px rgba(0,0,0,.4)}
+ .side .nav-link{min-height:46px;display:flex;align-items:center}
+ .side::-webkit-scrollbar{width:4px}.side::-webkit-scrollbar-thumb{background:#ffffff40;border-radius:4px}
+}
