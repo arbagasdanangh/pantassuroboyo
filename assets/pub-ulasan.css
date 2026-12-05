@@ -1,0 +1,15 @@
+/* v3.45 — suara warga */
+.ul{grid-column:1/-1;margin:8px 0;padding:14px;border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);border-radius:16px;box-shadow:var(--shadow)}
+.ul h3{margin:0 0 2px;font-size:1rem}.ul-m,.ul-mm{font-size:.78rem;opacity:.72;margin-top:4px}
+.ul-t{font-weight:800;font-size:.8rem;margin:10px 0 2px;color:#15803d}.ul-t.low{color:#b45309}
+.ul button[data-id]{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line,#e1e8f6);background:none;color:inherit;text-align:left;padding:8px 2px;cursor:pointer;font-size:.84rem}.ul small{display:block;opacity:.7}
+.ul-s{font-weight:800;white-space:nowrap}.ul-s i,.ul-big i{font-style:normal;color:#f59e0b}
+.ul-d{margin:10px 0;padding:10px 12px;border:1px solid var(--line,#e1e8f6);border-radius:12px;background:var(--card,#fff);color:var(--ink,#0f1b3d)}
+.ul-dh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ul-big{font-weight:800}.ul-big small{display:inline;opacity:.65;font-weight:500}
+.ul-i{padding:8px 0;border-bottom:1px solid var(--line,#e1e8f6);font-size:.84rem}.ul-i p{margin:3px 0 0}.ul-i small{display:inline;opacity:.65;margin-left:4px}.ul-st{color:#f59e0b;letter-spacing:1px}
+.ul-f{margin-top:8px}.ul-f summary{cursor:pointer;font-weight:800;font-size:.86rem;color:var(--t-md,#1d4ed8);min-height:36px;display:flex;align-items:center}
+.ul-pick{display:flex;gap:4px;margin:6px 0}.ul-pick button{border:0;background:none;font-size:2rem;line-height:1;color:var(--line,#c7d2e8);cursor:pointer;min-width:44px;min-height:44px;transition:transform .15s}.ul-pick button.on{color:#f59e0b}.ul-pick button:hover{transform:scale(1.15)}
+.ul-f textarea,.ul-f input:not(.ul-hp){width:100%;border:1px solid var(--line,#e1e8f6);background:var(--bg,#f2f6ff);color:inherit;border-radius:10px;padding:9px;font:inherit;font-size:.86rem;margin-bottom:6px}
+.ul-hp{position:absolute!important;left:-9999px;opacity:0;width:1px;height:1px}
+.ul-go{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--t-md,#1d4ed8);color:#fff;font-weight:800;cursor:pointer}.ul-go:disabled{opacity:.6}
+.ul-e{padding:8px 10px;border-radius:10px;background:#dc262614;border:1px solid #dc2626;font-size:.82rem;margin-bottom:6px}

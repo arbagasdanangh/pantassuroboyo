@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin – Monitoring Proyek Surabaya</title>
+<meta name="robots" content="noindex">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}</script><script src="assets/tema.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
+<link href="assets/app.css" rel="stylesheet"><link href="assets/admin-plus.css" rel="stylesheet"><link href="assets/admin-warga.css" rel="stylesheet"><link href="assets/admin-ui.css" rel="stylesheet"><link href="assets/admin-laporan.css" rel="stylesheet"><link href="assets/admin-papan.css" rel="stylesheet"><link href="assets/tema.css" rel="stylesheet">
+</head><body>
+
+<!-- LOGIN -->
+<div id="login" class="login-bg d-none"><div class="card p-4 p-md-5" style="width:100%;max-width:420px">
+ <div class="text-center mb-4"><i class="bi bi-shield-lock-fill text-primary" style="font-size:3rem"></i>
+  <h4 class="fw-bold mt-2 mb-0">Login Admin</h4><small class="text-muted">Surabaya</small></div>
+ <form id="lf"><div class="mb-3"><label class="form-label fw-semibold">Username</label><input id="lu" class="form-control form-control-lg" autocomplete="username" required></div>
+  <div class="mb-3"><label class="form-label fw-semibold">Password</label><div class="input-group"><input id="lp" type="password" class="form-control form-control-lg" autocomplete="current-password" required><button type="button" class="btn btn-outline-secondary" id="eye"><i class="bi bi-eye"></i></button></div></div>
+  <div id="le" class="alert alert-danger py-2 d-none"></div>
+  <button class="btn btn-primary btn-lg w-100 rounded-pill fw-bold" id="lb">Masuk</button></form>
+ <a href="/" class="text-center small mt-3">← Kembali ke halaman publik</a>
+</div></div>
+
+<!-- APP -->
+<div id="app" class="d-none d-flex">
+ <aside class="side p-3 d-flex flex-column" id="side">
+  <div class="d-flex align-items-center gap-2 mb-4 px-2"><i class="bi bi-droplet-half fs-2 text-warning"></i><div class="fw-bold lh-1">Kota Surabaya<br><small class="fw-normal opacity-75">Admin</small></div></div>
+  <div class="px-2 mb-3 small" id="who"></div>
+  <nav class="nav flex-column gap-1">
+   <a class="nav-link active" data-v="dash"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+   <a class="nav-link" data-v="list"><i class="bi bi-list-task me-2"></i>Daftar Proyek</a>
+   <a class="nav-link" data-v="papan"><i class="bi bi-kanban me-2"></i>Papan Status</a>
+   <a class="nav-link" data-v="cetak"><i class="bi bi-file-earmark-text me-2"></i>Laporan Bulanan</a>
+   <a class="nav-link" data-v="kunjungan"><i class="bi bi-geo-alt-fill me-2"></i>Kunjungan Lapangan</a>
+   <a class="nav-link" data-v="lapor"><i class="bi bi-megaphone me-2"></i>Laporan Warga <span class="badge rounded-pill text-bg-danger d-none" id="lpn"></span></a>
+   <a class="nav-link" data-v="ulasan"><i class="bi bi-chat-heart me-2"></i>Ulasan Warga <span class="badge rounded-pill text-bg-warning d-none" id="uln"></span></a>
+   <a class="nav-link" data-v="pompa"><i class="bi bi-lightning-charge me-2"></i>Status Pompa</a>
+   <a class="nav-link" data-v="jadwal"><i class="bi bi-wrench-adjustable me-2"></i>Jadwal Pemeliharaan</a>
+   <a class="nav-link" data-v="info"><i class="bi bi-megaphone-fill me-2"></i>Pengumuman</a>
+   <a class="nav-link" data-v="kontak"><i class="bi bi-telephone-inbound me-2"></i>Kontak Layanan</a>
+   <a class="nav-link d-none" data-v="admins" data-su><i class="bi bi-people me-2"></i>Kelola Admin</a>
+   <a class="nav-link d-none" data-v="log" data-su><i class="bi bi-clock-history me-2"></i>Log Aktivitas</a>
+   <a class="nav-link" data-v="akun"><i class="bi bi-person-gear me-2"></i>Akun Saya</a>
+   <a class="nav-link" id="tur" role="button" tabindex="0"><i class="bi bi-signpost-split me-2"></i>Tur Panduan</a>
+   <a class="nav-link" href="/" target="_blank"><i class="bi bi-box-arrow-up-right me-2"></i>Lihat Situs Publik</a>
+  </nav>
+  <button class="btn btn-outline-light rounded-pill mt-auto mb-2" data-tema><i class="bi bi-moon-stars-fill"></i> Ganti tema</button>
+  <button class="btn btn-outline-light rounded-pill" id="out"><i class="bi bi-box-arrow-left"></i> Keluar</button>
+ </aside>
+ <div class="flex-grow-1 p-3 p-md-4" style="min-width:0">
+  <div class="d-flex align-items-center gap-2 mb-3">
+   <button class="btn btn-light d-lg-none" id="burger"><i class="bi bi-list"></i></button>
+   <h4 class="fw-bold mb-0" id="ttl">Dashboard</h4>
+   <span class="badge text-bg-warning ms-2 d-none" id="dirty">Belum disimpan</span>
+   <button class="btn btn-success rounded-pill ms-auto fw-bold" id="save"><i class="bi bi-cloud-arrow-up-fill"></i> Simpan ke Server</button>
+  </div>
+
+  <section id="v-dash">
+   <div class="row g-3 mb-3" id="ds"></div>
+   <div class="row g-3 mb-3"><div class="col-12"><div class="card p-3">
+    <div class="d-flex align-items-center mb-2"><div class="fw-bold me-auto"><i class="bi bi-people"></i> Pengunjung Situs Publik</div><button class="btn btn-sm btn-outline-secondary" id="vr" aria-label="Muat ulang pengunjung"><i class="bi bi-arrow-clockwise"></i></button></div>
+    <div class="row g-2 text-center" id="vs"></div>
+    <div class="small text-muted mt-3 mb-1">Pengunjung unik per hari, 14 hari terakhir (WIB)</div><div id="vb" class="vbars"></div>
+    <div class="small text-muted mt-2">Pengunjung dihitung per peramban. “Online” = aktif dalam 2 menit terakhir. Kunjungan ke halaman admin tidak dihitung.</div>
+   </div></div></div>
+   <div class="row g-3">
+    <div class="col-lg-4"><div class="card p-3 h-100 text-center"><div class="fw-bold mb-3 text-start">Progres Keseluruhan</div><div class="donut" id="dn"></div>
+     <div class="row mt-3 small"><div class="col"><div class="text-muted">Rencana</div><b id="pr"></b></div><div class="col"><div class="text-muted">Aktual</div><b id="pa"></b></div><div class="col"><div class="text-muted">Deviasi</div><b id="pd"></b></div></div></div></div>
+    <div class="col-lg-8"><div class="card p-3 h-100"><div class="fw-bold mb-2">Proyek Tertinggal (deviasi terburuk)</div><div id="worst"></div></div></div>
+   </div>
+   <div class="row g-3 mt-0"><div class="col-12"><div class="card p-3"><div class="fw-bold mb-1">Pengingat Jatuh Tempo</div><div class="small text-muted mb-2">Proyek belum selesai dengan target dalam 30 hari atau sudah lewat.</div><div id="soon"></div></div></div></div>
+   <div class="row g-3 mt-0"><div class="col-12"><div class="card p-3"><div class="fw-bold mb-1">Tren Progres Rata-rata</div><div class="small text-muted mb-2">Dihitung dari riwayat pembaruan seluruh proyek.</div><div id="trend"></div></div></div></div>
+   <div class="row g-3 mt-0"><div class="col-12"><div class="card p-3"><div class="d-flex flex-wrap align-items-center gap-2 mb-2"><div class="fw-bold me-auto">Laporan Ringkas</div><button class="btn btn-sm btn-outline-primary" id="lcp"><i class="bi bi-clipboard"></i> Salin</button><a class="btn btn-sm btn-outline-success" id="lwa" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Kirim WhatsApp</a></div><pre id="lap" class="small mb-0" style="white-space:pre-wrap;font-family:inherit"></pre></div></div></div>
+  </section>
+
+  <section id="v-lapor" class="d-none"><div class="card p-3">
+   <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Laporan Warga <span class="badge bg-primary rounded-pill" id="lpc"></span></div>
+    <select id="lps" class="form-select w-auto" aria-label="Filter status"><option value="">Semua status</option><option value="baru">Baru</option><option value="diverifikasi">Terverifikasi</option><option value="diproses">Diproses</option><option value="selesai">Selesai</option><option value="ditolak">Ditolak</option></select>
+    <select id="lpj" class="form-select w-auto" aria-label="Filter jenis"><option value="">Semua jenis</option><option value="banjir">Genangan / banjir</option><option value="tersumbat">Saluran tersumbat</option><option value="rusak">Kerusakan</option><option value="lain">Lainnya</option></select>
+    <select id="lpo" class="form-select w-auto" aria-label="Urutkan"><option value="baru">Terbaru</option><option value="prio">Prioritas tertinggi</option></select><input id="lpq" type="search" class="form-control w-auto" placeholder="Cari kode / uraian…" aria-label="Cari laporan"><button class="btn btn-outline-secondary" id="lpr" aria-label="Muat ulang laporan"><i class="bi bi-arrow-clockwise"></i></button></div>
+   <div id="lpl"></div>
+   <div class="small text-muted mt-3"><i class="bi bi-info-circle"></i> Laporan baru tidak tampil di situs publik. Setelah status <b>Terverifikasi</b>, <b>Diproses</b>, atau <b>Selesai</b>, laporan (tanpa kontak) muncul di peta dan fotonya dapat dilihat publik. Admin berwilayah hanya melihat laporan di kecamatannya.</div>
+  </div></section>
+
+  <section id="v-pompa" class="d-none"><div class="card p-3">
+   <div class="fw-bold mb-1">Status Operasional Rumah Pompa</div><div class="small text-muted mb-3">Untuk rumah pompa yang sudah selesai (progres 100%). Perubahan langsung tersimpan dan tampil di situs publik beserta riwayatnya.</div>
+   <div id="pml"></div></div></section>
+
+  <section id="v-jadwal" class="d-none"><div class="card p-3">
+   <div class="fw-bold mb-1">Jadwal Pemeliharaan</div><div class="small text-muted mb-3">Jadwal pengerukan saluran, perbaikan, dan uji coba pompa. Langsung tampil di Beranda situs publik. Admin berwilayah hanya mengelola jadwal di kecamatannya.</div>
+   <div id="jdf"></div><div id="jdl"></div></div></section>
+
+  <section id="v-info" class="d-none"><div class="card p-3">
+   <div class="fw-bold mb-1">Pengumuman Resmi</div><div class="small text-muted mb-3">Tampil sebagai spanduk di puncak situs publik sampai batas waktu yang ditentukan (maks. 90 hari). Pengumuman <b>seluruh kota</b> hanya dapat dibuat superuser atau admin tanpa batas wilayah.</div>
+   <div id="inf-f"></div><div id="inf-l"></div></div></section>
+
+  <section id="v-kontak" class="d-none"><div class="card p-3">
+   <div class="fw-bold mb-1">Kontak Layanan</div><div class="small text-muted mb-3">Nomor penting yang tampil di situs publik dengan tombol telepon dan WhatsApp. Nomor darurat 112 sudah tersedia otomatis. Admin berwilayah hanya mengelola kontak kecamatannya.</div>
+   <div id="ktf"></div><div id="ktl"></div></div></section>
+
+  <section id="v-ulasan" class="d-none"><div class="card p-3">
+   <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Ulasan Warga <span class="badge bg-primary rounded-pill" id="ulc"></span></div><select id="uls" class="form-select w-auto" aria-label="Filter"><option value="baru">Menunggu</option><option value="">Semua</option><option value="setuju">Disetujui</option><option value="tolak">Ditolak</option></select></div>
+   <div id="ull"></div><div class="small text-muted mt-3"><i class="bi bi-info-circle"></i> Hanya ulasan yang <b>disetujui</b> yang tampil dan dihitung ke rata-rata di situs publik. Ulasan bintang 1–2 wajib beralasan; tindak lanjuti lewat catatan lapangan proyek.</div></div></section>
+
+  <section id="v-cetak" class="d-none"><div class="card p-3">
+   <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Laporan Bulanan</div><input type="month" id="lcm" class="form-control w-auto" aria-label="Bulan"><button class="btn btn-outline-primary" id="lc-go"><i class="bi bi-arrow-repeat"></i> Susun ulang</button><button class="btn btn-primary" id="lc-print" disabled><i class="bi bi-printer-fill"></i> Cetak / Simpan PDF</button></div>
+   <div class="small text-muted mb-2">Dokumen A4 otomatis dari data proyek, status pompa, laporan warga, dan jadwal untuk wilayah Anda. Pada dialog cetak pilih <b>Simpan sebagai PDF</b>.</div><div id="lc-area"></div></div></section>
+
+  <section id="v-kunjungan" class="d-none"><div class="card p-3"><div class="fw-bold mb-2">Agenda Kunjungan Lapangan</div><div id="knf"></div><div id="knl"></div></div></section>
+
+  <section id="v-papan" class="d-none"><div class="card p-3"><div class="d-flex flex-wrap gap-2 align-items-center mb-3"><div class="fw-bold me-auto">Papan Status Proyek <span class="badge text-bg-secondary" id="pp-n"></span></div><input id="pp-q" type="search" class="form-control form-control-sm w-auto" placeholder="Cari proyek…" aria-label="Cari proyek"><select id="pp-j" class="form-select form-select-sm w-auto" aria-label="Jenis"><option value="">Semua jenis</option><option>Rumah Pompa</option><option>Drainase</option></select></div><div id="pp-board"></div></div></section>
+
+  <section id="v-admins" class="d-none"><div class="card p-3">
+   <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Akun Admin <span class="badge bg-primary rounded-pill" id="adn"></span></div><button class="btn btn-primary" id="adadd"><i class="bi bi-person-plus"></i> Tambah Admin</button></div>
+   <div class="table-responsive"><table class="table table-hover align-middle mb-0 table-cards" id="adt"></table></div>
+   <div class="small text-muted mt-3"><i class="bi bi-info-circle"></i> Admin dengan <b>wilayah</b> hanya dapat mengubah proyek di kecamatan yang ditetapkan; kosongkan wilayah untuk akses ke semua kecamatan. Akun nonaktif atau terhapus kehilangan akses dalam hitungan detik.</div>
+  </div></section>
+  <section id="v-log" class="d-none"><div class="card p-3">
+   <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Log Aktivitas <span class="small text-muted fw-normal">(300 terakhir)</span></div><select id="lgu" class="form-select w-auto" aria-label="Filter pengguna"><option value="">Semua pengguna</option></select><button class="btn btn-outline-secondary" id="lgr"><i class="bi bi-arrow-clockwise"></i></button></div>
+   <div id="lgl"></div></div></section>
+  <section id="v-akun" class="d-none"><div class="card p-3" style="max-width:520px"><div class="fw-bold mb-3">Akun Saya</div><div id="akn" class="mb-3 small"></div>
+   <form id="pwf"><div class="fw-semibold mb-2">Ganti password</div>
+    <div class="mb-2"><input type="password" id="pw0" class="form-control" placeholder="Password lama" autocomplete="current-password" required></div>
+    <div class="mb-2"><input type="password" id="pw1" class="form-control" placeholder="Password baru (min. 8 karakter)" autocomplete="new-password" minlength="8" required></div>
+    <button class="btn btn-primary">Simpan password</button></form></div></section>
+  <section id="v-list" class="d-none"><div class="card p-3">
+   <div class="d-flex flex-wrap gap-2 mb-3">
+    <input id="aq" class="form-control w-auto flex-grow-1" placeholder="Cari proyek...">
+    <select id="as" class="form-select w-auto" aria-label="Filter status"><option value="">Semua status</option><option value="terlambat">Terlambat</option><option value="perhatian">Perlu perhatian</option><option value="berjalan">Berjalan</option><option value="selesai">Selesai</option></select>
+    <select id="aj" class="form-select w-auto" aria-label="Filter jenis"><option value="">Semua jenis</option><option>Rumah Pompa</option><option>Drainase</option></select>
+    <select id="ak" class="form-select w-auto" aria-label="Filter kecamatan"><option value="">Semua kecamatan</option></select>
+    <button class="btn btn-primary" id="add"><i class="bi bi-plus-lg"></i> Tambah</button>
+    <button class="btn btn-outline-primary" id="imp"><i class="bi bi-upload"></i> Impor</button><input type="file" id="file" accept=".xlsx,.xls,.json" hidden>
+    <button class="btn btn-outline-primary" id="ex"><i class="bi bi-file-earmark-excel"></i> XLSX</button>
+    <button class="btn btn-outline-primary" id="ej"><i class="bi bi-filetype-json"></i> JSON</button>
+   </div>
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="asel"><label class="form-check-label small" for="asel">Pilih semua hasil filter</label></div>
+    <button class="btn btn-sm btn-outline-danger d-none" id="adel"><i class="bi bi-trash"></i> Hapus terpilih (<span id="adn2">0</span>)</button>
+    <button class="btn btn-sm btn-outline-secondary d-none" id="aclr">Batal pilih</button>
+    <button class="btn btn-sm btn-danger ms-auto" id="adall"><i class="bi bi-exclamation-octagon"></i> Hapus Semua Data</button>
+   </div>
+   <div class="table-responsive"><table class="table table-hover align-middle mb-0 table-cards" id="tbl"></table></div>
+   <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+    <div class="small text-muted me-auto" id="pginfo"></div>
+    <label class="small text-muted d-flex align-items-center gap-2 mb-0">Baris per halaman <select id="aps" class="form-select form-select-sm w-auto"><option>10</option><option>25</option><option>50</option><option>100</option></select></label>
+    <nav aria-label="Halaman"><ul class="pagination pagination-sm mb-0" id="pgn"></ul></nav>
+   </div>
+  </div></section>
+ </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="ma" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-scrollable"><form class="modal-content" id="maf">
+ <div class="modal-header"><h5 class="modal-title fw-bold" id="mat">Tambah Admin</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body"><div class="row g-3">
+  <div class="col-md-6"><label class="form-label">Username</label><input name="username" class="form-control" pattern="[a-z0-9._-]{3,30}" title="3–30 karakter: huruf kecil, angka, titik, strip, garis bawah" autocapitalize="none" required></div>
+  <div class="col-md-6"><label class="form-label">Nama lengkap</label><input name="nama" class="form-control" maxlength="80"></div>
+  <div class="col-12" id="mapw"><label class="form-label">Password awal</label><div class="input-group"><input name="password" class="form-control" minlength="8" autocomplete="new-password" required><button type="button" class="btn btn-outline-secondary" id="gen"><i class="bi bi-magic"></i> Buat acak</button></div></div>
+  <div class="col-12"><label class="form-label">Wilayah kerja <small class="text-muted">(tanpa centang = semua kecamatan)</small></label><div id="mwl" class="border rounded p-2" style="max-height:170px;overflow:auto"></div></div>
+  <div class="col-12 form-check form-switch ms-2 d-none" id="maaw"><input class="form-check-input" type="checkbox" name="aktif" id="maak"><label class="form-check-label" for="maak">Akun aktif</label></div>
+ </div></div>
+ <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary">Simpan</button></div></form></div></div>
+<div class="modal fade" id="mr" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+ <div class="modal-header"><h5 class="modal-title fw-bold">Kredensial Admin</h5></div>
+ <div class="modal-body"><div class="alert alert-warning py-2 small"><i class="bi bi-exclamation-triangle"></i> Password hanya ditampilkan <b>sekali</b>. Salin dan berikan ke admin yang bersangkutan.</div><pre id="mrt" class="border rounded p-3 mb-0" style="white-space:pre-wrap"></pre></div>
+ <div class="modal-footer"><button class="btn btn-outline-primary" id="mrc"><i class="bi bi-clipboard"></i> Salin</button><button class="btn btn-primary" data-bs-dismiss="modal">Selesai</button></div></div></div></div>
+<div class="modal fade" id="md" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down modal-dialog-scrollable"><form class="modal-content" id="mf">
+ <div class="modal-header"><h5 class="modal-title fw-bold" id="mt">Proyek</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body"><div class="row g-3">
+  <div class="col-md-8"><label class="form-label">Nama Proyek</label><input name="nama" class="form-control" required></div>
+  <div class="col-md-4"><label class="form-label">Jenis</label><select name="jenis" class="form-select"><option>Rumah Pompa</option><option>Drainase</option></select></div>
+  <div class="col-md-6"><label class="form-label">Kecamatan</label><input name="kecamatan" class="form-control" list="kl"><datalist id="kl"></datalist></div>
+  <div class="col-md-6"><label class="form-label">Pelaksana</label><input name="pelaksana" class="form-control"></div>
+  <div class="col-md-3"><label class="form-label">Progres (%)</label><input name="progres" type="number" min="0" max="100" class="form-control" required></div>
+  <div class="col-md-3"><label class="form-label">Rencana (%)</label><input name="rencana" type="number" min="0" max="100" class="form-control" required></div>
+  <div class="col-md-3"><label class="form-label">Nilai (Juta Rp)</label><input name="nilai" type="number" min="0" step="any" class="form-control"></div>
+  <div class="col-md-3"><label class="form-label">Target Selesai</label><input name="target" type="date" class="form-control"></div>
+  <div class="col-md-6"><label class="form-label">Latitude</label><input name="lat" type="number" step="any" class="form-control" required></div>
+  <div class="col-md-6"><label class="form-label">Longitude</label><input name="lng" type="number" step="any" class="form-control" required></div>
+  <div class="col-12"><button type="button" class="btn btn-outline-primary btn-sm" id="pick"><i class="bi bi-geo-alt"></i> Pilih lokasi di peta</button><div id="pm" class="mt-2 d-none"></div></div>
+  <div class="col-12"><label class="form-label">Foto lokasi <small class="text-muted">(maks. 8 foto, dikompres otomatis; tampil di halaman publik)</small></label>
+   <div id="gf" class="gf"></div>
+   <button type="button" class="btn btn-outline-primary btn-sm" id="gadd"><i class="bi bi-camera"></i> Tambah foto</button><input type="file" id="gfile" accept="image/*" multiple hidden>
+   <div class="small text-muted mt-1" id="gst"></div></div>
+  <div class="col-12"><label class="form-label">Tautan foto eksternal <small class="text-muted">(https, opsional — tampil setelah foto unggahan)</small></label><input name="foto" type="url" pattern="https://.*" class="form-control" placeholder="https://..."></div>
+  <div class="col-12"><label class="form-label">Catatan lapangan <small class="text-muted">(tampil di halaman publik, maks. 300 karakter)</small></label><textarea name="catatan" maxlength="300" rows="2" class="form-control"></textarea></div>
+ </div></div>
+ <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary">Simpan</button></div>
+</form></div></div>
+
+<div class="modal fade" id="mx" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+ <div class="modal-header"><h5 class="modal-title fw-bold text-danger" id="mxt">Hapus</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body"><p id="mxp" class="mb-3"></p><div id="mxk"><label class="form-label small" for="mxi">Ketik <b>HAPUS</b> untuk melanjutkan</label><input id="mxi" class="form-control" autocomplete="off" autocapitalize="characters"></div></div>
+ <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-danger" id="mxok">Hapus</button></div></div></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="toast" class="toast align-items-center text-bg-dark border-0"><div class="d-flex"><div class="toast-body" id="tb"></div></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/tour.js"></script>
+<script>
+const $=s=>document.querySelector(s);let D=[],dirty=false,editId=null;
+const modal=()=>bootstrap.Modal.getOrCreateInstance($('#md'));
+const toast=(m,bad)=>{$('#tb').textContent=m;$('#toast').className='toast align-items-center border-0 text-bg-'+(bad?'danger':'success');bootstrap.Toast.getOrCreateInstance($('#toast')).show()};
+const setDirty=v=>{dirty=v;$('#dirty').classList.toggle('d-none',!v)};
+const api=(u,o={})=>fetch(u,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...o});
+function showLogin(){$('#app').classList.add('d-none');$('#login').classList.remove('d-none')}
+let SES=null,ADM=[];
+const isSU=()=>SES&&SES.role==='superuser',scope=()=>isSU()?[]:(SES&&SES.wilayah)||[],inScope=p=>!scope().length||scope().includes(p.kecamatan);
+function applyRole(){
+ document.querySelectorAll('[data-su]').forEach(e=>e.classList.toggle('d-none',!isSU()));
+ $('#who').innerHTML=`<div class="fw-semibold text-truncate">${esc(SES.nama||SES.user)}</div><span class="badge ${isSU()?'bg-warning text-dark':'bg-light text-dark'}">${isSU()?'Superuser':'Admin'}</span>${scope().length?` <span class="opacity-75">· ${esc(scope().join(', '))}</span>`:''}`;
+ $('#akn').innerHTML=`Masuk sebagai <b>${esc(SES.user)}</b> (${isSU()?'Superuser':'Admin'}). Wilayah: <b>${scope().length?esc(scope().join(', ')):'semua kecamatan'}</b>.`+(isSU()?'<div class="alert alert-info mt-3 mb-0 py-2">Password superuser diatur lewat Environment Variable <code>ADMIN_PASSWORD</code> di Vercel.</div>':'');
+ $('#pwf').classList.toggle('d-none',isSU())}
+const kecList=()=>[...new Set([...D.map(p=>p.kecamatan),...ADM.flatMap(a=>a.wilayah)].filter(Boolean))].sort();
+async function enter(){$('#login').classList.add('d-none');$('#app').classList.remove('d-none');applyRole();
+ D=(await getData()).filter(inScope);$('#kl').innerHTML=kecList().map(k=>`<option value="${esc(k)}">`).join('');
+ if(!isSU()&&!D.length)toast('Belum ada proyek di wilayah Anda. Tambahkan lewat Daftar Proyek.');
+ setDirty(false);render();goto('dash');loadVisit();
+ setTimeout(()=>Tour.start(admTour(),{key:'adm_'+SES.user,auto:true}),900)}
+async function init(){try{const r=await (await api('/api/auth')).json();r.authed?(SES=r,enter()):showLogin()}catch(e){showLogin();$('#le').textContent='API tidak tersedia. Jalankan dengan "vercel dev" atau deploy ke Vercel.';$('#le').classList.remove('d-none')}}
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#lb').disabled=true;$('#le').classList.add('d-none');
+ try{const r=await api('/api/auth',{method:'POST',body:JSON.stringify({username:$('#lu').value,password:$('#lp').value})});const j=await r.json();
+  if(r.ok){$('#lp').value='';SES=j;enter()}else{$('#le').textContent=j.error||'Gagal login';$('#le').classList.remove('d-none')}}
+ catch(x){$('#le').textContent='API tidak tersedia.';$('#le').classList.remove('d-none')}$('#lb').disabled=false};
+$('#eye').onclick=()=>{const i=$('#lp');i.type=i.type=='password'?'text':'password'};
+$('#out').onclick=async()=>{await api('/api/auth',{method:'DELETE'});SES=null;D=[];showLogin()};
+$('#burger').onclick=e=>{e.stopPropagation();$('#side').classList.toggle('open')};document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target))s.classList.remove('open')});
+function goto(v){document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('active',x.dataset.v==v));
+ ['dash','list','papan','kunjungan','cetak','lapor','ulasan','pompa','jadwal','info','kontak','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
+ $('#ttl').textContent=document.querySelector(`[data-v="${v}"]`).textContent.trim();$('#side').classList.remove('open');
+ if(v=='lapor')loadLapor();if(v=='cetak')loadLaporan();if(v=='papan')loadPapan();if(v=='kunjungan')loadKunjungan();if(v=='pompa')loadPompa();if(v=='ulasan')loadUlasan();if(v=='jadwal')loadJadwal();if(v=='info')loadInfo();if(v=='kontak')loadKontak();if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
+document.querySelectorAll('[data-v]').forEach(a=>a.onclick=()=>goto(a.dataset.v));
+async function simpan(konfirmasi){const b=$('#save');b.disabled=true;
+ try{const r=await api('/api/proyek'+(konfirmasi?'?hapusSemua=1':''),{method:'PUT',body:JSON.stringify(D)});const j=await r.json();
+  if(r.status==401){toast('Sesi berakhir, login ulang.',1);showLogin()}else if(r.ok){setDirty(false);toast('Tersimpan: '+j.count+' proyek.'+(j.dropped?` ${j.dropped} proyek di luar wilayah Anda diabaikan.`:''),j.dropped?1:0);if(j.dropped)D=(await getData()).filter(inScope),render()}else toast(j.error||'Gagal menyimpan',1)}
+ catch(e){toast('Gagal terhubung ke server.',1)}b.disabled=false}
+$('#save').onclick=()=>simpan();
+function dash(){const c=k=>cnt(D,k),a=avg(D,'progres'),r=avg(D,'rencana'),d=a-r,tot=D.reduce((x,p)=>x+ +p.nilai,0);
+ const it=[['bi-collection-fill','#1d4ed8','Total Proyek',D.length],['bi-play-fill','#16a34a','Berjalan',c('berjalan')],['bi-check2-circle','#2563eb','Selesai',c('selesai')],['bi-alarm-fill','#dc2626','Terlambat',c('terlambat')],['bi-cash-stack','#0a2463','Total Nilai Kontrak',rp(tot)]];
+ $('#ds').innerHTML=it.map(([i,c,l,v])=>`<div class="col-6 col-xl"><div class="card p-3 stat"><div class="ic" style="background:${c}"><i class="bi ${i}"></i></div><div><b>${v}</b><span>${l}</span></div></div></div>`).join('');
+ $('#dn').style.background=`conic-gradient(#2563eb ${a*3.6}deg,#dbe5f7 0)`;$('#dn').innerHTML=`<div><span>${a}%<small>Progres Fisik</small></span></div>`;
+ $('#pr').textContent=r+'%';$('#pa').textContent=a+'%';$('#pd').innerHTML=`<span class="${d<0?'text-danger':'text-success'}">${d>0?'+':''}${d}%</span>`;
+ $('#worst').innerHTML=[...D].filter(p=>p.progres<100).sort((x,y)=>dev(x)-dev(y)).slice(0,5).map(p=>`<div class="d-flex align-items-center gap-3 py-2 border-bottom"><div class="flex-grow-1"><div class="fw-semibold">${esc(p.nama)}</div><div class="progress mt-1"><div class="progress-bar" style="width:${p.progres}%"></div></div></div><div class="text-end small"><b>${p.progres}%</b><div class="${dev(p)<0?'text-danger':'text-success'}">${dev(p)>0?'+':''}${dev(p)}%</div></div>${pill(p)}</div>`).join('')||'<div class="text-muted">Belum ada data.</div>';
+ $('#soon').innerHTML=D.filter(p=>{const x=sisa(p);return x!=null&&x<=30}).sort((x,y)=>sisa(x)-sisa(y)).map(p=>`<div class="d-flex align-items-center gap-3 py-2 border-bottom"><div class="flex-grow-1"><div class="fw-semibold">${esc(p.nama)}</div><small class="text-muted">Kec. ${esc(p.kecamatan)} · ${esc(p.pelaksana)}</small></div><div class="text-end small"><b class="${sisa(p)<0?'late':''}">${sisaTxt(p)}</b><div class="text-muted">${p.progres}% dari target ${tgl(p.target)}</div></div>${pill(p)}</div>`).join('')||'<div class="text-muted">Tidak ada proyek yang mendekati jatuh tempo.</div>'}
+let SK='',SD=1;const TH=[['nama','Proyek'],['jenis','Jenis'],['progres','Progres'],['rencana','Rencana'],['dev','Deviasi'],['nilai','Nilai'],['target','Target'],['st','Status']];
+const val=(p,k)=>k=='dev'?dev(p):k=='st'?['terlambat','perhatian','berjalan','selesai'].indexOf(st(p)):p[k];
+let PG=1,PS=+(()=>{try{return localStorage.getItem('ps')}catch(e){return 0}})()||10;const SEL=new Set();
+function rows(){const q=$('#aq').value.toLowerCase(),s=$('#as').value,j=$('#aj').value,k=$('#ak').value,r=D.filter(p=>(!q||(p.nama+p.kecamatan+p.pelaksana).toLowerCase().includes(q))&&(!s||st(p)==s)&&(!j||p.jenis==j)&&(!k||p.kecamatan==k));
+ if(SK)r.sort((a,b)=>{const x=val(a,SK),y=val(b,SK);return(typeof x=='string'?x.localeCompare(y):x-y)*SD});return r}
+function pageRows(){const all=rows(),n=all.length,pages=Math.max(1,Math.ceil(n/PS));PG=Math.min(Math.max(1,PG),pages);
+ const a=(PG-1)*PS,b=Math.min(n,a+PS);
+ $('#pginfo').textContent=n?`Menampilkan ${a+1}–${b} dari ${n} proyek`+(n!=D.length?` (disaring dari ${D.length})`:''):(D.length?'Tidak ada proyek yang cocok dengan filter.':'Belum ada proyek.');
+ const pg=[],add=(l,t,o={})=>pg.push(`<li class="page-item ${o.on?'active':''} ${o.off?'disabled':''}"><button class="page-link" ${o.off?'disabled':''} data-pg="${t}" ${o.on?'aria-current="page"':''}>${l}</button></li>`);
+ add('‹',PG-1,{off:PG<=1});let last=0;
+ for(let i=1;i<=pages;i++){if(i==1||i==pages||Math.abs(i-PG)<=1){if(i-last>1)pg.push('<li class="page-item disabled"><span class="page-link">…</span></li>');add(i,i,{on:i==PG});last=i}}
+ add('›',PG+1,{off:PG>=pages});$('#pgn').innerHTML=pages>1?pg.join(''):'';
+ $('#pgn').querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>{PG=+x.dataset.pg;table();$('#tbl').scrollIntoView({block:'nearest'})});
+ selUi(all);return all.slice(a,b)}
+function selUi(all){all=all||rows();const n=all.filter(p=>SEL.has(+p.id)).length,c=$('#asel');c.checked=!!all.length&&n==all.length;c.indeterminate=n>0&&n<all.length;
+ $('#adn2').textContent=SEL.size;$('#adel').classList.toggle('d-none',!SEL.size);$('#aclr').classList.toggle('d-none',!SEL.size);$('#adall').disabled=!D.length}
+function table(){
+ $('#tbl').innerHTML='<thead class="table-light"><tr><th style="width:1%"></th>'+TH.map(([k,l])=>`<th data-s="${k}" style="cursor:pointer;white-space:nowrap">${l}${SK==k?(SD>0?' ▲':' ▼'):''}</th>`).join('')+'<th></th></tr></thead><tbody>'+
+ pageRows().map(p=>`<tr><td><div class="d-flex gap-2 align-items-start"><input type="checkbox" class="form-check-input mt-1 flex-none" data-sel="${p.id}" ${SEL.has(+p.id)?'checked':''} aria-label="Pilih ${esc(p.nama)}"><div><b>${esc(p.nama)}</b>${(p.galeri||[]).length?` <span class="badge text-bg-light" title="Foto lokasi"><i class="bi bi-camera"></i> ${p.galeri.length}</span>`:''}<div class="small text-muted">${esc(p.kecamatan)} · ${esc(p.pelaksana)}</div></div></div></td><td data-label="Jenis">${esc(p.jenis)}</td><td data-label="Progres (%)"><div class="input-group input-group-sm qp"><input type="number" min="0" max="100" class="form-control" data-q="${p.id}" value="${p.progres}" aria-label="Progres ${esc(p.nama)}"><span class="input-group-text">%</span></div></td><td data-label="Rencana">${p.rencana}%</td><td data-label="Deviasi" class="${dev(p)<0?'text-danger':'text-success'} fw-bold">${dev(p)>0?'+':''}${dev(p)}%</td><td data-label="Nilai">${rp(p.nilai)}</td><td data-label="Target">${tgl(p.target)}</td><td data-label="Status">${pill(p)}</td><td class="text-nowrap"><button class="btn btn-sm btn-light" data-e="${p.id}" title="Edit"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light" data-c="${p.id}" title="Duplikat"><i class="bi bi-copy"></i></button> <button class="btn btn-sm btn-light text-danger" data-d="${p.id}"><i class="bi bi-trash"></i></button></td></tr>`).join('')+'</tbody>';
+ document.querySelectorAll('#tbl th[data-s]').forEach(h=>h.onclick=()=>{SK==h.dataset.s?SD=-SD:(SK=h.dataset.s,SD=1);table()});
+ document.querySelectorAll('[data-sel]').forEach(c=>c.onchange=()=>{c.checked?SEL.add(+c.dataset.sel):SEL.delete(+c.dataset.sel);selUi()});
+ document.querySelectorAll('[data-q]').forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,+i.value||0));D=D.map(p=>p.id==i.dataset.q?{...p,progres:v,riwayat:catat(p.riwayat,v)}:p);setDirty(true);dash();lapor();const tr=i.closest('tr'),p=D.find(x=>x.id==i.dataset.q);tr.children[4].className=(dev(p)<0?'text-danger':'text-success')+' fw-bold';tr.children[4].textContent=(dev(p)>0?'+':'')+dev(p)+'%';tr.children[7].innerHTML=pill(p);toast('Progres diperbarui. Klik "Simpan ke Server" untuk menerapkan.')});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const {id,riwayat,galeri,...c}=D.find(p=>p.id==b.dataset.c);openForm({...c,nama:c.nama+' (salinan)',progres:0});editId=null;$('#mt').textContent='Duplikat Proyek'});
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>openForm(D.find(p=>p.id==b.dataset.e)));
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const p=D.find(x=>x.id==b.dataset.d);if(confirm('Hapus "'+p.nama+'"?')){D=D.filter(x=>x!==p);SEL.delete(+p.id);setDirty(true);render()}})}
+function lapor(){$('#lap').textContent=laporan(D);$('#lwa').href='https://wa.me/?text='+encodeURIComponent(laporan(D));$('#trend').innerHTML=tren(D)}
+function render(){dash();kecOpts();table();lapor()}
+$('#lcp').onclick=()=>navigator.clipboard?.writeText(laporan(D)).then(()=>toast('Laporan disalin.'));
+function openForm(p){editId=p?p.id:null;GF=((p&&p.galeri)||[]).map(g=>({...g}));GNEW=new Set();gKept=false;gDraw();$('#mt').textContent=p?'Edit Proyek':'Tambah Proyek';const f=$('#mf');f.reset();
+ $('#pm').classList.add('d-none');if(p)Object.keys(p).forEach(k=>f.elements[k]&&(f.elements[k].value=p[k]));else{f.elements.lat.value=-7.2756;f.elements.lng.value=112.7378;f.elements.progres.value=0;f.elements.rencana.value=0}modal().show()}
+$('#add').onclick=()=>openForm();
+$('#mf').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));
+ if(scope().length&&!scope().includes(String(o.kecamatan||'').trim()))return toast('Kecamatan harus salah satu wilayah Anda: '+scope().join(', '),1);
+ ['progres','rencana','nilai','lat','lng'].forEach(k=>o[k]=+o[k]||0);o.galeri=GF.map(g=>({...g}));gKept=true;o.progres=Math.min(100,o.progres);o.rencana=Math.min(100,o.rencana);
+ if(editId!=null)D=D.map(p=>p.id==editId?{...p,...o,riwayat:(p.progres!=o.progres||!(p.riwayat||[]).length)?catat(p.riwayat,o.progres):p.riwayat}:p);else D.push({id:Math.max(0,...D.map(p=>+p.id))+1,...o,riwayat:catat([],o.progres)});
+ modal().hide();setDirty(true);render()};
+const refilter=()=>{PG=1;table()};
+$('#aq').oninput=$('#as').onchange=$('#aj').onchange=$('#ak').onchange=refilter;
+$('#aps').value=String(PS);if($('#aps').value!=String(PS)){PS=10;$('#aps').value='10'}
+$('#aps').onchange=()=>{PS=+$('#aps').value||10;PG=1;try{localStorage.setItem('ps',PS)}catch(e){}table()};
+$('#asel').onchange=()=>{const on=$('#asel').checked;rows().forEach(p=>on?SEL.add(+p.id):SEL.delete(+p.id));table()};
+$('#aclr').onclick=()=>{SEL.clear();table()};
+function kecOpts(){const cur=$('#ak').value;$('#ak').innerHTML='<option value="">Semua kecamatan</option>'+[...new Set(D.map(p=>p.kecamatan).filter(Boolean))].sort().map(k=>`<option ${k==cur?'selected':''}>${esc(k)}</option>`).join('')}
+/* ---- hapus terpilih / hapus semua (dengan konfirmasi) ---- */
+let MX=null;const mxm=()=>bootstrap.Modal.getOrCreateInstance($('#mx'));
+function konfirmasi({judul,teks,ketik,label,aksi}){MX=aksi;$('#mxt').textContent=judul;$('#mxp').innerHTML=teks;$('#mxk').classList.toggle('d-none',!ketik);$('#mxi').value='';$('#mxok').textContent=label;$('#mxok').disabled=!!ketik;mxm().show();if(ketik)setTimeout(()=>$('#mxi').focus(),300)}
+$('#mxi').oninput=()=>{$('#mxok').disabled=$('#mxi').value.trim().toUpperCase()!=='HAPUS'};
+$('#mxok').onclick=async()=>{const f=MX;MX=null;mxm().hide();f&&await f()};
+$('#adel').onclick=()=>{const n=SEL.size;if(!n)return;konfirmasi({judul:'Hapus proyek terpilih',teks:`<b>${n} proyek</b> akan dihapus dari daftar (beserta foto lokasinya setelah Anda menekan <i>Simpan ke Server</i>).`,ketik:false,label:'Hapus '+n+' proyek',aksi:()=>{D=D.filter(p=>!SEL.has(+p.id));SEL.clear();setDirty(true);render();toast(n+' proyek dihapus. Klik "Simpan ke Server" untuk menerapkan.')}})};
+$('#adall').onclick=()=>{if(!D.length)return;const foto=D.reduce((a,p)=>a+(p.galeri||[]).length,0),wil=!isSU()&&scope().length;
+ konfirmasi({judul:'Hapus SEMUA data proyek',ketik:true,label:'Hapus semua permanen',
+  teks:`<div class="alert alert-danger py-2 small mb-2"><i class="bi bi-exclamation-triangle-fill"></i> Tindakan ini <b>tidak dapat dibatalkan</b>.</div>Seluruh <b>${D.length} proyek</b>${foto?` dan <b>${foto} foto lokasi</b>`:''}${wil?' di wilayah Anda':''} akan dihapus <b>langsung dari server</b>. Cadangan JSON diunduh otomatis lebih dulu — simpan berkas itu bila ingin memulihkan lewat <i>Impor</i>.`,
+  aksi:async()=>{const prev=D;dl(new Blob([JSON.stringify(prev,null,1)],{type:'application/json'}),'cadangan-proyek-'+today()+'.json');
+   D=[];SEL.clear();setDirty(true);render();await simpan(true);
+   if(dirty){D=prev;render();toast('Gagal menghapus di server; data dikembalikan.',1)}else toast('Seluruh data proyek telah dihapus. Cadangan JSON sudah diunduh.')}})};
+const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()};
+$('#ej').onclick=()=>dl(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}),'proyek.json');
+$('#ex').onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.map(({riwayat,galeri,...p})=>({...p,jumlahFoto:(galeri||[]).length}))),'proyek');XLSX.writeFile(wb,'proyek.xlsx')};
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{
+  let rows=[];const name=f.name.toLowerCase();
+  if(name.endsWith('.json')){rows=JSON.parse(await f.text());if(!Array.isArray(rows))throw new Error('Format JSON harus berupa array data proyek.');}
+  else{
+   if(typeof XLSX==='undefined')throw new Error('Library XLSX belum termuat. Refresh halaman lalu coba lagi.');
+   const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+   if(!wb.SheetNames.length)throw new Error('Workbook tidak memiliki sheet.');
+   rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false});
+  }
+  if(!rows.length)throw new Error('File tidak memiliki data.');
+  const key=k=>String(k).trim().toLowerCase().replace(/\s+/g,'');
+  rows=rows.map(r=>{const x={};Object.keys(r).forEach(k=>x[key(k)]=r[k]);return x;});
+  const required=['nama','jenis','kecamatan','lat','lng','progres','rencana','nilai','pelaksana','target'];
+  const missing=required.filter(k=>!(k in rows[0]));
+  if(missing.length)throw new Error('Kolom tidak lengkap: '+missing.join(', '));
+  const toNum=v=>{const n=Number(String(v??'').replace(/[^0-9eE+\-.]/g,''));return Number.isFinite(n)?n:0};
+  const old=new Map(D.map(p=>[+p.id,p]));
+  D=rows.map((r,i)=>({id:toNum(r.id)||i+1,galeri:Array.isArray(r.galeri)?r.galeri:((old.get(toNum(r.id)||i+1)||{}).galeri||[]),nama:String(r.nama||'').trim(),jenis:String(r.jenis||'').toLowerCase().includes('drain')?'Drainase':'Rumah Pompa',kecamatan:String(r.kecamatan||'').trim(),lat:toNum(r.lat),lng:toNum(r.lng),progres:Math.max(0,Math.min(100,toNum(r.progres))),rencana:Math.max(0,Math.min(100,toNum(r.rencana))),nilai:Math.max(0,toNum(r.nilai)),pelaksana:String(r.pelaksana||'-').trim(),target:String(r.target||'').trim().slice(0,10),catatan:String(r.catatan||'').trim().slice(0,300),foto:/^https:\/\//.test(String(r.foto||''))?String(r.foto):'',riwayat:Array.isArray(r.riwayat)?r.riwayat:[]})).map(p=>({...p,riwayat:p.riwayat.length?p.riwayat:catat([],p.progres)})).filter(p=>p.nama);
+  if(!D.length)throw new Error('Tidak ada proyek yang memiliki nama.');
+  setDirty(true);render();toast(D.length+' proyek diimpor. Klik "Simpan ke Server" untuk menerapkan.');
+ }catch(x){console.error('IMPORT ERROR:',x);toast('File tidak valid: '+(x.message||x),1)}e.target.value=''};
+ let pm,pk;const OSM='https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+$('#pick').onclick=()=>{const b=$('#pm'),f=$('#mf').elements;b.classList.toggle('d-none');if(b.classList.contains('d-none'))return;
+ const ll=[+f.lat.value||-7.2756,+f.lng.value||112.7378];
+ if(!pm){pm=L.map(b).setView(ll,14);L.tileLayer(OSM,{attribution:'© OpenStreetMap · © CARTO'}).addTo(pm);pk=L.marker(ll).addTo(pm);
+  pm.on('click',e=>{pk.setLatLng(e.latlng);f.lat.value=e.latlng.lat.toFixed(6);f.lng.value=e.latlng.lng.toFixed(6)})}
+ else{pm.setView(ll,14);pk.setLatLng(ll)}setTimeout(()=>pm.invalidateSize(),60)};
+
+/* ===== Kelola admin (superuser) ===== */
+const fmtW=t=>t?new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+async function loadAdmins(){try{const r=await api('/api/admins'),j=await r.json();if(!r.ok)return toast(j.error||'Gagal memuat akun',1);ADM=j;drawAdmins()}catch(e){toast('Gagal terhubung ke server.',1)}}
+function drawAdmins(){$('#adn').textContent=ADM.length;
+ $('#adt').innerHTML='<thead class="table-light"><tr><th>Akun</th><th>Wilayah</th><th>Status</th><th>Login terakhir</th><th></th></tr></thead><tbody>'+(ADM.map(a=>`<tr><td><b>${esc(a.username)}</b><div class="small text-muted">${esc(a.nama)||'—'}</div></td>
+ <td data-label="Wilayah">${a.wilayah.length?a.wilayah.map(w=>`<span class="badge bg-primary-subtle text-primary-emphasis me-1">${esc(w)}</span>`).join(''):'<span class="text-muted small">Semua kecamatan</span>'}</td>
+ <td data-label="Status"><span class="pill ${a.aktif?'st-berjalan':'st-terlambat'}">${a.aktif?'Aktif':'Nonaktif'}</span></td><td data-label="Login terakhir" class="small">${fmtW(a.terakhirLogin)}</td>
+ <td class="text-nowrap"><button class="btn btn-sm btn-light" data-ae="${esc(a.username)}" title="Edit"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light" data-ar="${esc(a.username)}" title="Reset password"><i class="bi bi-key"></i></button> <button class="btn btn-sm btn-light text-danger" data-ad="${esc(a.username)}" title="Hapus"><i class="bi bi-trash"></i></button></td></tr>`).join('')||'<tr><td colspan="5" class="text-center text-muted py-4">Belum ada akun admin. Klik “Tambah Admin”.</td></tr>')+'</tbody>';
+ document.querySelectorAll('[data-ae]').forEach(b=>b.onclick=()=>openAdm(ADM.find(a=>a.username==b.dataset.ae)));
+ document.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>resetPw(b.dataset.ar));
+ document.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>delAdm(b.dataset.ad))}
+const sandi=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',a=new Uint32Array(12);crypto.getRandomValues(a);return[...a].map(x=>c[x%c.length]).join('')};
+let editAdm=null;
+function openAdm(a){editAdm=a||null;const f=$('#maf').elements;$('#maf').reset();$('#mat').textContent=a?'Edit Admin':'Tambah Admin';
+ f.username.readOnly=!!a;f.username.value=a?a.username:'';f.nama.value=a?a.nama:'';f.password.required=!a;$('#mapw').classList.toggle('d-none',!!a);$('#maaw').classList.toggle('d-none',!a);f.aktif.checked=a?a.aktif:true;
+ const sel=new Set(a?a.wilayah:[]);$('#mwl').innerHTML=kecList().map((k,i)=>`<div class="form-check"><input class="form-check-input" type="checkbox" value="${esc(k)}" id="wk${i}" ${sel.has(k)?'checked':''}><label class="form-check-label" for="wk${i}">${esc(k)}</label></div>`).join('')||'<div class="small text-muted">Belum ada data kecamatan dari proyek.</div>';
+ bootstrap.Modal.getOrCreateInstance($('#ma')).show()}
+function tampilkan(user,pw,judul){$('#mrt').textContent=`${judul}\nURL      : ${location.origin}/admin\nUsername : ${user}\nPassword : ${pw}`;bootstrap.Modal.getOrCreateInstance($('#mr')).show()}
+$('#mrc').onclick=()=>navigator.clipboard?.writeText($('#mrt').textContent).then(()=>toast('Kredensial disalin.'));
+$('#adadd').onclick=()=>openAdm(null);$('#gen').onclick=()=>{$('#maf').elements.password.value=sandi()};
+$('#maf').onsubmit=async e=>{e.preventDefault();const f=e.target.elements,w=[...document.querySelectorAll('#mwl input:checked')].map(x=>x.value);
+ const body=editAdm?{username:editAdm.username,nama:f.nama.value,wilayah:w,aktif:f.aktif.checked}:{username:f.username.value,nama:f.nama.value,password:f.password.value,wilayah:w};
+ try{const r=await api('/api/admins',{method:editAdm?'PUT':'POST',body:JSON.stringify(body)}),j=await r.json();if(!r.ok)return toast(j.error||'Gagal menyimpan akun',1);
+  bootstrap.Modal.getOrCreateInstance($('#ma')).hide();await loadAdmins();
+  if(!editAdm)tampilkan(body.username,body.password,'Akun admin baru dibuat');else toast('Akun diperbarui.')}catch(x){toast('Gagal terhubung ke server.',1)}};
+async function resetPw(u){if(!confirm(`Reset password ${u}? Password lama langsung tidak berlaku.`))return;const pw=sandi();
+ try{const r=await api('/api/admins',{method:'PUT',body:JSON.stringify({username:u,password:pw})}),j=await r.json();if(!r.ok)return toast(j.error||'Gagal reset',1);tampilkan(u,pw,'Password direset')}catch(x){toast('Gagal terhubung ke server.',1)}}
+async function delAdm(u){if(!confirm(`Hapus akun ${u}? Tindakan ini tidak dapat dibatalkan.`))return;
+ try{const r=await api('/api/admins?username='+encodeURIComponent(u),{method:'DELETE'}),j=await r.json();if(!r.ok)return toast(j.error||'Gagal menghapus',1);toast('Akun dihapus.');loadAdmins()}catch(x){toast('Gagal terhubung ke server.',1)}}
+
+/* ===== Log aktivitas ===== */
+let LOG=[];
+async function loadLog(){try{const r=await api('/api/log'),j=await r.json();if(!r.ok)return toast(j.error||'Gagal memuat log',1);LOG=j;
+ const cur=$('#lgu').value;$('#lgu').innerHTML='<option value="">Semua pengguna</option>'+[...new Set(LOG.map(l=>l.u))].map(u=>`<option ${u==cur?'selected':''}>${esc(u)}</option>`).join('');drawLog()}catch(e){toast('Gagal terhubung ke server.',1)}}
+function drawLog(){const u=$('#lgu').value,L=LOG.filter(l=>!u||l.u==u);
+ $('#lgl').innerHTML=L.map(l=>`<div class="feed" style="align-items:flex-start"><span class="dl" style="min-width:34px"><i class="bi ${l.aksi=='akun'?'bi-person-gear':'bi-pencil-square'}"></i></span><div class="flex-grow-1"><div class="small"><b>${esc(l.u)}</b> <span class="badge ${l.r=='superuser'?'bg-warning text-dark':'bg-light text-dark'}">${l.r=='superuser'?'Superuser':'Admin'}</span> · ${esc(l.ringkas)}</div>
+ ${(l.detail||[]).length?`<details class="small text-muted"><summary>Rincian (${l.detail.length}${l.lebih?'+'+l.lebih:''})</summary><ul class="mb-0 ps-3">${l.detail.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></details>`:''}</div><small class="text-muted text-nowrap">${fmtW(l.t)}</small></div>`).join('')||'<div class="text-muted">Belum ada aktivitas tercatat.</div>'}
+$('#lgu').onchange=drawLog;$('#lgr').onclick=loadLog;
+
+/* ===== Tur panduan ===== */
+const narrow=()=>innerWidth<992,openSide=()=>{if(narrow())$('#side').classList.add('open')},closeSide=()=>$('#side').classList.remove('open');
+const admTour=()=>[
+ {welcome:true,title:'Tur Panduan Admin',text:'Kenali menu dan alur kerja admin dalam ±1 menit: memantau, memperbarui progres, mengunggah foto lokasi, lalu menyimpan.'},
+ {sel:'#side nav',before:openSide,after:closeSide,wait:350,title:'Menu utama',text:'<b>Dashboard</b> untuk ringkasan, <b>Daftar Proyek</b> untuk mengubah data, dan <b>Akun Saya</b> untuk ganti password.'},
+ {sel:'#ds',before:()=>goto('dash'),title:'Ringkasan proyek',text:'Total proyek, berjalan, selesai, terlambat, dan total nilai kontrak — sesuai wilayah kerja Anda.'},
+ {sel:'#vs',title:'Pengunjung situs',text:'Jumlah pengunjung online, hari ini, 7 hari, dan total, beserta grafik 14 hari terakhir.'},
+ {sel:'#worst',title:'Proyek tertinggal',text:'Lima proyek dengan deviasi terburuk — prioritas tindak lanjut. Pengingat jatuh tempo ada di bawahnya.'},
+ {sel:'#lcp',title:'Laporan ringkas',text:'Teks laporan siap <b>salin</b> atau <b>kirim lewat WhatsApp</b>, otomatis mengikuti data terbaru.'},
+ {sel:'#add',before:()=>goto('list'),title:'Tambah & edit proyek',text:'Isi data, <b>pilih lokasi di peta</b>, lalu <b>unggah foto lokasi</b> (maks. 8, dikompres otomatis) dan catatan lapangan. Semua tampil di halaman publik.'},
+ {sel:'.qp',skip:()=>!document.querySelector('.qp'),title:'Ubah progres cepat',text:'Ketik progres baru langsung di tabel. Riwayat dan grafik tercatat otomatis.'},
+ {sel:'#imp',title:'Impor & ekspor',text:'Impor data dari <b>Excel/JSON</b>, atau unduh sebagai XLSX/JSON untuk cadangan.'},
+ {sel:'#save',title:'Simpan ke Server',text:'Perubahan baru <b>tampil di publik setelah disimpan</b>. Lencana “Belum disimpan” mengingatkan bila masih ada perubahan.'},
+ {sel:'[data-v=admins]',skip:()=>!isSU(),before:openSide,after:closeSide,wait:350,title:'Kelola admin (superuser)',text:'Buat akun admin, batasi wilayah kecamatan, nonaktifkan, atau reset password. Semua perubahan tercatat di <b>Log Aktivitas</b>.'},
+ {sel:'#tur',before:openSide,after:closeSide,wait:350,title:'Selesai! 🎉',text:'Ulangi tur ini kapan saja lewat menu <b>Tur Panduan</b>.'}];
+$('#tur').onclick=()=>{closeSide();Tour.start(admTour(),{key:'adm_'+(SES?SES.user:'')})};
+$('#tur').onkeydown=e=>{if(e.key=='Enter')$('#tur').click()};
+
+/* ===== Pengunjung situs ===== */
+const nf=n=>Number(n||0).toLocaleString('id-ID');
+async function loadVisit(){try{const r=await fetch('/api/visit',{cache:'no-store'});if(!r.ok)throw 0;const v=await r.json(),h=v.hari||[],mx=Math.max(1,...h.map(x=>x.n)),w=h.slice(-7).reduce((a,x)=>a+x.n,0);
+ $('#vs').innerHTML=[['Online sekarang',v.online,'#16a34a'],['Hari ini',v.hariIni,'#2563eb'],['7 hari terakhir',w,'#0891b2'],['Total pengunjung',v.total,'#0a2463']].map(([l,n,c])=>`<div class="col-6 col-md-3"><div class="rounded-3 p-2" style="background:${c}14"><div class="fs-4 fw-bold" style="color:${c}">${nf(n)}</div><div class="small text-muted">${l}</div></div></div>`).join('');
+ $('#vb').innerHTML=h.map(x=>`<div class="vb" title="${tgl(x.t)}: ${nf(x.n)} pengunjung"><span>${x.n||''}</span><i style="height:${Math.round(x.n/mx*100)}%"></i><small>${x.t.slice(8)}</small></div>`).join('')}
+ catch(e){$('#vs').innerHTML='<div class="col-12 text-muted small">Data pengunjung belum tersedia.</div>';$('#vb').innerHTML=''}}
+$('#vr').onclick=loadVisit;
+
+/* ===== Foto lokasi (unggah) ===== */
+let GF=[],GNEW=new Set(),gKept=false;const MAXF=8;
+function gDraw(){$('#gf').innerHTML=GF.map((g,i)=>`<div class="gi"><img src="/api/foto?f=${esc(g.f)}" alt="Foto ${i+1}"><input class="form-control form-control-sm" maxlength="80" placeholder="Keterangan foto (opsional)" value="${esc(g.k||'')}" data-gk="${i}" aria-label="Keterangan foto ${i+1}"><button type="button" class="btn btn-sm btn-light text-danger" data-gd="${i}" title="Hapus foto"><i class="bi bi-trash"></i></button></div>`).join('');
+ $('#gf').querySelectorAll('[data-gk]').forEach(e=>e.oninput=()=>{GF[+e.dataset.gk].k=e.value});
+ $('#gf').querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>{const g=GF.splice(+b.dataset.gd,1)[0];if(g&&GNEW.has(g.f)){GNEW.delete(g.f);api('/api/foto?f='+g.f,{method:'DELETE'}).catch(()=>{})}gDraw()});
+ $('#gadd').disabled=GF.length>=MAXF;$('#gst').textContent=GF.length?GF.length+' / '+MAXF+' foto':''}
+async function loadImg(f){try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}
+ return await new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('Gambar tidak dapat dibaca (format tidak didukung peramban).'))};i.src=u})}
+async function kompres(f){const im=await loadImg(f),W=im.width||im.naturalWidth,H=im.height||im.naturalHeight,k=Math.min(1,1600/Math.max(W,H)),c=document.createElement('canvas');
+ c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+ let q=.82,b;do{b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));q-=.1}while(b&&b.size>1.8e6&&q>.3);
+ if(!b)throw new Error('Gagal memproses gambar.');
+ return await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)})}
+$('#gadd').onclick=()=>$('#gfile').click();
+$('#gfile').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let n=0;
+ for(const f of fs){if(GF.length>=MAXF){toast('Maksimal '+MAXF+' foto per proyek.',1);break}
+  $('#gst').textContent='Mengunggah '+(++n)+' dari '+fs.length+'…';
+  try{const data=await kompres(f),r=await api('/api/foto',{method:'POST',body:JSON.stringify({data})}),j=await r.json();
+   if(r.status==401){toast('Sesi berakhir, login ulang.',1);break}if(!r.ok)throw new Error(j.error||'Gagal mengunggah');
+   GF.push({f:j.f,k:'',t:new Date().toISOString()});GNEW.add(j.f);gDraw()}
+  catch(x){toast((f.name||'Foto')+': '+(x.message||x),1)}}
+ gDraw()};
+/* tutup tanpa menyimpan: buang foto yang baru diunggah di formulir ini */
+$('#md').addEventListener('hidden.bs.modal',()=>{if(!gKept)GNEW.forEach(f=>api('/api/foto?f='+f,{method:'DELETE'}).catch(()=>{}));GNEW=new Set()});
+
+/* ===== Ganti password sendiri ===== */
+$('#pwf').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/auth',{method:'PATCH',body:JSON.stringify({lama:$('#pw0').value,baru:$('#pw1').value})}),j=await r.json();
+ if(!r.ok)return toast(j.error||'Gagal mengganti password',1);$('#pwf').reset();toast('Password diganti.')}catch(x){toast('Gagal terhubung ke server.',1)}};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+initTema();
+ init();
+</script><script src="assets/admin-plus.js"></script><script src="assets/admin-warga.js"></script><script src="assets/admin-pompa.js"></script><script src="assets/admin-jadwal.js"></script><script src="assets/admin-info.js"></script><script src="assets/admin-laporan.js"></script><script src="assets/admin-papan.js"></script><script src="assets/admin-kunjungan.js"></script><script src="assets/admin-ulasan.js"></script><script src="assets/admin-kontak.js"></script><script src="assets/admin-ui.js"></script></body></html>

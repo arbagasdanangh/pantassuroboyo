@@ -1,0 +1,75 @@
+/* v4.0 — ROMBAK TAMPILAN (dimuat paling akhir). Bahasa desain baru: header kaca terang, hero kartu membulat,
+   kartu statistik beraksen, nav bawah mengambang, panel lembut. Memakai variabel tema (--t-*) sehingga ikut palet warna & mode gelap. */
+:root{--r-lg:26px;--r-md:18px;--sh-s:0 1px 2px rgba(10,36,99,.06),0 6px 18px rgba(10,36,99,.07);--sh-m:0 2px 4px rgba(10,36,99,.06),0 14px 34px rgba(10,36,99,.12)}
+[data-bs-theme=dark]{--sh-s:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);--sh-m:0 2px 4px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.45)}
+body{background:radial-gradient(900px 420px at 100% -80px,color-mix(in srgb,var(--t-md,#1d4ed8) 12%,transparent),transparent 70%),radial-gradient(700px 400px at -10% 30%,color-mix(in srgb,var(--t-lt,#38bdf8) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.02em}
+
+/* ---------- header kaca terang ---------- */
+.top{background:color-mix(in srgb,var(--card,#fff) 78%,transparent)!important;color:var(--ink)!important;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(10,36,99,.35)!important;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.top-in{height:62px}
+.brand b{color:var(--ink);font-weight:800;letter-spacing:-.01em}.brand small{color:var(--mut);opacity:1}
+.brand i{background:linear-gradient(135deg,var(--t-lt,#38bdf8),var(--t-md,#1d4ed8))!important;color:#fff!important}
+.ib{background:var(--sky)!important;color:var(--t-md,#1d4ed8)!important;border:1px solid var(--line)}
+.ib:hover{background:color-mix(in srgb,var(--t-md,#1d4ed8) 14%,var(--card))!important}
+.btn-gold{background:linear-gradient(135deg,var(--t-md,#1d4ed8),var(--t-dk,#0a2463))!important;color:#fff!important;box-shadow:0 6px 16px color-mix(in srgb,var(--t-md,#1d4ed8) 40%,transparent)!important}
+
+/* ---------- hero: kartu membulat ---------- */
+.hero{margin:12px 12px 0;border-radius:var(--r-lg);background:radial-gradient(520px 260px at 90% 0%,color-mix(in srgb,var(--t-lt,#38bdf8) 55%,transparent),transparent 70%),radial-gradient(420px 260px at 0% 100%,color-mix(in srgb,var(--t-sky,#7dd3fc) 30%,transparent),transparent 70%),linear-gradient(135deg,var(--t-dk,#0a2463),var(--t-md,#1d4ed8))!important;box-shadow:var(--sh-m)}
+.hero::after{display:none}
+.hero h1{font-weight:800;letter-spacing:-.03em}
+.hero .tag{opacity:.9}
+.hero .g-cap{background:#ffffff1c;border:1px solid #ffffff30;border-radius:12px;padding:6px 10px;display:inline-flex;align-self:flex-start}
+.gauge{filter:drop-shadow(0 10px 24px rgba(0,0,0,.28))}
+
+/* ---------- kartu statistik ---------- */
+.stats{margin-top:-34px}
+.stat{border:1px solid var(--line)!important;border-radius:20px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--t-md,#1d4ed8)))!important;box-shadow:var(--sh-s)!important;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,var(--t-lt,#38bdf8),var(--t-md,#1d4ed8));opacity:.7}
+.stat b{font-weight:800;letter-spacing:-.02em}
+.stat .ic{border-radius:14px}
+
+/* ---------- toolbar, chip, panel ---------- */
+.search input{box-shadow:var(--sh-s);border:1px solid var(--line)}
+.tabs,.seg{border:1px solid var(--line);box-shadow:var(--sh-s)}
+.chip{border:1px solid var(--line);box-shadow:none}.chip.on{background:var(--t-md,#1d4ed8)!important;color:#fff!important;border-color:transparent}
+.mapcard,.panel{border-radius:var(--r-lg)!important;box-shadow:var(--sh-m);border:1px solid var(--line)}
+.pitem{border-radius:16px;transition:background .2s,transform .2s}.pitem:hover{background:color-mix(in srgb,var(--t-md,#1d4ed8) 7%,transparent)}
+.bar{border-radius:99px}.pill{font-weight:800}
+.card,.statview .card{border-radius:var(--r-md);box-shadow:var(--sh-s);border:1px solid var(--line)}
+dialog{border-radius:24px!important;box-shadow:var(--sh-m)}
+footer{border-radius:var(--r-lg) var(--r-lg) 0 0}
+
+/* ---------- ponsel & tablet ---------- */
+@media(max-width:899px){
+ :root{--nav:92px}
+ .hero{margin:10px 10px 0;padding:18px 0 64px}
+ .hero-in{grid-template-columns:96px 1fr}
+ .stats{margin:-40px -14px 0}
+ .bnav{left:12px;right:12px;bottom:calc(10px + var(--sab));height:66px;padding:6px;border-radius:26px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent)!important;box-shadow:var(--sh-m)!important;gap:4px;background:color-mix(in srgb,var(--card) 86%,transparent)!important}
+ .bnav button{border-radius:20px;font-size:.68rem;font-weight:700;transition:background .2s,color .2s}
+ .bnav button::before{display:none!important}
+ .bnav button.on{background:color-mix(in srgb,var(--t-md,#1d4ed8) 14%,transparent);color:var(--t-md,#1d4ed8)}
+ body{padding-bottom:calc(var(--nav) + var(--sab) + 6px)}
+ #detail{border-radius:28px 28px 0 0}
+ body[data-view=list] #list{border-radius:var(--r-md);box-shadow:var(--sh-m)}
+}
+/* ---------- desktop ---------- */
+@media(min-width:900px){
+ .hero{max-width:1240px;margin:20px auto 0;padding:30px 0 76px;border-radius:32px}
+ .hero .wrap{max-width:none;padding:0 40px}
+ .stats{padding:0 4px}
+ .top-in{height:66px}
+ .panel{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.pitem{transition:none}}
+/* perbaikan detail */
+.mn-burger{background:var(--sky)!important;color:var(--t-md,#1d4ed8)!important;border:1px solid var(--line)}
+body.mn-open .mn-burger{background:color-mix(in srgb,var(--t-md,#1d4ed8) 16%,var(--card))!important}
+@media(max-width:899px){
+ .hero{padding:16px 0 46px}
+ .hero-in{grid-template-columns:92px 1fr;gap:12px}
+ .stats{margin-top:-30px}
+ #plus{scroll-margin-top:70px}
+}
+@media(min-width:900px){.hero{padding:30px 0 62px}}

@@ -1,0 +1,25 @@
+/* v4.2 — Misi Warga */
+.msbtn{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:12px;border:1px solid var(--line,#e1e8f6);border-radius:14px;background:var(--card,#fff);color:var(--ink,#0f1b3d);text-align:left;cursor:pointer;font:inherit;min-height:52px}
+.msbtn>i{font-size:1.4rem;color:var(--t-md,#1d4ed8)}.msbtn span{flex:1}.msbtn b{display:block;font-size:.9rem}.msbtn small{display:block;opacity:.7;font-size:.74rem}
+.msbtn:focus-visible,.ms-x:focus-visible{outline:3px solid var(--t-md,#1d4ed8);outline-offset:2px}
+dialog.ms-dlg{width:min(540px,95vw);max-height:92vh;overflow:auto;padding:0;margin-top:4vh}
+.ms-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:var(--card,#fff);z-index:2;border-bottom:1px solid var(--line,#e1e8f6)}
+.ms-x{border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);color:inherit;border-radius:10px;width:40px;height:40px;cursor:pointer}
+.ms-b{padding:14px 16px 20px}
+.ms-hero{display:flex;gap:14px;align-items:center;padding:14px;border-radius:22px;color:#fff;background:linear-gradient(135deg,var(--t-dk,#0a2463),var(--t-md,#1d4ed8));box-shadow:0 14px 30px -14px var(--t-md,#1d4ed8)}
+.ms-ring{flex:none;width:96px}.ms-r{display:block;width:100%}.ms-r0{fill:none;stroke:#ffffff30;stroke-width:9}.ms-r1{fill:none;stroke:#f5b700;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .8s}
+.ms-xp{fill:#fff;font-weight:900;font-size:26px}.ms-xl{fill:#ffffffcc;font-size:11px;font-weight:700;letter-spacing:.1em}
+.ms-t small{display:block;opacity:.8;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.ms-t b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}.ms-t>span{display:block;font-size:.8rem;opacity:.9;margin-top:3px}
+.ms-sm{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ms-sm em{font-style:normal;background:#ffffff26;border-radius:99px;padding:3px 10px;font-size:.74rem;font-weight:700}
+.ms-h{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;opacity:.65;margin:18px 2px 8px}
+.ms-i{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line,#e1e8f6);border-radius:16px;margin-bottom:8px;background:var(--card,#fff)}
+.ms-ic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--sky,#e6eefc);color:var(--t-md,#1d4ed8);font-size:1.2rem}
+.ms-i.done{border-color:#16a34a66;background:color-mix(in srgb,#16a34a 8%,var(--card,#fff))}.ms-i.done .ms-ic{background:#16a34a;color:#fff}
+.ms-tx{flex:1;min-width:0}.ms-tx b{display:block;font-size:.88rem}.ms-tx small{display:block;font-size:.74rem;opacity:.7}
+.ms-pb{height:5px;border-radius:3px;background:var(--sky,#e6eefc);margin-top:6px;overflow:hidden}.ms-pb i{display:block;height:100%;background:var(--t-md,#1d4ed8);border-radius:3px}.ms-i.done .ms-pb i{background:#16a34a}
+.ms-pt{flex:none;font-weight:800;font-size:.86rem;text-align:right}.ms-pt small{display:block;font-size:.62rem;opacity:.7}
+.ms-bd{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.ms-ba{text-align:center;opacity:.4;filter:grayscale(1)}.ms-ba.on{opacity:1;filter:none}
+.ms-ba span{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 4px;border-radius:50%;background:linear-gradient(135deg,#f5b700,#fb923c);color:#fff;font-size:1.4rem;box-shadow:0 6px 14px -6px #f59e0b}.ms-ba small{display:block;font-size:.62rem;line-height:1.15;font-weight:700}
+.ms-toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:3000;max-width:min(92vw,380px);background:#0a2463;color:#fff;padding:11px 16px;border-radius:16px;font-size:.84rem;transition:.25s;box-shadow:0 10px 30px #0006}.ms-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:420px){.ms-bd{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){.ms-r1,.ms-toast{transition:none}}

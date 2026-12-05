@@ -1,0 +1,11 @@
+/* v3.10 — prakiraan hujan, kartu progres, progres tertimbang */
+.rain{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd,#d9e2ef);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:.86rem}
+.rain.warn{border-color:#f59e0b;background:#f59e0b14}.rain.bad{border-color:#dc2626;background:#dc262614}
+.rain .bi{font-size:1.3rem}.rain b{display:block}.rain .rd{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.rain .rd span{border-radius:8px;padding:3px 8px;background:#0a246312;font-size:.78rem}
+.sharecard{margin:6px 0 10px}
+.wgt{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-radius:14px;padding:12px 14px;border:1px solid var(--bd,#d9e2ef)}
+.wgt>div{flex:1;min-width:120px}.wgt small{display:block;opacity:.7}.wgt b{font-size:1.25rem}
+.mbars{display:flex;gap:6px;align-items:flex-end;height:70px;width:100%;margin-top:4px}
+.mbars i{flex:1;background:#2563eb;border-radius:4px 4px 0 0;min-height:3px;position:relative}
+.mbars i em{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:.62rem;font-style:normal;opacity:.7;white-space:nowrap}

@@ -1,0 +1,12 @@
+/* v3.43 — kontak layanan */
+dialog.kt-dlg{width:min(560px,94vw);margin-top:6vh;max-height:88vh;overflow:auto;padding:0 16px 16px}
+.kt-h{display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px;position:sticky;top:0;background:var(--card);z-index:1}
+.kt-x{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;width:36px;height:36px;cursor:pointer}
+.kt-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.kt-f select{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:10px;padding:10px;min-width:0}
+.kt-r{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.kt-i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.kt-t{flex:1;min-width:0;font-size:.88rem}.kt-t small{display:block;opacity:.72;font-size:.76rem;overflow-wrap:anywhere}.kt-c{font-style:italic}
+.kt-a{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.kt-a a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;font-weight:800;font-size:.82rem;text-decoration:none;color:#fff}
+.kt-call{background:var(--t-md,#1d4ed8)}.kt-wa{background:#15803d}
+.kt-em{padding:22px;text-align:center;opacity:.7}

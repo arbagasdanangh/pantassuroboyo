@@ -1,0 +1,14 @@
+/* v3.21 — Siaga Hujan: kesiapan kota menghadapi hujan */
+.mtool.siaga{max-height:68%;overflow:auto;width:auto}
+.sgc{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}.sgc button{border:1px solid var(--line,#e1e8f6);background:var(--bg,#f2f6ff);color:inherit;border-radius:99px;padding:4px 10px;font-size:.76rem;cursor:pointer}.sgc button.on{background:var(--navy,#0a2463);color:#fff;border-color:transparent}
+.sgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.sgs>div{background:var(--bg,#f2f6ff);border-radius:10px;padding:6px 8px}.sgs small{display:block;font-size:.66rem}.sgs b{display:block;font-size:1.15rem;cursor:default}
+.sgl .r{display:flex;gap:8px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line,#e1e8f6);background:none;color:inherit;text-align:left;padding:6px 0;cursor:pointer;font-size:.82rem}.sgl .r.on{background:#1d4ed812}
+.sgl .r span:nth-child(2){flex:1;min-width:0}.sgl .r b{display:block;cursor:pointer;font-size:.84rem}
+.sgb{flex:none;min-width:40px;text-align:center;border-radius:99px;padding:2px 8px;color:#fff;font-weight:800;font-size:.8rem}
+#sgd{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg,#f2f6ff);font-size:.8rem;line-height:1.45}#sgd:empty{display:none}
+.mtool.siaga .row2{display:flex;gap:6px;margin-top:8px}.mtool.siaga .row2 button{flex:1;border:1px solid var(--line,#e1e8f6);background:var(--bg,#f2f6ff);color:inherit;border-radius:10px;padding:7px;font-size:.8rem;cursor:pointer}
+.sg-l{transform:translate(-50%,-50%);min-width:42px;text-align:center;border-radius:12px;color:#fff;font-weight:800;font-size:.85rem;line-height:1.1;padding:3px 6px;border:2px solid #fff;box-shadow:0 2px 8px #0006;white-space:nowrap}
+.sg-l small{display:block;font-size:.58rem;font-weight:600;opacity:.95}
+.sg-l.p{animation:sgp 1.6s ease-out infinite}@keyframes sgp{0%{box-shadow:0 0 0 0 #dc2626aa}100%{box-shadow:0 0 0 16px #dc262600}}
+@media(prefers-reduced-motion:reduce){.sg-l.p{animation:none}}
+.sgbtn{grid-column:1/-1;margin:6px 0;font-weight:700}

@@ -1,0 +1,11 @@
+/* v3.15 — fitur peta: zona risiko, tur proyek, pengukur jarak */
+.mbtn.on{background:var(--navy,#0a2463)!important;color:#fff!important}
+.leaflet-pane.risk-pane{filter:blur(9px);opacity:.85;pointer-events:none}
+.mtool{position:absolute;z-index:800;top:10px;left:10px;right:64px;display:none;padding:10px 12px;border-radius:14px;background:var(--card,#fff);color:var(--ink,#0f1b3d);border:1px solid var(--line,#e1e8f6);box-shadow:0 8px 26px #0004;font-size:.84rem}
+.mtool.on{display:block}.mtool b{display:block;font-size:.92rem;cursor:pointer}.mtool small{opacity:.7}
+.mtool .bar{height:6px;border-radius:9px;background:var(--line,#e1e8f6);margin:7px 0;overflow:hidden}.mtool .bar i{display:block;height:100%;background:var(--ok,#16a34a);transition:width .6s}
+.mtool .row{display:flex;gap:6px;align-items:center}.mtool .row span{flex:1;opacity:.7;font-size:.76rem}
+.mtool button.c{border:1px solid var(--line,#e1e8f6);background:var(--bg,#f2f6ff);color:inherit;border-radius:10px;min-width:34px;height:32px;cursor:pointer}
+.tour-pulse{width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid #f5b700;animation:tp 1.4s ease-out infinite;pointer-events:none}
+@keyframes tp{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tour-pulse{animation:none}}

@@ -1,0 +1,20 @@
+/* v3.36 — Simulasi Percepatan, Adu Kecamatan, Laporan Kecamatan, Tas Siaga */
+.sim,.adu,.lpk,.tas{min-width:0;grid-column:1/-1;padding:16px;border-radius:20px;border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);box-shadow:var(--shadow,0 6px 20px #0a246310)}
+.sim h3,.adu h3,.lpk h3,.tas h3{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;margin:0 0 8px}.sim h3 i,.adu h3 i,.lpk h3 i,.tas h3 i{color:var(--blue,#1d4ed8)}
+.sim-s,.lpk-s{font-size:.82rem;color:var(--mut,#64748b);margin-bottom:10px}
+.sim-l{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700}.sim-l b{color:var(--blue,#1d4ed8)}
+.sim-r{width:100%;margin:6px 0 12px;accent-color:var(--blue,#1d4ed8)}
+.sim-big{font-size:.95rem;margin-bottom:8px}.sim-big b{font-size:1.6rem;font-weight:800;color:var(--blue,#1d4ed8)}
+.sim-bar{height:12px;border-radius:99px;background:var(--line,#e1e8f6);overflow:hidden}.sim-bar i{display:block;height:100%;background:#16a34a;transition:width .25s}
+.sim-e{font-size:.86rem;margin:10px 0;padding:9px 12px;border-radius:12px;background:var(--sky,#eaf2ff)}.sim-e i{color:var(--blue,#1d4ed8);margin-right:4px}
+.sim-t{font-size:.78rem;font-weight:800;margin:8px 0 2px;color:#dc2626}.sim-ok{font-size:.86rem;color:#15803d;font-weight:700;margin:8px 0}
+.sim-n,.tas-n,.lpk-n{margin-top:10px;font-size:.72rem;color:var(--mut,#64748b)}
+.adu-p{display:flex;align-items:center;gap:8px;margin-bottom:10px}.adu-p select{flex:1;min-width:0;border:1px solid var(--line,#e1e8f6);border-radius:999px;background:var(--chip,var(--sky,#eaf2ff));color:var(--ink);padding:8px 12px;font-weight:600;font-size:.84rem}.adu-p span{font-weight:800;color:var(--mut,#64748b)}
+.adu-r{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:8px;padding:8px 4px;text-align:center}.adu-r+.adu-r{border-top:1px dashed var(--line,#e1e8f6)}
+.adu-r span{font-size:.74rem;color:var(--mut,#64748b)}.adu-r b{font-size:.98rem;padding:3px 8px;border-radius:10px;justify-self:center}.adu-r b.win{background:#16a34a22;color:#15803d}
+.lpk select{width:100%;border:1px solid var(--line,#e1e8f6);border-radius:12px;background:var(--chip,var(--sky,#eaf2ff));color:var(--ink);padding:10px 12px;font-weight:600}
+.lpk-go,.tas-r{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:10px 14px;border:1px solid var(--blue,#1d4ed8);border-radius:14px;background:var(--blue,#1d4ed8);color:#fff;font-weight:700;font-size:.86rem;cursor:pointer}
+.tas-p{display:flex;align-items:center;gap:10px;margin-bottom:8px}.tas-b{flex:1;height:10px;border-radius:99px;background:var(--line,#e1e8f6);overflow:hidden}.tas-b i{display:block;height:100%;width:0;background:#16a34a;transition:width .25s}.tas-p b{font-size:.82rem;white-space:nowrap}
+.tas-l{display:grid;gap:2px;max-height:300px;overflow:auto}.tas-l label{display:flex;gap:10px;align-items:flex-start;padding:7px 6px;border-radius:10px;font-size:.84rem;cursor:pointer}.tas-l label:hover{background:var(--sky,#eaf2ff)}.tas-l input{margin-top:3px;accent-color:#16a34a;width:17px;height:17px;flex:none}
+.tas-f{display:flex;gap:8px;margin-top:10px}.tas-f a{flex:1;display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:10px;border-radius:14px;background:#dc262618;color:#dc2626;font-weight:800;text-decoration:none;font-size:.86rem}
+.tas-r{width:auto;margin:0;background:transparent;color:var(--blue,#1d4ed8)}

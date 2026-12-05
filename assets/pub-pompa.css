@@ -1,0 +1,15 @@
+/* v3.38 — status operasional rumah pompa */
+.pm{grid-column:1/-1;margin:8px 0;padding:14px;border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);border-radius:16px;box-shadow:var(--shadow)}
+.pm h3{margin:0 0 2px;font-size:1rem}.pm-s,.pm-m{font-size:.8rem;opacity:.72}.pm-m{margin-top:6px}
+.pm-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.pm-g div{border-radius:12px;padding:8px 4px;text-align:center;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.pm-g b{display:block;font-size:1.35rem;color:var(--c)}.pm-g span{font-size:.72rem;font-weight:700}
+.pm-t{font-weight:800;font-size:.82rem;margin:10px 0 2px}
+.pm button[data-id]{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line,#e1e8f6);background:none;color:inherit;text-align:left;padding:8px 2px;cursor:pointer;font-size:.84rem}
+.pm button small{display:block;opacity:.7}.pm .r{text-align:right;white-space:nowrap}
+.pm-ok{margin-top:10px;color:var(--ok,#16a34a);font-weight:700;font-size:.84rem}
+.pm-p{display:inline-flex;align-items:center;gap:4px;color:#fff;border-radius:99px;padding:2px 10px;font-size:.72rem;font-weight:800}
+.pm-d{margin:10px 0;padding:10px 12px;border:1px solid var(--line,#e1e8f6);border-radius:12px;background:var(--sky,#e8f0ff);color:var(--ink,#0f1b3d)}
+.pm-dh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.pm-k{margin-top:6px;font-size:.86rem}
+.pm-d details{margin-top:6px;font-size:.8rem}.pm-d ul{list-style:none;padding:0;margin:6px 0 0}.pm-d li{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
+@media(max-width:380px){.pm-g{grid-template-columns:repeat(2,1fr)}}

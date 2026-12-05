@@ -1,0 +1,9 @@
+/* v3.16 — rencana kunjungan lapangan */
+.mtool.rute{max-height:62%;overflow:auto}
+.mtool.rute select{width:100%;margin:4px 0;padding:6px 8px;border-radius:9px;border:1px solid var(--line,#e1e8f6);background:var(--bg,#f2f6ff);color:inherit;font-size:.84rem}
+.mtool.rute label{display:flex;gap:6px;align-items:center;margin:4px 0;font-size:.8rem}
+.mtool.rute .go{width:100%;margin-top:4px;border:0;border-radius:10px;padding:8px;background:var(--navy,#0a2463);color:#fff;font-weight:700;cursor:pointer}
+.mtool.rute ol{list-style:none;margin:6px 0;padding:0}.mtool.rute li{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line,#e1e8f6);cursor:pointer}
+.rn{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.72rem;font-weight:700}
+.rmk{width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.82rem;box-shadow:0 2px 8px #0006}
+.mtool.rute .row2{display:flex;gap:6px;margin-top:6px}.mtool.rute .row2 a,.mtool.rute .row2 button{flex:1;text-align:center;text-decoration:none;border:1px solid var(--line,#e1e8f6);background:var(--bg,#f2f6ff);color:inherit;border-radius:10px;padding:7px;font-size:.8rem;cursor:pointer}

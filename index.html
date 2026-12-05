@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Progres Proyek Rumah Pompa & Drainase – Kota Surabaya</title>
+<meta name="description" content="Pantau progres pembangunan rumah pompa dan saluran drainase di Kota Surabaya secara terbuka: peta, status, dan target tiap proyek.">
+<script>try{var t=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}</script><script src="assets/tema.js"></script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a2463"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pantas Suroboyo">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" rel="stylesheet">
+<link href="assets/pub.css" rel="stylesheet"><link href="assets/pub-plus.css" rel="stylesheet"><link href="assets/pub-more.css" rel="stylesheet"><link href="assets/pub-bot.css" rel="stylesheet"><link href="assets/pub-extra.css" rel="stylesheet"><link href="assets/pub-cal.css" rel="stylesheet"><link href="assets/pub-map.css" rel="stylesheet"><link href="assets/pub-rute.css" rel="stylesheet"><link href="assets/pub-tahap.css" rel="stylesheet"><link href="assets/pub-mandek.css" rel="stylesheet"><link href="assets/pub-lapor.css" rel="stylesheet"><link href="assets/pub-sehat.css" rel="stylesheet"><link href="assets/pub-siaga.css" rel="stylesheet"><link href="assets/pub-waktu.css" rel="stylesheet"><link href="assets/pub-badai.css" rel="stylesheet"><link href="assets/pub-demo.css" rel="stylesheet"><link href="assets/pub-suara.css" rel="stylesheet"><link href="assets/pub-ar.css" rel="stylesheet"><link href="assets/pub-kec.css" rel="stylesheet"><link href="assets/pub-dini.css" rel="stylesheet"><link href="assets/pub-pindai.css" rel="stylesheet"><link href="assets/pub-baru.css" rel="stylesheet"><link href="assets/pub-baru2.css" rel="stylesheet"><link href="assets/pub-baru3.css" rel="stylesheet"><link href="assets/pub-warga.css" rel="stylesheet"><link href="assets/pub-pompa.css" rel="stylesheet"><link href="assets/pub-jadwal.css" rel="stylesheet"><link href="assets/pub-info.css" rel="stylesheet"><link href="assets/mobile-fix.css" rel="stylesheet"><link href="assets/desktop-fix.css" rel="stylesheet"><link href="assets/pub-story.css" rel="stylesheet"><link href="assets/pub-kontak.css" rel="stylesheet"><link href="assets/pub-risiko.css" rel="stylesheet"><link href="assets/pub-ulasan.css" rel="stylesheet"><link href="assets/pub-linimasa.css" rel="stylesheet"><link href="assets/pub-pantau.css" rel="stylesheet"><link href="assets/pub-banding.css" rel="stylesheet"><link href="assets/pub-rapor.css" rel="stylesheet"><link href="assets/pub-kuis.css" rel="stylesheet"><link href="assets/pub-infografis.css" rel="stylesheet"><link href="assets/pub-segera.css" rel="stylesheet"><link href="assets/pub-misi.css" rel="stylesheet"><link href="assets/pub-catatan.css" rel="stylesheet"><link href="assets/pub-menu.css" rel="stylesheet"><link href="assets/pub-ui.css" rel="stylesheet"><link href="assets/tema.css" rel="stylesheet"><link href="assets/pub-v4.css" rel="stylesheet"><link href="assets/pub-v5.css" rel="stylesheet">
+</head><body data-view="home">
+
+<header class="top"><div class="wrap top-in">
+ <a class="brand" href="/"><i class="bi bi-droplet-half"></i><span><b>Pemerintah Kota Surabaya</b><small>Monitoring Proyek</small></span></a>
+ <div class="top-act">
+  <button class="ib" id="helpBtn" aria-label="Panduan dan tur" title="Panduan & tur"><i class="bi bi-question-lg"></i></button>
+  <button class="ib" id="instBtn" hidden aria-label="Pasang aplikasi" title="Pasang aplikasi di layar utama"><i class="bi bi-download"></i></button>
+  <button class="ib" id="kiosk" aria-label="Mode layar besar" title="Mode layar besar (presentasi otomatis)"><i class="bi bi-fullscreen"></i></button>
+  <button class="ib" data-tema aria-label="Ganti tema terang/gelap"><i class="bi bi-moon-stars-fill"></i></button>
+  <a class="btn-gold" href="/admin" aria-label="Login Admin"><i class="bi bi-shield-lock"></i><span>Login Admin</span></a>
+ </div>
+</div></header>
+<div class="demo" id="demo" hidden><i class="bi bi-play-circle-fill"></i> <b>Demo</b> — data contoh, bukan data resmi. <a href="/">Keluar dari demo</a></div>
+
+<section class="hero"><div class="wrap hero-in">
+ <div class="hero-t">
+  <h1>Progres Proyek Rumah Pompa & Drainase Kota Surabaya</h1>
+  <p class="tag">Bersama Wujudkan Surabaya Bebas Banjir</p>
+  <div class="g-cap" id="gcap"></div>
+ </div>
+ <div class="hero-g"><div class="gauge" id="gauge"></div></div>
+</div></section>
+
+<main class="wrap">
+ <div class="stats" id="stats" aria-label="Ringkasan status proyek"><div class="stat sk"></div><div class="stat sk"></div><div class="stat sk"></div><div class="stat sk"></div><div class="stat sk"></div><div class="stat sk"></div></div>
+
+ <section class="homex" id="homex"><div class="cta"><button class="cta-b pri" data-t="map"><i class="bi bi-map"></i><span><b>Buka peta proyek</b><small>Lihat lokasi dan status tiap proyek</small></span></button><button class="cta-b" id="ctaw"><i class="bi bi-alarm"></i><span><b id="ctan">0 proyek terlambat</b><small>Lihat yang perlu perhatian</small></span></button></div>
+  <div class="card"><h3>Paling Tertinggal dari Rencana</h3><div id="hworst"></div></div></section>
+
+ <section class="toolbar" id="ctl">
+  <div class="search"><i class="bi bi-search"></i><input id="q" type="search" placeholder="Cari lokasi, kecamatan, pelaksana…" aria-label="Cari proyek" autocomplete="off"><button class="x" id="qx" aria-label="Hapus pencarian" hidden><i class="bi bi-x-lg"></i></button></div>
+  <button class="btn-f" id="ft" aria-expanded="false" aria-controls="filters"><i class="bi bi-sliders"></i> Filter <span class="cnt" id="fc" hidden></span></button>
+  <div class="tools"><button class="chip" id="csv" title="Unduh daftar yang ditampilkan"><i class="bi bi-filetype-csv"></i> CSV</button><button class="chip" id="prt"><i class="bi bi-printer"></i> Cetak</button><button class="chip" id="share" title="Salin tautan tampilan ini"><i class="bi bi-link-45deg"></i> Bagikan</button></div>
+  <div class="tabs" role="tablist" aria-label="Tampilan"><button data-t="map" class="on" role="tab"><i class="bi bi-map"></i> Peta</button><button data-t="stat" role="tab"><i class="bi bi-bar-chart-line"></i> Statistik</button><button type="button" id="fitur" title="Fitur &amp; alat bantu (kalender, simulasi badai, siaga hujan, dll.)"><i class="bi bi-grid-1x2"></i> Fitur</button></div>
+  <div class="filters" id="filters">
+   <div class="seg" id="jseg" role="group" aria-label="Jenis proyek"><button data-j="" class="on">Semua</button><button data-j="Rumah Pompa">Rumah Pompa</button><button data-j="Drainase">Drainase</button></div>
+   <div class="chips" id="schips" role="group" aria-label="Status proyek"></div>
+   <label class="sel"><i class="bi bi-sort-down"></i><select id="so" aria-label="Urutkan"><option value="dev">Deviasi terburuk</option><option value="tgt">Target terdekat</option><option value="prog">Progres tertinggi</option><option value="nama">Nama A–Z</option><option value="dekat" disabled>Terdekat dari saya</option></select></label>
+   <button class="chip" id="fv" aria-pressed="false"><i class="bi bi-star-fill" style="color:#d99a00"></i> Pantauan <small id="fn"></small></button>
+   <button class="chip" id="kx" hidden></button>
+  </div>
+ </section>
+
+ <div class="board" id="board">
+  <div class="mapcard"><div id="map" role="application" aria-label="Peta lokasi proyek"></div>
+   <div class="maplg" aria-label="Legenda warna penanda"><span><i style="background:#16a34a"></i>Berjalan</span><span><i style="background:#eab308"></i>Perlu perhatian</span><span><i style="background:#dc2626"></i>Terlambat</span><span><i style="background:#2563eb"></i>Selesai</span></div>
+   <div class="map-btns"><button class="mbtn" id="sat" aria-label="Mode satelit" aria-pressed="false" title="Satelit"><i class="bi bi-globe-asia-australia"></i></button><button class="mbtn" id="loc" aria-label="Lokasi saya" title="Lokasi saya"><i class="bi bi-crosshair"></i></button></div></div>
+  <aside class="panel" id="panel" data-pane="list">
+   <div class="kprog" id="kprog"><i></i></div>
+   <div class="panel-h"><button data-p="list" class="on">Daftar <span class="badge" id="n">0</span></button><button data-p="detail">Detail</button></div>
+   <div class="pane" id="list"><div class="pitem sk"></div><div class="pitem sk"></div><div class="pitem sk"></div></div>
+   <div class="pane" id="detail" aria-live="polite"></div>
+  </aside>
+ </div>
+
+ <section class="statview" id="t-stat"><div class="sgrid">
+  <div class="card c12"><h3>Sebaran Status Proyek</h3><div class="sbar" id="sbar"></div><div class="legend" id="slg"></div></div>
+  <div class="card c12"><h3>Pembaruan Terbaru</h3><div id="feed"></div></div>
+  <div class="card c6"><h3>Per Jenis Proyek</h3><div id="jenis"></div></div>
+  <div class="card c6"><h3>Kinerja Pelaksana</h3><div class="sub">Diurutkan dari deviasi terburuk. Ketuk untuk menyaring proyeknya.</div><div id="pel"></div></div>
+  <div class="card c7"><h3>Progres per Kecamatan</h3><div class="sub">Bar biru = progres aktual, garis emas = rencana. Ketuk untuk melihat di peta.</div><div id="kec"></div></div>
+  <div class="card c5"><h3>Paling Tertinggal dari Rencana</h3><div id="worst"></div></div>
+ </div></section>
+</main>
+
+<footer><div class="vis" id="vis" aria-label="Statistik pengunjung"><span class="on"><i class="dot"></i><b id="v-on">0</b> online</span><span><b id="v-day">0</b> pengunjung hari ini</span><span><b id="v-tot">0</b> total pengunjung</span></div>© Pemerintah Kota Surabaya · Surabaya Lebih Tangguh Tanpa Banjir</footer>
+<div class="scrim" id="scrim"></div>
+<nav class="bnav" aria-label="Navigasi utama">
+ <button data-t="home" class="on"><i class="bi bi-house-door"></i>Beranda</button><button data-t="map"><i class="bi bi-map"></i>Peta</button><button data-t="list"><i class="bi bi-list-ul"></i>Daftar</button><button data-t="stat"><i class="bi bi-bar-chart-line"></i>Statistik</button>
+</nav>
+<div class="cmpbar" id="cmpbar" hidden><span id="cmpn"></span><button class="go" id="cmpgo">Bandingkan</button><button class="cl" id="cmpcl" aria-label="Kosongkan"><i class="bi bi-x-lg"></i></button></div>
+<dialog class="cmp" id="cmp" aria-label="Perbandingan proyek"><div class="cmp-h"><b>Bandingkan Proyek</b><button class="xbtn" id="cmpx" aria-label="Tutup"><i class="bi bi-x-lg"></i></button></div><div class="cmp-t" id="cmpt"></div></dialog>
+<button class="kexit" id="kexit" aria-label="Keluar dari mode layar besar"><i class="bi bi-x-lg"></i></button>
+<section id="cetak"></section>
+<div class="inst" id="inst" role="dialog" aria-label="Pasang aplikasi" hidden>
+ <img src="/icons/icon-192.png" alt="" width="44" height="44">
+ <div class="inst-t"><b>Pasang Pantas Suroboyo di layar utama</b><small id="insts">Buka lebih cepat, tanpa mengetik alamat.</small></div>
+ <button class="inst-go" id="instGo">Pasang</button><button class="inst-x" id="instX" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+</div>
+<dialog class="about" id="about" aria-label="Panduan"><div class="ab-h"><b><i class="bi bi-droplet-half"></i> Panduan Pantas Suroboyo</b><button class="xbtn" id="abx" aria-label="Tutup"><i class="bi bi-x-lg"></i></button></div>
+ <div class="ab-b">
+  <div class="ab-act"><button class="btn pri" id="abTour"><i class="bi bi-signpost-split"></i> Tur panduan singkat</button><a class="btn" id="abDemo" href="#"><i class="bi bi-easel2"></i> Demo untuk Juri</a><button class="btn" id="abInst" hidden><i class="bi bi-download"></i> Pasang aplikasi</button></div>
+  <h4>Tentang</h4><p>Situs terbuka untuk memantau progres pembangunan <b>rumah pompa</b> dan <b>saluran drainase</b> di Kota Surabaya, demi Surabaya yang lebih tangguh menghadapi banjir. Data diperbarui oleh admin dan dicatat riwayatnya.</p>
+  <h4>Cara membaca status</h4>
+  <ul class="ab-st"><li><span class="pill st-berjalan">Berjalan</span> progres sesuai atau lebih cepat dari rencana</li><li><span class="pill st-perhatian">Perlu Perhatian</span> tertinggal dari rencana kurang dari 5 poin persen</li><li><span class="pill st-terlambat">Terlambat</span> tertinggal 5 poin persen atau lebih</li><li><span class="pill st-selesai">Selesai</span> progres 100%</li></ul>
+  <p class="small muted"><b>Progres</b> = realisasi fisik di lapangan. <b>Rencana</b> = target progres pada hari ini. <b>Deviasi</b> = progres dikurangi rencana (negatif berarti tertinggal).</p>
+  <h4>Istilah</h4>
+  <dl><dt>Rumah pompa</dt><dd>Fasilitas pompa yang mengalirkan air dari saluran atau kolam tampung ke sungai/laut saat aliran gravitasi tidak cukup.</dd><dt>Drainase</dt><dd>Saluran yang membuang air hujan dan air permukaan agar tidak menggenang.</dd></dl>
+  <h4>Tanya jawab</h4>
+  <details><summary>Dari mana foto lokasi berasal?</summary><p>Diunggah admin dari lapangan. Ketuk foto di detail proyek untuk memperbesar.</p></details>
+  <details><summary>Apa arti ⭐ Pantau?</summary><p>Menandai proyek yang ingin Anda ikuti. Tersimpan hanya di perangkat Anda; gunakan filter “Pantauan” untuk melihatnya.</p></details>
+  <details><summary>Bisa dipakai tanpa internet?</summary><p>Setelah dipasang sebagai aplikasi, halaman dan data terakhir tetap terbuka saat offline. Peta memerlukan internet.</p></details>
+  <details><summary>Data apa yang dicatat tentang pengunjung?</summary><p>Hanya angka kunjungan. Peramban Anda diberi kode acak anonim di perangkat; tidak ada nama, email, atau lokasi yang disimpan.</p></details>
+  <details><summary>Pintasan keyboard</summary><p><b>/</b> mencari proyek · <b>Esc</b> menutup detail · <b>← →</b> berpindah foto atau langkah tur.</p></details>
+ </div></dialog>
+<dialog class="lb" id="lb" aria-label="Foto lokasi proyek"><button class="lb-x" id="lbx" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+ <button class="lb-n lb-p" id="lbp" aria-label="Foto sebelumnya"><i class="bi bi-chevron-left"></i></button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button class="lb-n lb-f" id="lbn" aria-label="Foto berikutnya"><i class="bi bi-chevron-right"></i></button></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/tour.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const DEMO=new URLSearchParams(location.search).get('demo')=='1';
+let D=[],map,layer,base,J='',K='',S='',Q='',O='dev',sel=null,sat=false,ME=null,F=false,FAV=new Set(),CMP=[];
+const WAVE='M0 8Q25 0 50 8T100 8T150 8T200 8T250 8T300 8T350 8T400 8V240H0Z';
+const EMPTY='<div class="empty"><i class="bi bi-geo-alt"></i>Pilih penanda di peta atau proyek di daftar untuk melihat detailnya.</div>';
+const wide=()=>matchMedia('(min-width:900px)').matches;
+const ICON={'':'bi-collection-fill',berjalan:'bi-play-fill',perhatian:'bi-exclamation-lg',terlambat:'bi-alarm-fill',selesai:'bi-check2-circle'};
+
+/* ---------- ringkasan ---------- */
+function gauge(){const a=avg(D,'progres'),r=avg(D,'rencana'),y=v=>200-v*2,d=a-r;
+ $('#gauge').innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="Progres rata-rata ${a} persen, rencana ${r} persen"><defs><clipPath id="gc"><circle cx="100" cy="100" r="94"/></clipPath></defs>
+ <circle cx="100" cy="100" r="94" class="g-bg"/><g clip-path="url(#gc)"><g class="wg" data-y="${y(a)}" style="transform:translateY(200px)"><path class="wv w2" d="${WAVE}"/><path class="wv" d="${WAVE}"/></g><line class="g-plan" x1="0" x2="200" y1="${y(r)}" y2="${y(r)}"/></g>
+ <circle cx="100" cy="100" r="94" class="g-ring"/><text class="g-n" x="100" y="108">${a}%</text><text class="g-l" x="100" y="130">progres rata-rata</text></svg>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const g=$('.wg');if(g)g.style.transform=`translateY(${g.dataset.y}px)`}));
+ const u=D.map(p=>p.upd).filter(Boolean).sort().pop();
+ $('#gcap').innerHTML=D.length?`<span><i class="bi bi-dash-lg"></i> garis emas: rencana ${r}% · deviasi <b>${d>0?'+':''}${d}%</b></span>`+(u?`<span><i class="bi bi-clock-history"></i> Data diperbarui ${tgl(u.slice(0,10))}</span>`:''):''}
+
+function stats(){const c=k=>cnt(D,k),TK=D.reduce((a,p)=>a+ +p.nilai,0);
+ const it=[[ '',  '#1d4ed8','Total Proyek',D.length,null],['berjalan','#16a34a','Berjalan',c('berjalan'),'berjalan'],['perhatian','#eab308','Perlu Perhatian',c('perhatian'),'perhatian'],['terlambat','#dc2626','Terlambat',c('terlambat'),'terlambat'],['selesai','#2563eb','Selesai',c('selesai'),'selesai'],['','#0891b2','Total Kontrak',rp(TK).replace(/,\d+ M/,' M'),null]];
+ $('#stats').innerHTML=it.map(([k,col,l,v,s],i)=>{const ic=i==5?'bi-cash-stack':ICON[k],inner=`<div class="ic" style="background:${col}"><i class="bi ${ic}"></i></div><div><b ${typeof v=='number'?`data-n="${v}"`:''}>${v}</b><span>${l}</span></div>`;
+  return s?`<button class="stat" data-s="${s}" aria-pressed="${S==s}" title="Tampilkan proyek: ${l}">${inner}</button>`:`<div class="stat">${inner}</div>`}).join('');
+ {const t=$$('#stats .stat')[5];if(t)t.title='Total nilai kontrak: '+rp(TK)}
+ $$('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches||!n)return;const f=t=>{const k=Math.min(1,(t-t0)/900);e.textContent=Math.round(n*(1-Math.pow(1-k,3)));k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)});
+ $$('button.stat').forEach(e=>e.onclick=()=>{S=S==e.dataset.s?'':e.dataset.s;tab(wide()?'map':'list');render();if(wide())$('#ctl').scrollIntoView({behavior:'smooth'})})}
+
+/* ---------- filter ---------- */
+const SORT={dev:(a,b)=>dev(a)-dev(b),tgt:(a,b)=>(a.progres>=100)-(b.progres>=100)||String(a.target||'9').localeCompare(b.target||'9'),prog:(a,b)=>b.progres-a.progres,nama:(a,b)=>a.nama.localeCompare(b.nama),dekat:(a,b)=>jarak(ME[0],ME[1],a.lat,a.lng)-jarak(ME[0],ME[1],b.lat,b.lng)};
+function filt(){const q=Q.toLowerCase();
+ return D.filter(p=>(!q||(p.nama+p.kecamatan+p.pelaksana).toLowerCase().includes(q))&&(!J||p.jenis==J)&&(!K||p.kecamatan==K)&&(!F||FAV.has(p.id))&&(!S||st(p)==S)).sort(SORT[O]||SORT.dev)}
+function chips(){$('#schips').innerHTML=Object.keys(LBL).map(k=>[k,LBL[k],cnt(D,k),COL[k]]).map(([k,l,n,c])=>`<button class="chip ${S==k?'on':''}" data-s="${k}" aria-pressed="${S==k}">${c?`<i class="dot" style="background:${c}"></i>`:''}${l} <small>${n}</small></button>`).join('');
+ $$('#schips .chip').forEach(b=>b.onclick=()=>{S=S==b.dataset.s?'':b.dataset.s;render()})}
+function syncUrl(){const p=new URLSearchParams();if(Q)p.set('q',Q);if(J)p.set('j',J);if(S)p.set('s',S);if(K)p.set('k',K);if(F)p.set('f','1');if(DEMO)p.set('demo','1');if(O!='dev')p.set('o',O);
+ const qs=p.toString();try{history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}catch(e){}
+ const n=[J,S,K,F,O!='dev'].filter(Boolean).length;$('#fc').hidden=!n;$('#fc').textContent=n}
+function readUrl(){const p=new URLSearchParams(location.search);Q=p.get('q')||'';J=p.get('j')||'';S=p.get('s')||'';K=p.get('k')||'';F=p.get('f')=='1';O=SORT[p.get('o')]&&p.get('o')!='dekat'?p.get('o'):'dev';
+ $('#q').value=Q;$('#so').value=O;$$('#jseg button').forEach(b=>b.classList.toggle('on',b.dataset.j==J));$('#fv').classList.toggle('on',F);$('#fv').setAttribute('aria-pressed',F)}
+
+/* ---------- detail ---------- */
+function setPane(p){$('#panel').dataset.pane=p;$$('.panel-h button').forEach(b=>b.classList.toggle('on',b.dataset.p==p))}
+/* ---------- foto lokasi (galeri + lightbox) ---------- */
+const fotoList=p=>[...(p.galeri||[]).map(g=>({u:'/api/foto?f='+g.f,k:g.k||'',t:g.t||''})),...(p.foto?[{u:p.foto,k:'',t:''}]:[])];
+let GAL=[],GI=0;
+const galeri=p=>{GAL=fotoList(p);if(!GAL.length)return'';
+ const im=(f,i)=>`<img loading="${i?'lazy':'eager'}" decoding="async" src="${esc(f.u)}" alt="Foto lokasi ${esc(p.nama)}${GAL.length>1?' ('+(i+1)+')':''}" onerror="this.parentNode.classList.add('bad')">`;
+ return `<div class="gal"><div class="gal-h small b"><i class="bi bi-camera"></i> Foto lokasi <span class="muted">(${GAL.length})</span></div>
+ <button class="gal-main" data-ph="0" aria-label="Perbesar foto lokasi">${im(GAL[0],0)}<span class="gal-z"><i class="bi bi-arrows-fullscreen"></i></span></button>
+ ${GAL[0].k?`<div class="small muted mt-s">${esc(GAL[0].k)}</div>`:''}
+ ${GAL.length>1?`<div class="gal-th">${GAL.map((f,i)=>`<button data-ph="${i}" aria-label="Lihat foto ${i+1}">${im(f,i)}</button>`).join('')}</div>`:''}</div>`};
+function lbShow(i){if(!GAL.length)return;GI=(i+GAL.length)%GAL.length;const f=GAL[GI];$('#lbi').src=f.u;$('#lbi').alt=f.k||'Foto lokasi';
+ $('#lbc').textContent=(GAL.length>1?`${GI+1}/${GAL.length}`:'')+(f.k?(GAL.length>1?' · ':'')+f.k:'')+(f.t?` · ${tgl(f.t.slice(0,10))}`:'');
+ $('#lb').classList.toggle('one',GAL.length<2)}
+function lbOpen(i){lbShow(i);const d=$('#lb');d.showModal?d.showModal():d.setAttribute('open','')}
+function lbClose(){const d=$('#lb');d.close?d.close():d.removeAttribute('open')}
+$('#lbx').onclick=lbClose;$('#lbp').onclick=()=>lbShow(GI-1);$('#lbn').onclick=()=>lbShow(GI+1);
+$('#lb').addEventListener('click',e=>{if(e.target.id=='lb')lbClose()});
+$('#lb').addEventListener('keydown',e=>{if(e.key=='ArrowLeft')lbShow(GI-1);if(e.key=='ArrowRight')lbShow(GI+1)});
+{let x0=null;$('#lb').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ $('#lb').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)lbShow(GI+(dx<0?1:-1))},{passive:true})}
+const favTxt=id=>FAV.has(id)?'<i class="bi bi-star-fill"></i> Dipantau':'<i class="bi bi-star"></i> Pantau';
+function show(p){sel=p.id;const d=dev(p),sx=sisa(p),wa='https://wa.me/?text='+encodeURIComponent(`${p.nama} – progres ${p.progres}% (${LBL[st(p)]}). `+location.origin+location.pathname+'#p'+p.id);
+ try{history.replaceState(null,'',location.pathname+location.search+'#p'+p.id)}catch(e){}
+ $('#detail').innerHTML=`<div class="grab"></div><div class="d-top"><div class="grow"><h3>${esc(p.nama)}</h3><div class="small muted mt-s"><i class="bi bi-geo-alt-fill"></i> Kec. ${esc(p.kecamatan)} · ${esc(p.jenis)}</div></div>${pill(p)}<button class="xbtn" data-back aria-label="Tutup detail"><i class="bi bi-x-lg"></i></button></div>
+ <div class="fx fx-e fx-b mt"><div class="big">${p.progres}%</div><div class="tr small"><div class="muted">Rencana ${p.rencana}%</div><b class="${d<0?'late':'good'}"><i class="bi bi-arrow-${d<0?'down':'up'}"></i> Deviasi ${d>0?'+':''}${d}%</b></div></div>
+ <div class="bar"><i style="width:${p.progres}%"></i></div>
+ ${galeri(p)}
+ <div class="small b mt mb" style="margin-bottom:4px">Riwayat progres</div>${spark(p)}
+ ${p.catatan?`<div class="catatan"><i class="bi bi-chat-left-text"></i> ${esc(p.catatan)}</div>`:''}
+ <ul class="d-kv"><li><span>Nilai kontrak</span><b>${rp(p.nilai)}</b></li><li><span>Pelaksana</span><b>${esc(p.pelaksana)}</b></li><li><span>Target selesai</span><b>${tgl(p.target)}${sx!=null?` <span class="${sx<0?'late':'muted'}" style="font-weight:500">(${sisaTxt(p)})</span>`:''}</b></li></ul>
+ ${p.upd?`<div class="small muted mt-s"><i class="bi bi-clock-history"></i> Data diperbarui ${lalu(p.upd.slice(0,10))}</div>`:''}
+ <div class="d-act"><a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}"><i class="bi bi-sign-turn-right"></i> Petunjuk arah</a>
+ <button class="btn" data-tomap><i class="bi bi-map"></i> Lihat di peta</button>
+ <button class="btn star" data-fav="${p.id}">${favTxt(p.id)}</button>
+ <button class="btn ${CMP.includes(p.id)?'on':''}" data-cmp="${p.id}"><i class="bi bi-columns-gap"></i> ${CMP.includes(p.id)?'Dalam perbandingan':'Bandingkan'}</button>
+ <a class="btn wa" target="_blank" rel="noopener" href="${wa}"><i class="bi bi-whatsapp"></i> Bagikan</a>
+ <button class="btn" data-copy><i class="bi bi-link-45deg"></i> Salin tautan</button></div>`;
+ setPane('detail');$('#detail').scrollTop=0;
+ if(map)map.flyTo([p.lat,p.lng],15,{duration:.6});$$('#list .pitem').forEach(e=>e.classList.toggle('on',e.dataset.id==p.id))}
+function closeDetail(){setPane('list');sel=null;$$('#list .pitem').forEach(e=>e.classList.remove('on'));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function fav(id){FAV.has(id)?FAV.delete(id):FAV.add(id);try{localStorage.setItem('fav',JSON.stringify([...FAV]))}catch(e){}
+ $('#fn').textContent=FAV.size||'';const b=$(`#detail [data-fav="${id}"]`);if(b)b.innerHTML=favTxt(id);render(true)}
+$('#detail').onclick=e=>{const t=e.target;
+ if(t.closest('[data-back]'))return closeDetail();
+ const ph=t.closest('[data-ph]');if(ph)return lbOpen(+ph.dataset.ph);
+ if(t.closest('[data-tomap]')){if(!wide())setPane('list');tab('map');const p=D.find(x=>x.id==sel);if(p&&map)setTimeout(()=>map.flyTo([p.lat,p.lng],15,{duration:.5}),120);return}
+ const fv=t.closest('[data-fav]');if(fv)return fav(+fv.dataset.fav);
+ const c=t.closest('[data-cmp]');if(c)return cmpToggle(+c.dataset.cmp);
+ const b=t.closest('[data-copy]');if(b&&navigator.clipboard)navigator.clipboard.writeText(location.origin+location.pathname+'#p'+sel).then(()=>b.innerHTML='<i class="bi bi-check2"></i> Tersalin')};
+$('#scrim').onclick=closeDetail;$$('.panel-h button').forEach(b=>b.onclick=()=>setPane(b.dataset.p));
+
+/* ---------- daftar & peta ---------- */
+function render(keep){const f=filt();if(layer)layer.clearLayers();
+ $('#kx').hidden=!K;$('#kx').innerHTML=`<i class="bi bi-x-lg"></i> Kec. ${esc(K)}`;$('#qx').hidden=!Q;$('#fv').classList.toggle('on',F);$('#fv').setAttribute('aria-pressed',F);
+ $$('#jseg button').forEach(b=>b.classList.toggle('on',b.dataset.j==J));chips();syncUrl();
+ $$('button.stat').forEach(e=>e.setAttribute('aria-pressed',S==e.dataset.s));
+ if(layer)try{f.forEach(p=>L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,30],html:`<div class="mk" style="background:${COL[st(p)]}"><i class="bi ${p.jenis=='Drainase'?'bi-water':'bi-building'}"></i></div>`})}).addTo(layer).on('click',()=>show(p)).bindTooltip(esc(p.nama)))}catch(e){console.warn('marker',e)}
+ $('#n').textContent=f.length;
+ $('#list').innerHTML=f.map(p=>{const sx=sisa(p);return `<div class="pitem ${p.id==sel?'on':''}" data-id="${p.id}" role="button" tabindex="0"><div class="pi-h"><b>${esc(p.nama)}</b><span class="pi-r">${pill(p)}<button class="fav" data-fav="${p.id}" aria-label="Pantau ${esc(p.nama)}" aria-pressed="${FAV.has(p.id)}"><i class="bi bi-star${FAV.has(p.id)?'-fill':''}"></i></button></span></div><div class="bar"><i style="width:${p.progres}%"></i></div><div class="pi-f"><span class="${sx!=null&&sx<0?'late':''}">${p.progres}% · ${sx!=null?sisaTxt(p):'target '+tgl(p.target)}${fotoList(p).length?' · <i class="bi bi-camera" title="Ada foto lokasi"></i>':''}</span>${ME?`<span class="jrk"><i class="bi bi-cursor"></i> ${jarak(ME[0],ME[1],p.lat,p.lng).toFixed(1).replace('.',',')} km</span>`:`<span>Kec. ${esc(p.kecamatan)}</span>`}</div></div>`}).join('')||`<div class="empty"><i class="bi bi-inbox"></i>${D.length?'Tidak ada proyek yang cocok dengan filter.':'Belum ada data proyek.'}</div>`;
+ $$('#list .pitem').forEach(e=>{const go=()=>show(D.find(p=>p.id==e.dataset.id));e.onclick=go;e.onkeydown=ev=>{if(ev.key=='Enter'&&ev.target==e)go()}});
+ $$('#list .fav').forEach(i=>i.onclick=ev=>{ev.stopPropagation();fav(+i.dataset.fav)});
+ if(map&&!keep&&f.length)try{map.fitBounds(f.map(p=>[p.lat,p.lng]),{padding:[40,40],maxZoom:14})}catch(e){}}
+
+/* ---------- statistik ---------- */
+function statTab(){
+ $('#feed').innerHTML=feed(D).map(f=>`<div class="feed" role="button" tabindex="0" data-w="${f.p.id}"><span class="dl ${f.d<0?'late':''}">${f.d>0?'+':''}${f.d}%</span><div class="grow"><div class="small b">${esc(f.p.nama)}</div><small class="muted">${f.d<0?'turun':'naik'} ke ${f.to}% · Kec. ${esc(f.p.kecamatan)}</small></div><small class="muted">${lalu(f.t)}</small></div>`).join('')||'<div class="muted small">Belum ada pembaruan. Perbarui progres di panel admin untuk mengisi daftar ini.</div>';
+ $('#sbar').innerHTML=Object.keys(LBL).map(k=>{const n=cnt(D,k);return n?`<div style="flex:${n};background:${COL[k]};${k=='perhatian'?'color:#222':''}" title="${LBL[k]}: ${n}">${n}</div>`:''}).join('')||'<div class="muted" style="padding:0 14px;background:var(--line);width:100%;display:grid;align-items:center">Belum ada data</div>';
+ $('#slg').innerHTML=Object.keys(LBL).map(k=>`<span><i style="background:${COL[k]}"></i>${LBL[k]} (${cnt(D,k)})</span>`).join('');
+ const g={};D.forEach(p=>(g[p.kecamatan||'-']=g[p.kecamatan||'-']||[]).push(p));
+ const rows=Object.entries(g).map(([k,a])=>({k,n:a.length,a:avg(a,'progres'),r:avg(a,'rencana')})).sort((x,y)=>(x.a-x.r)-(y.a-y.r));
+ $('#kec').innerHTML=rows.map(o=>`<div class="krow" role="button" tabindex="0" data-k="${esc(o.k)}"><div class="fx fx-b small"><b>${esc(o.k)} <span class="muted" style="font-weight:400">· ${o.n} proyek</span></b><span><b>${o.a}%</b> <span class="${o.a<o.r?'late':'good'}">(${o.a-o.r>0?'+':''}${o.a-o.r}%)</span></span></div><div class="kbar"><i style="width:${o.a}%"></i><b style="left:${o.r}%"></b></div></div>`).join('')||'<div class="muted small">Belum ada data.</div>';
+ $$('.krow').forEach(e=>e.onclick=()=>{K=e.dataset.k;tab(wide()?'map':'list');render()});
+ const WL=n=>D.filter(p=>p.progres<100).sort(SORT.dev).slice(0,n).map(p=>`<div class="wrow" role="button" tabindex="0" data-w="${p.id}"><div class="grow"><div class="small b">${esc(p.nama)}</div><small class="muted">Kec. ${esc(p.kecamatan)} · ${p.progres}% dari rencana ${p.rencana}%</small></div><b class="${dev(p)<0?'late':'good'}">${dev(p)>0?'+':''}${dev(p)}%</b></div>`).join('')||'<div class="muted small">Belum ada data.</div>';
+ $('#worst').innerHTML=WL(6);$('#hworst').innerHTML=WL(4);$('#ctan').textContent=cnt(D,'terlambat')+' proyek terlambat';
+ $$('[data-w]').forEach(e=>{const go=()=>{tab('map');show(D.find(p=>p.id==e.dataset.w))};e.onclick=go;e.onkeydown=ev=>ev.key=='Enter'&&go()})}
+function statTab2(){
+ $('#jenis').innerHTML=['Rumah Pompa','Drainase'].map(j=>{const a=D.filter(p=>p.jenis==j),pr=avg(a,'progres'),rc=avg(a,'rencana');
+  return `<div style="margin-bottom:16px"><div class="fx fx-b small"><b><i class="bi ${j=='Drainase'?'bi-water':'bi-building'}"></i> ${j} <span class="muted" style="font-weight:400">· ${a.length} proyek</span></b><span><b>${pr}%</b> <span class="${pr<rc?'late':'good'}">(${pr-rc>0?'+':''}${pr-rc}%)</span></span></div><div class="kbar"><i style="width:${pr}%"></i><b style="left:${rc}%"></b></div><div class="small muted mt-s">${rp(a.reduce((x,p)=>x+ +p.nilai,0))} · terlambat ${cnt(a,'terlambat')} · selesai ${cnt(a,'selesai')}</div></div>`}).join('');
+ const g={};D.forEach(p=>{if(p.pelaksana&&p.pelaksana!='-')(g[p.pelaksana]=g[p.pelaksana]||[]).push(p)});
+ const rows=Object.entries(g).map(([k,a])=>({k,n:a.length,d:avg(a,'progres')-avg(a,'rencana'),t:cnt(a,'terlambat')})).sort((x,y)=>x.d-y.d).slice(0,8);
+ $('#pel').innerHTML=rows.map(o=>`<div class="wrow" role="button" tabindex="0" data-pel="${esc(o.k)}"><div class="grow"><div class="small b">${esc(o.k)}</div><small class="muted">${o.n} proyek · ${o.t} terlambat</small></div><b class="${o.d<0?'late':'good'}">${o.d>0?'+':''}${o.d}%</b></div>`).join('')||'<div class="muted small">Belum ada data.</div>';
+ $$('[data-pel]').forEach(e=>e.onclick=()=>{Q=e.dataset.pel;$('#q').value=Q;tab(wide()?'map':'list');render()})}
+
+/* ---------- navigasi tampilan ---------- */
+function tab(t){document.body.dataset.view=t;
+ $$('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==(t=='stat'?'stat':'map')));
+ if(t=='map'&&map)setTimeout(()=>map.invalidateSize(),60);if(!wide()||t=='stat')window.scrollTo({top:0})}
+$$('.tabs button,.bnav button,.cta-b[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$('#fitur').onclick=()=>{const b=$('#plus');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})};
+$('#ctaw').onclick=()=>{S='terlambat';tab('list');render()};
+$('#ft').onclick=()=>{const o=$('#ctl').classList.toggle('open');$('#ft').setAttribute('aria-expanded',o)};
+
+/* ---------- bandingkan proyek ---------- */
+function cmpToggle(id){const i=CMP.indexOf(id);if(i>=0)CMP.splice(i,1);else if(CMP.length>=3)return alert('Maksimal 3 proyek dapat dibandingkan.');else CMP.push(id);
+ cmpBar();const p=D.find(x=>x.id==id);if(p&&sel==id)show(p)}
+function cmpBar(){$('#cmpbar').hidden=!CMP.length;$('#cmpn').textContent=CMP.length+' proyek dipilih';$('#cmpgo').disabled=CMP.length<2;$('#cmpgo').style.opacity=CMP.length<2?.5:1}
+function cmpOpen(){const L=CMP.map(id=>D.find(p=>p.id==id)).filter(Boolean);if(L.length<2)return;
+ const R=[['Status',pill],['Progres',p=>`<b>${p.progres}%</b><div class="bar"><i style="width:${p.progres}%"></i></div>`],['Rencana',p=>p.rencana+'%'],['Deviasi',p=>`<b class="${dev(p)<0?'late':'good'}">${dev(p)>0?'+':''}${dev(p)}%</b>`],['Target',p=>tgl(p.target)],['Sisa waktu',p=>sisaTxt(p)||'—'],['Nilai kontrak',p=>rp(p.nilai)],['Pelaksana',p=>esc(p.pelaksana)],['Kecamatan',p=>esc(p.kecamatan)],['Jenis',p=>esc(p.jenis)]];
+ $('#cmpt').innerHTML=`<table><thead><tr><th></th>${L.map(p=>`<th>${esc(p.nama)}</th>`).join('')}</tr></thead><tbody>${R.map(([l,f])=>`<tr><th>${l}</th>${L.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ $('#cmp').showModal?$('#cmp').showModal():$('#cmp').setAttribute('open','')}
+$('#cmpgo').onclick=cmpOpen;$('#cmpcl').onclick=()=>{CMP=[];cmpBar();if(sel){const p=D.find(x=>x.id==sel);p&&show(p)}};$('#cmpx').onclick=()=>$('#cmp').close?$('#cmp').close():$('#cmp').removeAttribute('open');
+
+/* ---------- mode layar besar (presentasi otomatis) ---------- */
+let KT=null,KI=0;const KD=9000;
+function kstep(){const L=filt().filter(p=>p.progres<100);const A=L.length?L:filt();if(!A.length)return;show(A[KI%A.length]);KI++;
+ const k=$('#kprog');k.classList.remove('run');void k.offsetWidth;k.style.setProperty('--kd',KD+'ms');k.classList.add('run')}
+function kiosk(on){document.body.classList.toggle('kiosk',on);clearInterval(KT);
+ if(on){tab('map');KI=0;kstep();KT=setInterval(kstep,KD);try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}}
+ else{$('#kprog').classList.remove('run');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+ setTimeout(()=>map&&map.invalidateSize(),350)}
+$('#kiosk').onclick=()=>kiosk(true);$('#kexit').onclick=()=>kiosk(false);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('kiosk'))kiosk(false)});
+
+/* ---------- peta ---------- */
+function setBase(){
+ if(!map)return;
+ if(base)map.removeLayer(base);
+ // Basemap standar OpenStreetMap: tidak memerlukan API key CARTO.
+ const url=sat
+  ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+  : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+ const attribution=sat
+  ? 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics'
+  : '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+ base=L.tileLayer(url,{
+  attribution,
+  subdomains:sat?'': 'abc',
+  maxZoom:19,
+  maxNativeZoom:19,
+  tileSize:256,
+  updateWhenIdle:true,
+  keepBuffer:2
+ }).addTo(map);
+ base.bringToBack();
+}
+$('#sat').onclick=()=>{sat=!sat;$('#sat').classList.toggle('on',sat);$('#sat').setAttribute('aria-pressed',sat);$('#map').classList.toggle('sat',sat);setBase()};
+
+/* ---------- kontrol ---------- */
+$('#q').oninput=e=>{Q=e.target.value;render()};$('#qx').onclick=()=>{Q='';$('#q').value='';render();$('#q').focus()};
+$('#so').onchange=e=>{O=e.target.value;render()};
+$('#kx').onclick=()=>{K='';render()};
+$('#fv').onclick=()=>{F=!F;render()};
+$$('#jseg button').forEach(b=>b.onclick=()=>{J=b.dataset.j;render()});
+$('#csv').onclick=()=>unduh(csv(filt()),'proyek-surabaya.csv','text/csv');
+$('#share').onclick=()=>{syncUrl();navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+location.search).then(()=>{$('#share').innerHTML='<i class="bi bi-check2"></i> Tersalin';setTimeout(()=>$('#share').innerHTML='<i class="bi bi-link-45deg"></i> Bagikan',1800)})};
+$('#prt').onclick=()=>{const f=filt();$('#cetak').innerHTML=`<h3>Progres Proyek Rumah Pompa & Drainase – Kota Surabaya</h3><p>Per ${tgl(today())} · ${f.length} proyek · progres rata-rata ${avg(f,'progres')}% (rencana ${avg(f,'rencana')}%)</p><table><tr><th>Proyek</th><th>Jenis</th><th>Kecamatan</th><th>Pelaksana</th><th>Progres</th><th>Rencana</th><th>Deviasi</th><th>Status</th><th>Target</th></tr>${f.map(p=>`<tr><td>${esc(p.nama)}</td><td>${esc(p.jenis)}</td><td>${esc(p.kecamatan)}</td><td>${esc(p.pelaksana)}</td><td>${p.progres}%</td><td>${p.rencana}%</td><td>${dev(p)}%</td><td>${LBL[st(p)]}</td><td>${tgl(p.target)}</td></tr>`).join('')}</table>`;print()};
+$('#loc').onclick=()=>{tab('map');if(!map)return alert('Peta belum termuat.');navigator.geolocation?navigator.geolocation.getCurrentPosition(g=>{ME=[g.coords.latitude,g.coords.longitude];$('#so option[value=dekat]').disabled=false;$('#so').value='dekat';O='dekat';render();map.flyTo(ME,14);L.circleMarker(ME,{radius:8,color:'#fff',weight:3,fillColor:'#2563eb',fillOpacity:1}).addTo(map).bindTooltip('Anda di sini')},()=>alert('Izin lokasi ditolak.')):alert('Peramban tidak mendukung lokasi.')};
+document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName;
+ if(e.key=='/'&&!/INPUT|SELECT|TEXTAREA/.test(tag)){e.preventDefault();if(!wide())tab('list');$('#q').focus()}
+ if(e.key=='Escape'&&sel&&!document.body.classList.contains('kiosk')&&!$('#cmp').open&&!$('#lb').open&&!$('#about').open&&!Tour.active())closeDetail()});
+
+/* ---------- panduan & tur demo ---------- */
+const pubTour=()=>{const W=wide(),home=()=>{setPane('list');tab(W?'map':'home')};return [
+ {welcome:true,title:'Selamat datang di Pantas Suroboyo 👋',text:'Pantau progres pembangunan rumah pompa dan drainase demi Surabaya bebas banjir. Tur singkat ini (±1 menit) menunjukkan cara memakainya.'+(D.length?'':' <b>Belum ada data proyek</b> — buka Panduan (?) lalu pilih “Demo untuk Juri” untuk melihat contoh.')},
+ {sel:'#gauge',before:home,title:'Progres keseluruhan',text:'Makin penuh “air”-nya, makin tinggi progres rata-rata semua proyek. <b>Garis emas</b> adalah rencana; deviasi menunjukkan posisi di depan atau di belakang rencana.'},
+ {sel:'#stats',before:home,title:'Ringkasan status',text:'Jumlah proyek berjalan, perlu perhatian, terlambat, dan selesai, plus total kontrak. <b>Ketuk kartu status</b> untuk langsung menyaring daftar.'},
+ {sel:'.bnav',skip:()=>W,title:'Menu bawah',text:'Pindah antara <b>Beranda, Peta, Daftar,</b> dan <b>Statistik</b> dari sini.'},
+ {sel:'#q',before:()=>{setPane('list');tab(W?'map':'list')},title:'Cari proyek',text:'Ketik nama lokasi, kecamatan, atau pelaksana.'+(W?' Tekan <b>/</b> di keyboard untuk cepat.':'')},
+ {sel:['#ft','#jseg'],title:'Filter & urutan',text:'Saring menurut jenis (Rumah Pompa/Drainase), status, kecamatan, atau urutkan — termasuk <b>Terdekat dari saya</b>. Tombol <b>Bagikan</b> menyalin tautan hasil filter.'},
+ {sel:'.mapcard',before:()=>tab('map'),wait:300,title:'Peta proyek',text:'Setiap penanda adalah satu proyek; <b>warnanya menunjukkan status</b> (lihat legenda di peta). Ketuk penanda untuk detail. Tombol di pojok peta mengganti mode satelit dan menemukan lokasi Anda.'},
+ {sel:'#list',before:()=>{setPane('list');tab(W?'map':'list')},title:'Daftar proyek',text:'Daftar mengikuti filter. Ketuk <b>⭐</b> untuk memantau proyek — tersimpan di perangkat Anda.'},
+ {sel:'#detail',skip:()=>!D.length,before:async()=>{tab(W?'map':'list');const p=filt()[0]||D[0];if(p)show(p)},wait:500,after:()=>{closeDetail();home()},title:'Detail proyek',text:'Progres vs rencana, grafik riwayat, <b>foto lokasi</b> dari admin, catatan lapangan, petunjuk arah, <b>bandingkan</b> proyek, dan bagikan ke WhatsApp.'},
+ {sel:'#t-stat',before:()=>tab('stat'),wait:250,title:'Statistik',text:'Sebaran status, pembaruan terbaru, progres per kecamatan, kinerja pelaksana, dan proyek paling tertinggal.'},
+ {sel:'#helpBtn',before:home,wait:250,title:'Selesai! 🎉',text:'Buka tombol <b>?</b> kapan saja untuk panduan, arti status, <b>Demo untuk Juri</b>, dan mengulang tur ini. Pasang ke layar utama agar lebih cepat dibuka.'}]};
+const startTour=()=>Tour.start(pubTour(),{key:'pub'});
+function aboutOpen(){$('#abInst').hidden=!(DEFER||(isIOS&&!standalone()));const d=$('#about');d.showModal?d.showModal():d.setAttribute('open','')}
+const aboutClose=()=>{const d=$('#about');d.close?d.close():d.removeAttribute('open')};
+$('#helpBtn').onclick=aboutOpen;$('#abx').onclick=aboutClose;
+$('#about').addEventListener('click',e=>{if(e.target.id=='about')aboutClose()});
+$('#abTour').onclick=()=>{aboutClose();setTimeout(startTour,150)};
+$('#abInst').onclick=()=>{aboutClose();instGo()};
+
+/* ---------- penghitung pengunjung ---------- */
+const nf=n=>Number(n||0).toLocaleString('id-ID');
+function visDraw(v){if(!v||v.online==null)return;$('#v-on').textContent=nf(v.online);$('#v-day').textContent=nf(v.hariIni);$('#v-tot').textContent=nf(v.total)}
+let VID='';
+async function beat(){
+ try{
+  if(!VID){VID=localStorage.getItem('vid')||'';if(!/^[a-z0-9]{8,24}$/.test(VID)){const a=new Uint8Array(12);crypto.getRandomValues(a);VID=[...a].map(x=>(x%36).toString(36)).join('');localStorage.setItem('vid',VID);localStorage.removeItem('vc')}}
+ }catch(e){VID=VID||Math.random().toString(36).slice(2,14).padEnd(12,'0')}
+ let baru=false;try{baru=!localStorage.getItem('vc')}catch(e){baru=!beat.once}
+ try{const r=await fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vid:VID,baru}),keepalive:true});
+  if(r.ok){visDraw(await r.json());beat.once=1;if(baru)try{localStorage.setItem('vc','1')}catch(e){}}}catch(e){}}
+if(!DEMO){beat();setInterval(()=>{if(!document.hidden)beat()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat()})}
+
+/* ---------- pasang sebagai aplikasi (PWA) ---------- */
+let DEFER=null;
+const standalone=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const instDismissed=()=>{try{return Date.now()-(+localStorage.getItem('instX')||0)<7*864e5}catch(e){return false}};
+function instBanner(){if(DEMO||standalone()||instDismissed()||(!DEFER&&!isIOS))return;$('#inst').hidden=false;document.body.classList.add('has-inst')}
+function instHide(){$('#inst').hidden=true;document.body.classList.remove('has-inst')}
+async function instGo(){
+ if(DEFER){DEFER.prompt();try{const c=await DEFER.userChoice;if(c.outcome=='accepted'){$('#instBtn').hidden=true}}catch(e){}DEFER=null;instHide();return}
+ if(isIOS){$('#insts').innerHTML='Ketuk <b>Bagikan</b> <i class="bi bi-box-arrow-up"></i> di Safari, lalu pilih <b>Tambah ke Layar Utama</b>.';$('#inst').hidden=false;document.body.classList.add('has-inst');$('#instGo').hidden=true}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(!standalone()){$('#instBtn').hidden=false;setTimeout(instBanner,2500)}});
+addEventListener('appinstalled',()=>{DEFER=null;instHide();$('#instBtn').hidden=true;try{localStorage.setItem('instX',Date.now()+3650*864e5)}catch(e){}});
+if(isIOS&&!standalone()){$('#instBtn').hidden=false;setTimeout(instBanner,3000)}
+$('#instGo').onclick=instGo;$('#instBtn').onclick=instGo;
+$('#instX').onclick=()=>{instHide();try{localStorage.setItem('instX',Date.now())}catch(e){}};
+
+/* ---------- peta dari CDN cadangan bila CDN utama gagal ---------- */
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+const muat=u=>new Promise(r=>{const e=document.createElement('script');e.src=u;e.onload=()=>r(true);e.onerror=()=>r(false);document.head.appendChild(e)});
+async function pastikanPeta(){
+ if(!window.L){for(const u of ['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'])if(await muat(u)&&window.L){const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);break}}
+ if(window.L&&!L.markerClusterGroup){for(const u of ['https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js','https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'])if(await muat(u)&&L.markerClusterGroup)break}}
+
+(async()=>{
+ initTema();
+ $('#detail').innerHTML=EMPTY;
+ try{FAV=new Set(JSON.parse(localStorage.getItem('fav')||'[]'))}catch(e){}
+ $('#fn').textContent=FAV.size||'';readUrl();
+ try{D=DEMO?await (await fetch('/data/contoh-proyek.json')).json():await getData();if(!Array.isArray(D))D=[]}catch(e){D=[]}
+ if(DEMO){$('#demo').hidden=false;document.body.classList.add('is-demo')}
+ try{gauge();stats();statTab();statTab2()}catch(e){console.error(e)}
+ render(); /* daftar tampil dulu, tanpa menunggu peta */
+ const m0=location.hash.match(/^#p(\d+)$/),qs0=new URLSearchParams(location.search);qs0.delete('demo');if(m0||qs0.toString())tab('map');else if(wide())tab('map');
+ let galat='';
+ try{await pastikanPeta();map=L.map('map').setView([-7.2756,112.7378],12)}catch(e){galat=e&&e.message||String(e);map=null}
+ if(map){
+  try{layer=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:40}).addTo(map)}catch(e){console.warn('cluster',e);layer=null}
+  if(!layer)layer=L.layerGroup().addTo(map);
+  try{setBase()}catch(e){console.warn('tile',e)}
+ }else $('#map').innerHTML=`<div class="empty" style="padding-top:80px"><i class="bi bi-wifi-off"></i>Peta gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.<br><small>Daftar proyek tetap bisa dipakai.${galat?`<br>Detail: ${esc(galat)}`:''}</small></div>`;
+ render();
+ const m=location.hash.match(/^#p(\d+)$/),p=m&&D.find(x=>x.id==m[1]);if(p)show(p);
+ if(!p&&!m&&!qs0.toString()&&!Tour.seen('pub')&&!document.body.classList.contains('kiosk'))setTimeout(()=>Tour.start(pubTour(),{key:'pub',auto:true}),1400)})();
+</script><script src="assets/pub-plus.js"></script><script src="assets/pub-more.js"></script><script src="assets/pub-bot.js"></script><script src="assets/pub-extra.js"></script><script src="assets/pub-cal.js"></script><script src="assets/pub-map.js"></script><script src="assets/pub-rute.js"></script><script src="assets/pub-tahap.js"></script><script src="assets/pub-mandek.js"></script><script src="assets/pub-lapor.js"></script><script src="assets/pub-sehat.js"></script><script src="assets/pub-siaga.js"></script><script src="assets/pub-waktu.js"></script><script src="assets/pub-badai.js"></script><script src="assets/pub-demo.js"></script><script src="assets/pub-suara.js"></script><script src="assets/pub-ar.js"></script><script src="assets/pub-pindai.js"></script><script src="assets/pub-baru.js"></script><script src="assets/pub-baru2.js"></script><script src="assets/pub-baru3.js"></script><script src="assets/pub-kec.js"></script><script src="assets/pub-dini.js"></script><script src="assets/pub-warga.js"></script><script src="assets/pub-pompa.js"></script><script src="assets/pub-jadwal.js"></script><script src="assets/pub-info.js"></script><script src="assets/pub-story.js"></script><script src="assets/pub-linimasa.js"></script><script src="assets/pub-pantau.js"></script><script src="assets/pub-banding.js"></script><script src="assets/pub-rapor.js"></script><script src="assets/pub-kuis.js"></script><script src="assets/pub-infografis.js"></script><script src="assets/pub-segera.js"></script><script src="assets/pub-misi.js"></script><script src="assets/pub-catatan.js"></script><script src="assets/pub-menu.js"></script><script src="assets/pub-v5.js"></script><script src="assets/pub-ulasan.js"></script><script src="assets/pub-risiko.js"></script><script src="assets/pub-kontak.js"></script><script src="assets/pub-ui.js"></script></body></html>

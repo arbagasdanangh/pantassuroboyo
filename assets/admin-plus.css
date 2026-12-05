@@ -1,0 +1,15 @@
+/* Admin v3.6 */
+.dq-i{display:flex;gap:10px;align-items:center;width:100%;padding:8px 10px;border:0;background:transparent;text-align:left;border-radius:10px;color:inherit}
+.dq-i:hover{background:var(--bs-secondary-bg)}.dq-i .bi{font-size:1.1rem}.dq-n{margin-left:auto;font-size:.78rem;color:var(--bs-secondary-color)}
+.dq-g summary{cursor:pointer;font-weight:600;padding:6px 4px;display:flex;align-items:center;gap:8px}.dq-g summary .badge{margin-left:auto}
+.dq-bar{height:10px;border-radius:99px;background:var(--bs-secondary-bg);overflow:hidden}.dq-bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a)}
+dialog.akp{border:0;border-radius:18px;padding:0;width:min(560px,92vw);background:var(--bs-body-bg);color:var(--bs-body-color);box-shadow:0 20px 60px #0008;margin-top:12vh}
+dialog.akp::backdrop{background:#0009}.akp input{width:100%;border:0;border-bottom:1px solid var(--bs-border-color);padding:15px 18px;font-size:1rem;background:transparent;color:inherit;outline:0}
+.akp-l{max-height:50vh;overflow:auto;padding:6px}.akp-h{padding:8px 16px;font-size:.74rem;color:var(--bs-secondary-color)}
+.kbd{font-size:.7rem;border:1px solid var(--bs-border-color);border-radius:6px;padding:1px 6px}
+
+/* v3.17 — tahapan pekerjaan */
+.thbox{border:1px dashed var(--bs-border-color,#ccd);border-radius:12px;padding:10px 12px}
+.thh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.thr{display:grid;grid-template-columns:1fr 70px 70px 34px;gap:6px;margin-bottom:5px}.thr.hd{font-size:.72rem;opacity:.65;margin-bottom:2px}
+.thf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:.85rem}

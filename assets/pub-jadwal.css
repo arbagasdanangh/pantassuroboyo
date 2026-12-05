@@ -1,0 +1,14 @@
+/* v3.39 — jadwal pemeliharaan */
+.jd{grid-column:1/-1;margin:8px 0;padding:14px;border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);border-radius:16px;box-shadow:var(--shadow)}
+.jd h3{margin:0 0 2px;font-size:1rem}.jd-s{font-size:.8rem;opacity:.8;margin-bottom:6px}.jd-s em{opacity:.7}
+.jd-r{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line,#e1e8f6)}
+.jd-i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.jd-t{flex:1;min-width:0;font-size:.86rem}.jd-t small{display:block;opacity:.72;font-size:.76rem;overflow-wrap:anywhere}.jd-c{font-style:italic}
+.jd-a{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.jd-a button{border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);color:inherit;border-radius:8px;width:34px;height:34px;cursor:pointer}
+.jd-p{display:inline-block;color:#fff;border-radius:99px;padding:2px 9px;font-size:.68rem;font-weight:800;white-space:nowrap}
+.jd-all{margin-top:8px;width:100%;border:1px solid var(--line,#e1e8f6);background:var(--sky,#e8f0ff);color:var(--ink,#0f1b3d);border-radius:10px;padding:9px;font-weight:700;cursor:pointer}
+dialog.jd-dlg{width:min(540px,94vw);margin-top:6vh;max-height:88vh;overflow:auto;padding:0 16px 14px}
+.jd-h{display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px;position:sticky;top:0;background:var(--card);z-index:1}
+.jd-x{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;width:36px;height:36px;cursor:pointer}
+.jd-f select{width:100%;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:10px;padding:10px;margin-bottom:6px}
+.jd-em{padding:20px;text-align:center;opacity:.7}.jd-n{margin-top:10px;font-size:.74rem;opacity:.65}

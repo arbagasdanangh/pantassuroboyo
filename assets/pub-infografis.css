@@ -1,0 +1,10 @@
+/* v4.5 — Infografis Kota */
+.igbtn{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:12px;border:1px solid var(--line,#e1e8f6);border-radius:14px;background:var(--card,#fff);color:var(--ink,#0f1b3d);text-align:left;cursor:pointer;font:inherit;min-height:52px}
+.igbtn>i{font-size:1.4rem;color:var(--t-md,#1d4ed8)}.igbtn span{flex:1}.igbtn b{display:block;font-size:.9rem}.igbtn small{display:block;opacity:.7;font-size:.74rem}
+.igbtn:focus-visible,.ig-x:focus-visible,.ig-a button:focus-visible{outline:3px solid var(--t-md,#1d4ed8);outline-offset:2px}
+dialog.ig-dlg{width:min(520px,95vw);max-height:94vh;overflow:auto;padding:0;margin-top:3vh}
+.ig-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:0;background:var(--card,#fff);z-index:2;border-bottom:1px solid var(--line,#e1e8f6)}
+.ig-x{border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);color:inherit;border-radius:10px;width:40px;height:40px;cursor:pointer}
+.ig-b{padding:14px 16px 18px}.ig-cv{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 14px 34px -12px rgba(10,36,99,.5)}
+.ig-a{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.ig-a button{min-height:48px;border-radius:14px;border:1px solid var(--line,#e1e8f6);background:var(--card,#fff);color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.ig-s{background:var(--t-md,#1d4ed8)!important;color:#fff!important;border-color:transparent!important}.ig-n{font-size:.72rem;opacity:.65;text-align:center;margin:10px 0 0}
