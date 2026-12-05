@@ -18,6 +18,7 @@ function init(){
  matchMedia('(min-width:701px)').addEventListener('change',m=>{if(m.matches)buka(false)});
  /* tombol tanpa label teks diberi label dari title agar tampil di panel */
  const lab=()=>ta.querySelectorAll('button:not(.tm-sw button):not(.tm-md button),a.btn-gold').forEach(x=>{if(x.closest('.tm-p'))return;if(!x.getAttribute('aria-label')&&x.title)x.setAttribute('aria-label',x.title)});
- lab();setInterval(lab,1500)}
+ lab();setInterval(lab,1500);
+ const v=document.createElement('div');v.className='mn-ver';v.textContent='Pantas Suroboyo v4.5.2';ta.appendChild(v)}
 document.addEventListener('DOMContentLoaded',init);if(document.readyState!=='loading')init();
 })();

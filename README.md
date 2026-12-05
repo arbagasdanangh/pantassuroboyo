@@ -325,3 +325,7 @@ Poster PNG 1080×1350 (siap WhatsApp/Instagram) dibuat di perangkat dengan canva
 ## v4.5.1 — Perbaikan konsol
 - **Service worker:** permintaan non-http(s) (mis. `chrome-extension:` dari ekstensi browser) kini diabaikan, dan kegagalan `cache.put` ditangkap, sehingga error "Request scheme 'chrome-extension' is unsupported" hilang. Cache `pantas-v4-06`.
 - **Peta:** `L.map` kini diberi `maxZoom:19` sehingga peringatan "cluster Map has no maxZoom specified" dari Leaflet.markercluster hilang.
+
+## v4.5.2 — Pembaruan tidak tertinggal di versi lama
+- Pendaftaran service worker memakai `updateViaCache:'none'` + `update()`, dan halaman dimuat ulang otomatis sekali saat service worker baru mengambil alih (`controllerchange`).
+- Panel menu mobile menampilkan nomor versi di bawah ("Pantas Suroboyo v4.5.2") untuk memastikan versi yang aktif. Cache `pantas-v4-07`.
