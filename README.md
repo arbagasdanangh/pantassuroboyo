@@ -292,3 +292,29 @@ Peringkat pelaksana/kontraktor dari data proyek: jumlah proyek, selesai, terlamb
 
 ## v3.51 — KUIS PANTAS
 Kuis 6 soal pilihan ganda: sampai 4 soal dibuat dari data proyek terkini (kecamatan terbanyak, progres tertinggi, jumlah terlambat, rata-rata progres) dan sisanya pengetahuan keselamatan banjir/drainase. Opsi diacak, tiap jawaban disertai penjelasan, hasil berupa gelar, skor terbaik, jumlah main, dan hari beruntun (localStorage `pantas-kuis`). File: `assets/pub-kuis.js/css`.
+
+## v3.52 — MENU SAMPING MOBILE
+Pada layar ≤700 px tombol header (warna, istilah, ukuran teks, panduan, mode terang/gelap, Login Admin) dipindah ke panel samping yang dibuka tombol ☰, sehingga judul "Pemerintah Kota Surabaya · Monitoring Proyek" selalu terlihat. Tombol asli dipakai ulang (tanpa duplikasi), pemilih warna tampil di dalam panel; tutup lewat ✕, area gelap, atau Esc. Desktop tidak berubah. File: `assets/pub-menu.js/css` (aturan header mobile lama di `tema.css` dihapus).
+
+## v3.53 — AGENDA KUNJUNGAN LAPANGAN (admin)
+Menu **Kunjungan Lapangan**: rencanakan kunjungan ke proyek (tanggal + tujuan), tandai selesai dengan kondisi (Baik / Perlu perhatian / Bermasalah) dan hasil, batalkan atau hapus. Penanda "Hari ini" dan "Terlewat"; panel **Disarankan dikunjungi** menampilkan proyek terlambat/perlu perhatian yang belum dijadwalkan dan belum dikunjungi ≥14 hari (tombol Jadwalkan). API `api/kunjungan.js` khusus admin (401 tanpa login), dibatasi wilayah, tercatat di log aktivitas; data `kunjungan.json` (maks 1000). File: `assets/admin-kunjungan.js`.
+
+## v3.54 — Perapihan menu mobile
+Panel menu samping kini terbuka tepat di bawah header (label "Menu" dihapus), sehingga judul aplikasi dan tombol ☰/✕ tetap terlihat. Baris menu diberi kartu bergaya dengan ikon berlatar warna tema, dan panel diberi sudut membulat serta nuansa warna tema. Tinggi header dihitung otomatis (`--mn-h`).
+
+## v4.0 — ROMBAK TAMPILAN + CATATAN SAYA
+**Rombak tampilan situs publik** (`assets/pub-v4.css`, dimuat terakhir; mengikuti palet warna & mode gelap): header kaca terang, hero berupa kartu membulat dengan gradien dari warna tema, kartu statistik beraksen, panel/peta/kartu lebih lembut dengan bayangan berlapis, chip aktif berwarna tema, nav bawah mobile mengambang berbentuk pil dengan penanda aktif, serta hero/tata letak desktop yang dipusatkan (maks 1240 px). Cache service worker `pantas-v4-00`.
+**Catatan Saya** (`assets/pub-catatan.js/css`): kotak catatan pribadi per proyek di detail proyek (simpan otomatis, maks 500 karakter, hanya di perangkat) + tombol di Beranda untuk mencari, membuka, menyalin, dan menghapus semua catatan.
+
+## v4.1 — PELUNCUR LAYANAN (Beranda ala super-app)
+Tumpukan ±14 tombol fitur di Beranda diganti peluncur: dua kartu aksi utama (Lapor Warga, Cek Risiko), grid ikon layanan cepat berwarna (Kontak, Story Kota, Kuis, Kalender, Bandingkan, Rapor), dan tombol **Semua** / **Lainnya** yang membuka lembar bawah dengan pencarian dan pengelompokan (Warga, Analisis, Lapangan, Bagikan). Tombol asli tetap dipakai sebagai pemicu, jadi modul fitur lain tidak berubah; tombol baru dari modul masa depan otomatis masuk grup "Lainnya". File: `assets/pub-v5.js/css`; `pub-ui.js` dikecualikan dari penyapuan kartu untuk `.v5`. Cache `pantas-v4-01`.
+
+## v4.2 — MISI WARGA (gamifikasi)
+Level & XP dari aktivitas nyata di perangkat: membuka proyek, memantau, mencatat, main kuis, melihat kecamatan berbeda, hari aktif & beruntun, memilih warna. 10 misi bertahap (+20–80 XP), 6 level (Warga Baru → Pahlawan Banjir), cincin XP, lencana, dan toast saat misi selesai. Tersimpan di localStorage `pantas-misi` (menyatukan data `pantas-kuis`, `pantas-catatan`, `pantas-pantau`). Masuk peluncur layanan sebagai "Misi". File: `assets/pub-misi.js/css`. Cache `pantas-v4-02`.
+
+## v4.3 — SEGERA SELESAI
+Karusel (geser, snap) proyek berprogres 60–99% di grup "Sorotan hari ini": cincin progres, sisa pekerjaan, estimasi tanggal selesai dari laju riwayat terakhir, dan penanda **Tepat waktu / Berisiko / Terlambat** dibanding target kontrak. Ketuk kartu untuk membuka proyek. File: `assets/pub-segera.js/css`. Cache `pantas-v4-03`.
+
+## v4.4 — SIDEBAR ADMIN MOBILE BISA DI-SCROLL + PAPAN STATUS
+**Perbaikan:** sidebar admin pada layar ≤991 px kini setinggi layar (`100dvh`) dan dapat di-scroll (menu bawah seperti Log Aktivitas/Akun Saya terjangkau), dengan area gelap di belakang; mengetuk di luar sidebar menutupnya (`admin-ui.css`, `admin.html`).
+**Papan Status** (`assets/admin-papan.js/css`): tampilan kanban proyek per status (Terlambat · Perlu perhatian · Berjalan · Selesai), diurutkan dari yang paling tertinggal, dengan bar progres + penanda rencana, pencarian & filter jenis. Ketuk kartu untuk membuka form edit. Mengikuti wilayah admin. Cache `pantas-v4-04`.
