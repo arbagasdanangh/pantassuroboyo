@@ -15,5 +15,31 @@
     }
    ]
   }
+ ],
+ "rewrites": [
+  {
+   "source": "/api/pompa",
+   "destination": "/api/s?r=pompa"
+  },
+  {
+   "source": "/api/jadwal",
+   "destination": "/api/s?r=jadwal"
+  },
+  {
+   "source": "/api/info",
+   "destination": "/api/s?r=info"
+  },
+  {
+   "source": "/api/kontak",
+   "destination": "/api/s?r=kontak"
+  },
+  {
+   "source": "/api/ulasan",
+   "destination": "/api/s?r=ulasan"
+  },
+  {
+   "source": "/api/kunjungan",
+   "destination": "/api/s?r=kunjungan"
+  }
  ]
 }

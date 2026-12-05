@@ -329,3 +329,6 @@ Poster PNG 1080×1350 (siap WhatsApp/Instagram) dibuat di perangkat dengan canva
 ## v4.5.2 — Pembaruan tidak tertinggal di versi lama
 - Pendaftaran service worker memakai `updateViaCache:'none'` + `update()`, dan halaman dimuat ulang otomatis sekali saat service worker baru mengambil alih (`controllerchange`).
 - Panel menu mobile menampilkan nomor versi di bawah ("Pantas Suroboyo v4.5.2") untuk memastikan versi yang aktif. Cache `pantas-v4-07`.
+
+## v4.5.3 — PERBAIKAN DEPLOY VERCEL (batas 12 fungsi paket Hobby)
+Deploy gagal dengan pesan "No more than 12 Serverless Functions can be added to a Deployment on the Hobby plan" karena folder `api/` sudah berisi 14 file. Enam handler kecil (`pompa`, `jadwal`, `info`, `kontak`, `ulasan`, `kunjungan`) dipindah ke folder `handlers/` dan dilayani oleh satu fungsi `api/s.js`; `vercel.json` me-rewrite `/api/<nama>` → `/api/s?r=<nama>` sehingga **URL API tidak berubah** dan kode front-end tidak perlu diubah. Jumlah fungsi sekarang 9 (admins, auth, foto, laporan, log, proyek, s, upload, visit). Untuk fitur API baru berikutnya, tambahkan handler ke `handlers/` + daftarkan di `api/s.js` dan `vercel.json`, jangan membuat file baru di `api/`.
