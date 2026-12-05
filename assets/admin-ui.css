@@ -51,7 +51,7 @@ body.role-su .side .nav-link.active{background:linear-gradient(135deg,#f5b700,#f
 .uxd-p h3{font-size:1rem;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px}.uxd-p h3 i{color:var(--blue)}
 .tg{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;margin-bottom:8px;border-radius:12px;cursor:pointer;font-size:.86rem;font-weight:600;background:var(--sky);border-left:4px solid var(--tc,#2563eb);transition:transform .2s var(--ux-ease)}
 .tg:hover{transform:translateX(3px)}.tg:focus-visible{outline:3px solid var(--gold)}.tg span{flex:1}.tg>i:first-child{color:var(--tc,#2563eb)}.tg>i:last-child{opacity:.5}
-.tg.danger{--tc:#dc2626}.tg.warning{--tc:#d97706}.tg.primary{--tc:#2563eb}
+.tg.danger{--tc:#dc2626}.tg.warning{--tc:#d97706}.tg.primary{--tc:#2563eb}.tg.secondary{--tc:#64748b}
 .tg-ok{padding:18px;text-align:center;opacity:.8;font-weight:600}.tg-ok i{display:block;font-size:2rem;color:#16a34a;margin-bottom:4px}
 .ac{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bs-border-color);font-size:.84rem}.ac:last-of-type{border:0}.ac small{display:block;opacity:.6}
 .ac-i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--sky);color:var(--blue)}
