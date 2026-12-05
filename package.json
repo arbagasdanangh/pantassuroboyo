@@ -1,6 +1,6 @@
 {
  "name": "proyek-rumah-pompa-surabaya",
- "version": "4.5.3",
+ "version": "4.6.0",
  "private": true,
  "dependencies": {
   "@vercel/blob": "^2.9.0"

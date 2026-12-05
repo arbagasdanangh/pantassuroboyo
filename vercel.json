@@ -40,6 +40,10 @@
   {
    "source": "/api/kunjungan",
    "destination": "/api/s?r=kunjungan"
+  },
+  {
+   "source": "/api/lapangan",
+   "destination": "/api/s?r=lapangan"
   }
  ]
 }

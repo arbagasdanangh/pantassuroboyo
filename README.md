@@ -332,3 +332,8 @@ Poster PNG 1080×1350 (siap WhatsApp/Instagram) dibuat di perangkat dengan canva
 
 ## v4.5.3 — PERBAIKAN DEPLOY VERCEL (batas 12 fungsi paket Hobby)
 Deploy gagal dengan pesan "No more than 12 Serverless Functions can be added to a Deployment on the Hobby plan" karena folder `api/` sudah berisi 14 file. Enam handler kecil (`pompa`, `jadwal`, `info`, `kontak`, `ulasan`, `kunjungan`) dipindah ke folder `handlers/` dan dilayani oleh satu fungsi `api/s.js`; `vercel.json` me-rewrite `/api/<nama>` → `/api/s?r=<nama>` sehingga **URL API tidak berubah** dan kode front-end tidak perlu diubah. Jumlah fungsi sekarang 9 (admins, auth, foto, laporan, log, proyek, s, upload, visit). Untuk fitur API baru berikutnya, tambahkan handler ke `handlers/` + daftarkan di `api/s.js` dan `vercel.json`, jangan membuat file baru di `api/`.
+
+## v4.6 — MONITORING KONDISI LAPANGAN
+**Admin → Monitor Lapangan** (`assets/admin-lapangan.js`): laporan harian per proyek (tanggal, jumlah pekerja, cuaca, material, alat, K3, kondisi kerja Lancar/Terhambat/Berhenti, kendala). Papan ringkasan (jumlah Lancar/Terhambat/Berhenti/Belum dilapor ≥3 hari), tabel proyek berjalan diurutkan dari yang paling bermasalah, tombol Lapor cepat, dan 15 laporan terbaru yang dapat dihapus.
+**Publik → kartu "Kondisi Lapangan"** (`assets/pub-lapangan.js/css`, grup "Peringatan & operasional"): lampu lalu lintas per proyek dari laporan 30 hari terakhir; hanya menampilkan kondisi, cuaca, pekerja, dan waktu — tanpa material/alat/K3/kendala.
+**API** `handlers/lapangan.js` (lewat router `api/s.js`, tetap 9 fungsi Vercel): `GET ?publik=1` publik; selebihnya khusus admin & dibatasi wilayah, tanggal tak boleh di masa depan, tercatat di log. Data `lapangan.json` (maks 3000). Cache `pantas-v4-08`.

@@ -1,0 +1,11 @@
+/* v4.6 — Kondisi Lapangan */
+.lg{background:var(--card,#fff);border:1px solid var(--line,#e1e8f6);border-radius:18px;padding:14px;margin:12px 0;box-shadow:var(--sh-s)}
+.lg h3{font-size:1rem;margin:0 0 10px;display:flex;gap:8px;align-items:center}.lg h3 i{color:#d97706}.lg h3 small{margin-left:auto;font-size:.72rem;opacity:.65;font-weight:600}
+.lg-n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.lg-n span{text-align:center;border-radius:12px;padding:8px 4px;font-size:.74rem;font-weight:700}.lg-n b{display:block;font-size:1.3rem}
+.lg .ok{--c:#16a34a}.lg .wr{--c:#d97706}.lg .bd{--c:#dc2626}.lg-n span{background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
+.lg-r{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;border-top:1px dashed var(--line,#e1e8f6);min-height:48px}
+.lg-r:focus-visible{outline:3px solid var(--t-md,#1d4ed8);outline-offset:2px;border-radius:10px}
+.lg-d{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.lg-t{flex:1;min-width:0}.lg-t b{display:block;font-size:.86rem;color:var(--ink,#0f1b3d);overflow-wrap:anywhere}.lg-t small{display:block;font-size:.72rem;color:var(--mut,#64748b)}
+.lg-r em{font-style:normal;flex:none;font-size:.7rem;font-weight:800;padding:2px 9px;border-radius:99px;color:#fff;background:var(--c)}
+.lg-f{font-size:.7rem;opacity:.6;margin:8px 0 0}

@@ -29,6 +29,7 @@
   <nav class="nav flex-column gap-1">
    <a class="nav-link active" data-v="dash"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
    <a class="nav-link" data-v="list"><i class="bi bi-list-task me-2"></i>Daftar Proyek</a>
+   <a class="nav-link" data-v="lapangan"><i class="bi bi-cone-striped me-2"></i>Monitor Lapangan</a>
    <a class="nav-link" data-v="papan"><i class="bi bi-kanban me-2"></i>Papan Status</a>
    <a class="nav-link" data-v="cetak"><i class="bi bi-file-earmark-text me-2"></i>Laporan Bulanan</a>
    <a class="nav-link" data-v="kunjungan"><i class="bi bi-geo-alt-fill me-2"></i>Kunjungan Lapangan</a>
@@ -109,6 +110,8 @@
   <section id="v-kunjungan" class="d-none"><div class="card p-3"><div class="fw-bold mb-2">Agenda Kunjungan Lapangan</div><div id="knf"></div><div id="knl"></div></div></section>
 
   <section id="v-papan" class="d-none"><div class="card p-3"><div class="d-flex flex-wrap gap-2 align-items-center mb-3"><div class="fw-bold me-auto">Papan Status Proyek <span class="badge text-bg-secondary" id="pp-n"></span></div><input id="pp-q" type="search" class="form-control form-control-sm w-auto" placeholder="Cari proyek…" aria-label="Cari proyek"><select id="pp-j" class="form-select form-select-sm w-auto" aria-label="Jenis"><option value="">Semua jenis</option><option>Rumah Pompa</option><option>Drainase</option></select></div><div id="pp-board"></div></div></section>
+
+  <section id="v-lapangan" class="d-none"><div class="card p-3 mb-3"><div class="fw-bold mb-2">Monitor Kondisi Lapangan</div><div id="lgs"></div></div><div class="row g-3"><div class="col-lg-7"><div class="card p-3"><div class="fw-bold mb-2">Laporan harian baru</div><div id="lgf"></div></div></div><div class="col-lg-5"><div class="card p-3"><div class="fw-bold mb-1">Laporan terbaru</div><div id="lgl"></div></div></div></div></section>
 
   <section id="v-admins" class="d-none"><div class="card p-3">
    <div class="d-flex flex-wrap gap-2 mb-3 align-items-center"><div class="fw-bold me-auto">Akun Admin <span class="badge bg-primary rounded-pill" id="adn"></span></div><button class="btn btn-primary" id="adadd"><i class="bi bi-person-plus"></i> Tambah Admin</button></div>
@@ -229,9 +232,9 @@ $('#eye').onclick=()=>{const i=$('#lp');i.type=i.type=='password'?'text':'passwo
 $('#out').onclick=async()=>{await api('/api/auth',{method:'DELETE'});SES=null;D=[];showLogin()};
 $('#burger').onclick=e=>{e.stopPropagation();$('#side').classList.toggle('open')};document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target))s.classList.remove('open')});
 function goto(v){document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('active',x.dataset.v==v));
- ['dash','list','papan','kunjungan','cetak','lapor','ulasan','pompa','jadwal','info','kontak','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
+ ['dash','list','lapangan','papan','kunjungan','cetak','lapor','ulasan','pompa','jadwal','info','kontak','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
  $('#ttl').textContent=document.querySelector(`[data-v="${v}"]`).textContent.trim();$('#side').classList.remove('open');
- if(v=='lapor')loadLapor();if(v=='cetak')loadLaporan();if(v=='papan')loadPapan();if(v=='kunjungan')loadKunjungan();if(v=='pompa')loadPompa();if(v=='ulasan')loadUlasan();if(v=='jadwal')loadJadwal();if(v=='info')loadInfo();if(v=='kontak')loadKontak();if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
+ if(v=='lapor')loadLapor();if(v=='cetak')loadLaporan();if(v=='papan')loadPapan();if(v=='lapangan')loadLapangan();if(v=='kunjungan')loadKunjungan();if(v=='pompa')loadPompa();if(v=='ulasan')loadUlasan();if(v=='jadwal')loadJadwal();if(v=='info')loadInfo();if(v=='kontak')loadKontak();if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
 document.querySelectorAll('[data-v]').forEach(a=>a.onclick=()=>goto(a.dataset.v));
 async function simpan(konfirmasi){const b=$('#save');b.disabled=true;
  try{const r=await api('/api/proyek'+(konfirmasi?'?hapusSemua=1':''),{method:'PUT',body:JSON.stringify(D)});const j=await r.json();
@@ -429,4 +432,4 @@ $('#pwf').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/auth
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 initTema();
  init();
-</script><script src="assets/admin-plus.js"></script><script src="assets/admin-warga.js"></script><script src="assets/admin-pompa.js"></script><script src="assets/admin-jadwal.js"></script><script src="assets/admin-info.js"></script><script src="assets/admin-laporan.js"></script><script src="assets/admin-papan.js"></script><script src="assets/admin-kunjungan.js"></script><script src="assets/admin-ulasan.js"></script><script src="assets/admin-kontak.js"></script><script src="assets/admin-ui.js"></script></body></html>
+</script><script src="assets/admin-plus.js"></script><script src="assets/admin-warga.js"></script><script src="assets/admin-pompa.js"></script><script src="assets/admin-jadwal.js"></script><script src="assets/admin-info.js"></script><script src="assets/admin-laporan.js"></script><script src="assets/admin-papan.js"></script><script src="assets/admin-lapangan.js"></script><script src="assets/admin-kunjungan.js"></script><script src="assets/admin-ulasan.js"></script><script src="assets/admin-kontak.js"></script><script src="assets/admin-ui.js"></script></body></html>

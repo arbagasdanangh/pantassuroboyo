@@ -7,7 +7,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 const TILE=['stybtn','calbtn','lprbtn','tvbtn','wgb','pdbtn','arbtn','demobtn','bdbtn'];
 const G=[
  ['sor','Sorotan hari ini','bi-stars',['pn','insight','sg','dini','kcs','brf','wgt','pm','jd']],
- ['ops','Peringatan & operasional','bi-bell-fill',['mdk','hsw','thw','rmd','pgrid']],
+ ['ops','Peringatan & operasional','bi-bell-fill',['lg','mdk','hsw','thw','rmd','pgrid']],
  ['ana','Analisis & peringkat','bi-graph-up-arrow',['ldb','prj','ang','mov','adu','sim','syk']],
  ['wrg','Untuk warga','bi-people-fill',['ul','lpk','tas']]
 ];
