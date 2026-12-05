@@ -61,13 +61,4 @@ body{background:radial-gradient(900px 420px at 100% -10%,color-mix(in srgb,var(-
 html[data-warna]:not([data-bs-theme=dark]){--bg:color-mix(in srgb,var(--t-sky) 55%,#fff);--page:color-mix(in srgb,var(--t-sky) 55%,#fff);--chip:color-mix(in srgb,var(--t-sky) 35%,#fff)}
 html[data-warna]:not([data-bs-theme=dark]) body{background-color:var(--page)}
 
-/* v3.48 — header mobile: tombol tidak menimpa judul */
-.top-in{min-width:0}.brand{flex:1 1 auto;overflow:hidden}.brand span{overflow:hidden}.brand small{white-space:nowrap}
-.top-act{flex:0 0 auto}
-@media(max-width:620px){
- .top-in{gap:6px}
- .top-act{gap:5px}.top-act .ib{width:36px;height:36px;font-size:.95rem}
- .top-act .btn-gold{width:36px;height:36px;padding:0;justify-content:center}.top-act .btn-gold span{display:none}
- .brand{flex:0 1 auto;gap:0}.brand span{display:none}
-}
-@media(min-width:621px) and (max-width:780px){.brand b{font-size:.88rem}.top-act .btn-gold span{display:none}.top-act .btn-gold{width:40px;padding:0;justify-content:center}}
+/* header mobile: lihat pub-menu.css */
