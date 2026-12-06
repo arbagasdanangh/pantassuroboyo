@@ -423,3 +423,13 @@ Menu baru **Serah Terima**: daftar periksa 7 butir per proyek — uji fungsi, do
 - Hanya admin dalam wilayahnya; tidak tampil di situs publik; anonim 401; butir divalidasi terhadap daftar baku. Aktivitas masuk Log.
 - API: `handlers/serah.js` (data `serah.json`) lewat router `api/s.js` + rewrite `/api/serah` di `vercel.json`. Fungsi serverless tetap 9.
 - File: `assets/admin-serah.js/css`; service worker cache `pantas-v4-19`.
+
+## v4.18 — Tindak Lanjut (admin)
+
+Menu baru **Tindak Lanjut**: daftar tugas per proyek dengan penanggung jawab dan tenggat (mis. "minta dokumen as-built", "perbaiki pagar proyek").
+
+- Tambah tugas (proyek, judul, tenggat, penanggung — bawaan: pengguna sendiri); centang untuk menyelesaikan/membuka lagi; hapus oleh pembuat atau superuser.
+- Filter: Terbuka, Terlambat, Milik saya, Selesai. Tugas terlambat disorot merah; **lencana merah di menu** menunjukkan jumlah tugas terlambat milik Anda.
+- Hanya admin dalam wilayahnya; tidak tampil di situs publik; anonim 401. Aktivitas masuk Log.
+- API: `handlers/tindak.js` (data `tindak.json`, maks. 2000) lewat router `api/s.js` + rewrite `/api/tindak` di `vercel.json`. Fungsi serverless tetap 9.
+- File: `assets/admin-tindak.js/css`; service worker cache `pantas-v4-20`.

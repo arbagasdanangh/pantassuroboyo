@@ -56,6 +56,10 @@
   {
    "source": "/api/serah",
    "destination": "/api/s?r=serah"
+  },
+  {
+   "source": "/api/tindak",
+   "destination": "/api/s?r=tindak"
   }
  ]
 }
