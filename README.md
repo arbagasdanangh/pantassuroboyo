@@ -413,3 +413,13 @@ Menu baru **Realisasi Anggaran**: catat termin pembayaran per proyek (Rp juta) d
 - Hanya admin dalam wilayahnya; tidak tampil di situs publik; anonim mendapat 401.
 - API: `handlers/anggaran.js` (data `anggaran.json`, maks. 3000) lewat router `api/s.js` + rewrite `/api/anggaran` di `vercel.json`. Fungsi serverless tetap 9.
 - File: `assets/admin-anggaran.js/css`; service worker cache `pantas-v4-18`.
+
+## v4.17 — Serah Terima PHO/FHO (admin)
+
+Menu baru **Serah Terima**: daftar periksa 7 butir per proyek — uji fungsi, dokumen as-built, foto dokumentasi 100%, laporan akhir, berita acara PHO, masa pemeliharaan, berita acara FHO.
+
+- Centang/lepas butir; tiap butir mencatat tanggal dan petugas. Bilah kemajuan dan lencana n/7 per proyek.
+- Filter: Sudah 100%, Mendekati (≥90%), Daftar lengkap, Semua. Peringatan merah bila ada proyek 100% yang daftarnya belum lengkap.
+- Hanya admin dalam wilayahnya; tidak tampil di situs publik; anonim 401; butir divalidasi terhadap daftar baku. Aktivitas masuk Log.
+- API: `handlers/serah.js` (data `serah.json`) lewat router `api/s.js` + rewrite `/api/serah` di `vercel.json`. Fungsi serverless tetap 9.
+- File: `assets/admin-serah.js/css`; service worker cache `pantas-v4-19`.

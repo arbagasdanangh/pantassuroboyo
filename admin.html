@@ -7,7 +7,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <script>try{var t=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}</script><script src="assets/tema.js"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
-<link href="assets/app.css" rel="stylesheet"><link href="assets/admin-plus.css" rel="stylesheet"><link href="assets/admin-warga.css" rel="stylesheet"><link href="assets/admin-ui.css" rel="stylesheet"><link href="assets/admin-laporan.css" rel="stylesheet"><link href="assets/admin-papan.css" rel="stylesheet"><link href="assets/admin-rekap.css" rel="stylesheet"><link href="assets/admin-peta.css" rel="stylesheet"><link href="assets/admin-memo.css" rel="stylesheet"><link href="assets/admin-anggaran.css" rel="stylesheet"><link href="assets/tema.css" rel="stylesheet">
+<link href="assets/app.css" rel="stylesheet"><link href="assets/admin-plus.css" rel="stylesheet"><link href="assets/admin-warga.css" rel="stylesheet"><link href="assets/admin-ui.css" rel="stylesheet"><link href="assets/admin-laporan.css" rel="stylesheet"><link href="assets/admin-papan.css" rel="stylesheet"><link href="assets/admin-rekap.css" rel="stylesheet"><link href="assets/admin-peta.css" rel="stylesheet"><link href="assets/admin-memo.css" rel="stylesheet"><link href="assets/admin-anggaran.css" rel="stylesheet"><link href="assets/admin-serah.css" rel="stylesheet"><link href="assets/tema.css" rel="stylesheet">
 </head><body>
 
 <!-- LOGIN -->
@@ -37,6 +37,7 @@
    <a class="nav-link" data-v="ekspor"><i class="bi bi-file-earmark-spreadsheet me-2"></i>Ekspor Data</a>
    <a class="nav-link" data-v="papan"><i class="bi bi-kanban me-2"></i>Papan Status</a>
    <a class="nav-link" data-v="cetak"><i class="bi bi-file-earmark-text me-2"></i>Laporan Bulanan</a>
+   <a class="nav-link" data-v="serah"><i class="bi bi-patch-check me-2"></i>Serah Terima</a>
    <a class="nav-link" data-v="anggaran"><i class="bi bi-cash-stack me-2"></i>Realisasi Anggaran</a>
    <a class="nav-link" data-v="memo"><i class="bi bi-sticky me-2"></i>Memo Internal</a>
    <a class="nav-link" data-v="kunjungan"><i class="bi bi-geo-alt-fill me-2"></i>Kunjungan Lapangan</a>
@@ -120,6 +121,7 @@
 
   <section id="v-lapangan" class="d-none"><div class="card p-3 mb-3"><div class="fw-bold mb-2">Monitor Kondisi Lapangan</div><div id="lgs"></div></div><div class="card p-3 mb-3"><div class="fw-bold mb-2">Peta panas kondisi 14 hari</div><div id="lgh"></div></div><div class="row g-3"><div class="col-lg-7"><div class="card p-3"><div class="fw-bold mb-2">Laporan harian baru</div><div id="lgf"></div></div></div><div class="col-lg-5"><div class="card p-3"><div class="fw-bold mb-1">Laporan terbaru</div><div id="lgl"></div></div></div></div></section>
 
+  <section id="v-serah" class="d-none"></section>
   <section id="v-anggaran" class="d-none"></section>
   <section id="v-memo" class="d-none"></section>
   <section id="v-peta" class="d-none"></section>
@@ -247,9 +249,9 @@ $('#eye').onclick=()=>{const i=$('#lp');i.type=i.type=='password'?'text':'passwo
 $('#out').onclick=async()=>{await api('/api/auth',{method:'DELETE'});SES=null;D=[];showLogin()};
 $('#burger').onclick=e=>{e.stopPropagation();$('#side').classList.toggle('open')};document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target))s.classList.remove('open')});
 function goto(v){document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('active',x.dataset.v==v));
- ['dash','list','anggaran','memo','peta','pelaksana','proyeksi','rekap','ekspor','lapangan','papan','kunjungan','cetak','lapor','ulasan','pompa','jadwal','info','kontak','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
+ ['dash','list','serah','anggaran','memo','peta','pelaksana','proyeksi','rekap','ekspor','lapangan','papan','kunjungan','cetak','lapor','ulasan','pompa','jadwal','info','kontak','admins','log','akun'].forEach(k=>$('#v-'+k).classList.toggle('d-none',k!=v));
  $('#ttl').textContent=document.querySelector(`[data-v="${v}"]`).textContent.trim();$('#side').classList.remove('open');
- if(v=='lapor')loadLapor();if(v=='cetak')loadLaporan();if(v=='papan')loadPapan();if(v=='lapangan')loadLapangan();if(v=='ekspor')loadEkspor();if(v=='rekap')loadRekap();if(v=='proyeksi')loadProyeksi();if(v=='pelaksana')loadPelaksana();if(v=='peta')loadPeta();if(v=='memo')loadMemo();if(v=='anggaran')loadAnggaran();if(v=='kunjungan')loadKunjungan();if(v=='pompa')loadPompa();if(v=='ulasan')loadUlasan();if(v=='jadwal')loadJadwal();if(v=='info')loadInfo();if(v=='kontak')loadKontak();if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
+ if(v=='lapor')loadLapor();if(v=='cetak')loadLaporan();if(v=='papan')loadPapan();if(v=='lapangan')loadLapangan();if(v=='ekspor')loadEkspor();if(v=='rekap')loadRekap();if(v=='proyeksi')loadProyeksi();if(v=='pelaksana')loadPelaksana();if(v=='peta')loadPeta();if(v=='memo')loadMemo();if(v=='anggaran')loadAnggaran();if(v=='serah')loadSerah();if(v=='kunjungan')loadKunjungan();if(v=='pompa')loadPompa();if(v=='ulasan')loadUlasan();if(v=='jadwal')loadJadwal();if(v=='info')loadInfo();if(v=='kontak')loadKontak();if(v=='admins')loadAdmins();if(v=='log')loadLog();if(v=='dash'&&SES)loadVisit()}
 document.querySelectorAll('[data-v]').forEach(a=>a.onclick=()=>goto(a.dataset.v));
 async function simpan(konfirmasi){const b=$('#save');b.disabled=true;
  try{const r=await api('/api/proyek'+(konfirmasi?'?hapusSemua=1':''),{method:'PUT',body:JSON.stringify(D)});const j=await r.json();
@@ -447,4 +449,4 @@ $('#pwf').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/auth
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 initTema();
  init();
-</script><script src="assets/admin-plus.js"></script><script src="assets/admin-warga.js"></script><script src="assets/admin-pompa.js"></script><script src="assets/admin-jadwal.js"></script><script src="assets/admin-info.js"></script><script src="assets/admin-laporan.js"></script><script src="assets/admin-papan.js"></script><script src="assets/admin-lapangan.js"></script><script src="assets/admin-anggaran.js"></script><script src="assets/admin-memo.js"></script><script src="assets/admin-peta.js"></script><script src="assets/admin-pelaksana.js"></script><script src="assets/admin-proyeksi.js"></script><script src="assets/admin-rekap.js"></script><script src="assets/admin-ekspor.js"></script><script src="assets/admin-kunjungan.js"></script><script src="assets/admin-ulasan.js"></script><script src="assets/admin-kontak.js"></script><script src="assets/admin-ui.js"></script></body></html>
+</script><script src="assets/admin-plus.js"></script><script src="assets/admin-warga.js"></script><script src="assets/admin-pompa.js"></script><script src="assets/admin-jadwal.js"></script><script src="assets/admin-info.js"></script><script src="assets/admin-laporan.js"></script><script src="assets/admin-papan.js"></script><script src="assets/admin-lapangan.js"></script><script src="assets/admin-serah.js"></script><script src="assets/admin-anggaran.js"></script><script src="assets/admin-memo.js"></script><script src="assets/admin-peta.js"></script><script src="assets/admin-pelaksana.js"></script><script src="assets/admin-proyeksi.js"></script><script src="assets/admin-rekap.js"></script><script src="assets/admin-ekspor.js"></script><script src="assets/admin-kunjungan.js"></script><script src="assets/admin-ulasan.js"></script><script src="assets/admin-kontak.js"></script><script src="assets/admin-ui.js"></script></body></html>

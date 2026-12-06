@@ -52,6 +52,10 @@
   {
    "source": "/api/anggaran",
    "destination": "/api/s?r=anggaran"
+  },
+  {
+   "source": "/api/serah",
+   "destination": "/api/s?r=serah"
   }
  ]
 }
