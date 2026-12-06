@@ -433,3 +433,13 @@ Menu baru **Tindak Lanjut**: daftar tugas per proyek dengan penanggung jawab dan
 - Hanya admin dalam wilayahnya; tidak tampil di situs publik; anonim 401. Aktivitas masuk Log.
 - API: `handlers/tindak.js` (data `tindak.json`, maks. 2000) lewat router `api/s.js` + rewrite `/api/tindak` di `vercel.json`. Fungsi serverless tetap 9.
 - File: `assets/admin-tindak.js/css`; service worker cache `pantas-v4-20`.
+
+## v4.19 — Dashboard terhubung ke modul baru
+
+Daftar **Tugas Hari Ini** di dashboard admin kini juga menampilkan (klik untuk langsung ke menunya):
+
+- tugas **Tindak Lanjut** yang melewati tenggat (khusus milik Anda bila ada, jika tidak jumlah keseluruhan);
+- proyek yang **pembayaran mendahului progres fisik** (Realisasi Anggaran, selisih > 10 poin);
+- proyek 100% yang **daftar Serah Terima**-nya belum lengkap.
+
+Hanya mengubah `assets/admin-ui.js` (tiga pemanggilan API tambahan, gagal-aman bila endpoint tidak tersedia); service worker cache `pantas-v4-21`.

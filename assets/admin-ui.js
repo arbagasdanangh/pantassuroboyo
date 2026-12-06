@@ -37,7 +37,7 @@ function tugas(laporBaru,pompaBelum,ekstra){
  return X}
 
 /* tugas dari monitor lapangan & agenda kunjungan */
-function tugasLapangan(lpg,knj){
+function tugasLapangan(lpg,knj,tdk,ang,srh){
  const T=new Date().toLocaleDateString('sv'),u=t=>Math.round((Date.parse(T)-Date.parse(t))/864e5),S=(typeof scope==='function'?scope():[]);
  const akt=D.filter(p=>(+p.progres||0)<100&&(!S.length||S.includes(p.kecamatan)));
  const last={};(lpg||[]).forEach(k=>{if(!last[k.pid]||last[k.pid].tgl<k.tgl||(last[k.pid].tgl===k.tgl&&k.dibuat>last[k.pid].dibuat))last[k.pid]=k});
@@ -52,18 +52,28 @@ function tugasLapangan(lpg,knj){
  const A=(knj||[]).filter(k=>k.status==='rencana'),lw=A.filter(k=>k.tgl<T).length,hr=A.filter(k=>k.tgl===T).length;
  if(lw)X.push(['bi-geo-alt','warning',`${lw} kunjungan lapangan terlewat`,'kunjungan']);
  if(hr)X.push(['bi-geo-alt-fill','primary',`${hr} kunjungan lapangan dijadwalkan hari ini`,'kunjungan']);
+ /* tindak lanjut, realisasi anggaran, serah terima */
+ const me=(typeof SES!=='undefined'&&SES&&SES.user)||'',tl=(tdk||[]).filter(t=>t.status==='buka'&&t.tenggat<T),tm=tl.filter(t=>t.penanggung===me).length;
+ if(tm)X.push(['bi-list-check','danger',`${tm} tugas tindak lanjut Anda melewati tenggat`,'tindak']);
+ else if(tl.length)X.push(['bi-list-check','warning',`${tl.length} tugas tindak lanjut melewati tenggat`,'tindak']);
+ if(Array.isArray(ang)){const by={};ang.forEach(a=>by[a.pid]=(by[a.pid]||0)+(+a.jumlah||0));
+  const rs=D.filter(p=>(!S.length||S.includes(p.kecamatan))&&(+p.nilai>0)&&by[String(p.id)]&&(by[String(p.id)]/(+p.nilai)*100-(+p.progres||0)>10)).length;
+  if(rs)X.push(['bi-cash-stack','warning',`${rs} proyek: pembayaran mendahului progres fisik`,'anggaran'])}
+ if(srh&&Array.isArray(srh.data)){const n=Object.keys(srh.butir||{}).length||7,by={};srh.data.forEach(x=>by[x.pid]=Object.keys(x.items||{}).length);
+  const sr=D.filter(p=>(!S.length||S.includes(p.kecamatan))&&(+p.progres||0)>=100&&(by[String(p.id)]||0)<n).length;
+  if(sr)X.push(['bi-patch-check','secondary',`${sr} proyek 100% belum lengkap daftar serah terimanya`,'serah'])}
  return X}
 
 async function dashboard(){
  const v=q('#v-dash');if(!v||typeof SES==='undefined'||!SES||typeof D==='undefined')return;
  let el=q('#uxd');if(!el){el=document.createElement('div');el.id='uxd';v.prepend(el)}
  const su=isSu(),nama=SES.nama||SES.user,scp=(typeof scope==='function'?scope():[]);
- const [lap,inf,jad,pmp,adm,log,lpg,knj]=await Promise.all([jf('/api/laporan'),jf('/api/info?semua=1'),fetch('/api/jadwal').then(r=>r.json()).catch(()=>null),fetch('/api/pompa').then(r=>r.json()).catch(()=>null),su?jf('/api/admins'):null,su?jf('/api/log'):null,jf('/api/lapangan'),jf('/api/kunjungan')]);
+ const [lap,inf,jad,pmp,adm,log,lpg,knj,tdk,ang,srh]=await Promise.all([jf('/api/laporan'),jf('/api/info?semua=1'),fetch('/api/jadwal').then(r=>r.json()).catch(()=>null),fetch('/api/pompa').then(r=>r.json()).catch(()=>null),su?jf('/api/admins'):null,su?jf('/api/log'):null,jf('/api/lapangan'),jf('/api/kunjungan'),jf('/api/tindak'),jf('/api/anggaran'),jf('/api/serah')]);
  const lb=(lap||[]).filter(r=>r.status==='baru').length,T=new Date().toLocaleDateString('sv'),b7=new Date(Date.now()+7*864e5).toLocaleDateString('sv');
  const infAktif=(inf||[]).filter(i=>Date.parse(i.sampai)>Date.now()).length;
  const j7=(jad||[]).filter(j=>j.status!=='batal'&&j.status!=='selesai'&&(j.tglSelesai||j.tgl)>=T&&j.tgl<=b7).length;
  const pelum=D.filter(p=>p.jenis==='Rumah Pompa'&&p.progres>=100&&!(pmp&&pmp[p.id])).length;
- const X=tugas(lb,pelum,tugasLapangan(lpg,knj));
+ const X=tugas(lb,pelum,tugasLapangan(lpg,knj,tdk,ang,srh));
  const avgp=D.length?Math.round(D.reduce((s,p)=>s+p.progres,0)/D.length):0;
  const kartu=(ic,c,n,l,go)=>`<button type="button" class="kp-c" style="--c:${c}" ${go?`data-go="${go}"`:''}><span class="kp-i"><i class="bi ${ic}"></i></span><b>${n}</b><small>${l}</small></button>`;
  const cards=su?[kartu('bi-people-fill','#6366f1',(adm||[]).filter(a=>a.aktif).length+'/'+(adm||[]).length,'Admin aktif','admins'),kartu('bi-megaphone-fill','#ef4444',lb,'Laporan baru','lapor'),kartu('bi-bell-fill','#f59e0b',infAktif,'Pengumuman tayang','info'),kartu('bi-wrench-adjustable','#10b981',j7,'Jadwal 7 hari','jadwal')]
