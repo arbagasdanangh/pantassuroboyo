@@ -1,0 +1,2 @@
+.rk-out{white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--bs-tertiary-bg,#f4f6f8);border:1px solid var(--bs-border-color,#dee2e6);border-radius:12px;padding:14px;margin:0;max-height:60vh;overflow:auto}
+@media print{body.rk-print .side,body.rk-print .topbar,body.rk-print .card .row,body.rk-print .navbar{display:none!important}body.rk-print .rk-out{max-height:none;border:0;font-size:12px}}

@@ -1,4 +1,4 @@
-/* Router layanan: satu fungsi serverless untuk pompa, jadwal, info, kontak, ulasan, kunjungan, lapangan.
+/* Router layanan: satu fungsi serverless untuk pompa, jadwal, info, kontak, ulasan, kunjungan, lapangan, memo, anggaran.
    Paket Vercel Hobby dibatasi 12 fungsi per deployment, jadi handler dipindah ke /handlers dan dilayani lewat file ini.
    URL publik tidak berubah (/api/pompa dst.) karena di-rewrite oleh vercel.json ke /api/s?r=<nama>. */
 const H = {
@@ -9,6 +9,8 @@ const H = {
   ulasan: require('../handlers/ulasan'),
   kunjungan: require('../handlers/kunjungan'),
   lapangan: require('../handlers/lapangan'),
+  memo: require('../handlers/memo'),
+  anggaran: require('../handlers/anggaran'),
 };
 module.exports = async (req, res) => {
   const u = new URL(req.url, 'http://x');

@@ -340,3 +340,76 @@ Deploy gagal dengan pesan "No more than 12 Serverless Functions can be added to 
 
 ## v4.7 — PERINGATAN LAPANGAN DI DASHBOARD ADMIN
 Daftar **"Perlu dikerjakan"** di dashboard (superuser & admin) kini otomatis memuat peringatan dari Monitor Lapangan dan Agenda Kunjungan: proyek terhambat/berhenti, pelanggaran K3, alat rusak, material habis (dari laporan ≤3 hari), proyek berjalan yang belum dilaporkan ≥3 hari, serta kunjungan terlewat / dijadwalkan hari ini. Tiap baris membuka menu terkait. Mengikuti wilayah admin. (`assets/admin-ui.js`, gaya `.tg.secondary`). Cache `pantas-v4-09`.
+
+## v4.8 — PETA PANAS KONDISI LAPANGAN (admin)
+Di **Monitor Lapangan** ditambahkan kartu "Peta panas kondisi 14 hari": baris per proyek, kolom per hari, warna sel menurut kondisi kerja (hijau Lancar, oranye Terhambat, merah Berhenti, abu-abu tidak ada laporan; tooltip berisi kondisi, pekerja, cuaca), plus jumlah hari hujan dan rata-rata pekerja. Dihitung dari laporan yang ada (`assets/admin-lapangan.js`). Cache `pantas-v4-10`.
+
+## v4.9 — EKSPOR DATA (admin)
+Menu **Ekspor Data**: unduh CSV (UTF-8 + BOM, pemisah `;`, terbuka rapi di Excel) untuk Data Proyek, Laporan Lapangan, Agenda Kunjungan, dan Laporan Warga, sesuai wilayah admin. Sel teks berawalan `= + - @` diberi tanda kutip agar aman dari injeksi rumus (angka negatif tidak diubah). File: `assets/admin-ekspor.js`. Cache `pantas-v4-11`.
+
+## v4.10 — Foto bukti lapangan
+
+Laporan harian **Monitor Lapangan** kini bisa dilampiri satu foto bukti (opsional).
+
+- Admin: kolom *Foto bukti* di form laporan lapangan (kamera belakang di ponsel). Foto dikompres di browser (maks. 1280 px, JPEG ≤ 800 KB) dan ada pratinjau sebelum dikirim.
+- Daftar laporan terbaru menampilkan thumbnail; klik untuk membuka ukuran penuh. Tabel proyek menampilkan tautan "foto".
+- API `handlers/lapangan.js`: `POST` menerima `foto` (data URL jpeg/png/webp, maks. 900 KB, dicek ulang lewat magic bytes); `GET ?foto=<id>` hanya untuk admin dalam wilayahnya (header `nosniff`, CSP sandbox, `no-store`); `DELETE` dan pemangkasan data lama ikut menghapus berkas foto.
+- Foto **tidak pernah** muncul di endpoint publik `?publik=1`.
+- Tidak ada file baru di `api/` (tetap 9 fungsi serverless).
+- Service worker: cache `pantas-v4-12`.
+
+## v4.11 — Rekap Mingguan (admin)
+
+Menu baru **Rekap Mingguan**: ringkasan 7 hari terakhir (rentang tanggal bisa diubah) yang disusun otomatis dari data yang sudah ada.
+
+- Isi: rata-rata progres dan jumlah proyek per status, 5 proyek paling tertinggal dari rencana, statistik laporan lapangan (terhambat/berhenti, K3, alat rusak, material habis) beserta daftar masalah terbaru, agenda kunjungan, dan laporan warga.
+- Tombol: **Salin**, **WhatsApp** (membuka wa.me dengan teks terisi), dan **Cetak**.
+- Murni di browser, tanpa endpoint baru (fungsi serverless tetap 9). Hanya data wilayah admin.
+- File: `assets/admin-rekap.js/css`; service worker cache `pantas-v4-13`.
+
+## v4.12 — Proyeksi Selesai (admin)
+
+Menu baru **Proyeksi Selesai**: perkiraan tanggal selesai tiap proyek yang belum 100%, dihitung dari kecepatan progres (selisih progres pada pembaruan pertama dan terakhir di riwayat) lalu dibandingkan dengan target.
+
+- Kolom: progres, kecepatan (%/bulan), perkiraan selesai, target, selisih hari, status (Sesuai target / Berisiko ≤30 hari / Melewati target / Data belum cukup).
+- Filter per status dan urutan (paling terlambat, sisa pekerjaan, nama). Proyek dengan target sudah lewat dan tanpa kemajuan dianggap melewati target.
+- Murni di browser, tanpa endpoint baru (fungsi serverless tetap 9); hanya proyek wilayah admin.
+- File: `assets/admin-proyeksi.js`; service worker cache `pantas-v4-14`.
+
+## v4.13 — Kinerja Pelaksana (admin)
+
+Menu baru **Kinerja Pelaksana**: rapor per kontraktor/pelaksana.
+
+- Kolom: jumlah proyek, selesai, terlambat, deviasi rata-rata terhadap rencana, persentase laporan lapangan lancar (30 hari), total nilai, dan skor 0–100.
+- Skor = 50% ketepatan progres, 30% proyek tidak terlambat, 20% kelancaran lapangan (tanpa laporan lapangan, bobot dibagi ulang ke dua komponen pertama). Indikator bantu, bukan penilaian resmi.
+- Cari nama pelaksana dan urutkan (skor, terlambat, nilai, nama). Proyek tanpa nama pelaksana dikelompokkan sebagai "(Belum diisi)".
+- Murni di browser, tanpa endpoint baru (fungsi serverless tetap 9); hanya wilayah admin.
+- File: `assets/admin-pelaksana.js`; service worker cache `pantas-v4-15`.
+
+## v4.14 — Peta Operasional (admin)
+
+Menu baru **Peta Operasional**: semua proyek wilayah admin di satu peta (Leaflet, sudah dimuat di admin).
+
+- Warna penanda = status proyek; cincin merah putus-putus = laporan lapangan terbaru (≤ 7 hari) terhambat/berhenti; titik oranye = laporan warga yang belum selesai/ditolak.
+- Ketuk penanda untuk ringkasan (progres, rencana, kondisi lapangan) dan tombol **Buka proyek** (form edit). Tiga saklar lapisan: Proyek, Kondisi lapangan, Laporan warga.
+- Tanpa endpoint baru (fungsi serverless tetap 9); hanya data wilayah admin. Bila pustaka peta gagal dimuat, tampil pesan, bukan error.
+- File: `assets/admin-peta.js/css`; service worker cache `pantas-v4-16`.
+
+## v4.15 — Memo Internal (admin)
+
+Menu baru **Memo Internal**: catatan antar-petugas per proyek (serah-terima, kontak mandor, hal yang perlu ditindaklanjuti).
+
+- Tulis memo (maks. 500 karakter) per proyek, filter per proyek, cari isi/penulis, **sematkan** memo penting (tampil paling atas).
+- Hanya terlihat oleh admin dalam wilayahnya; **tidak pernah** tampil di situs publik. Anonim mendapat 401. Hapus hanya oleh penulis atau superuser. Aktivitas tercatat di Log.
+- API: `handlers/memo.js` (data `memo.json`, maks. 2000), lewat router `api/s.js` dan rewrite `/api/memo` di `vercel.json`. Tidak ada file baru di `api/` (tetap 9 fungsi).
+- File: `assets/admin-memo.js/css`; service worker cache `pantas-v4-17`.
+
+## v4.16 — Realisasi Anggaran (admin)
+
+Menu baru **Realisasi Anggaran**: catat termin pembayaran per proyek (Rp juta) dan bandingkan serapan dengan progres fisik.
+
+- Ringkasan: total nilai, terbayar, serapan, jumlah proyek perlu dicek. Tabel per proyek dengan status: **Wajar**, **Bayar mendahului fisik** (serapan > progres + 10 poin), **Melebihi nilai kontrak**, **Nilai kosong**.
+- Klik "Termin" pada proyek untuk menambah (tanggal tidak boleh di masa depan, jumlah > 0) atau menghapus catatan pembayaran (pencatat atau superuser). Aktivitas masuk Log.
+- Hanya admin dalam wilayahnya; tidak tampil di situs publik; anonim mendapat 401.
+- API: `handlers/anggaran.js` (data `anggaran.json`, maks. 3000) lewat router `api/s.js` + rewrite `/api/anggaran` di `vercel.json`. Fungsi serverless tetap 9.
+- File: `assets/admin-anggaran.js/css`; service worker cache `pantas-v4-18`.
